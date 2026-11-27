@@ -197,6 +197,18 @@ function mdTable(text) {
   flush(); return out;
 }
 
+// Shuffle answer options so the correct answer isn't always in the same place.
+// Lists that have a natural order stay as they are: paragraph letters (A–E),
+// and option lists shared by several questions (e.g. the plans in a table).
+function mixQuestions(qs) {
+  const key = q => q.options.join("|");
+  return qs.map(q => {
+    const ordered = q.options.every(o => o.length <= 2) || qs.filter(x => key(x) === key(q)).length > 1;
+    if (ordered) return q;
+    const order = shuffle(q.options.map((_, i) => i));
+    return { ...q, options: order.map(i => q.options[i]), answer: order.indexOf(q.answer) };
+  });
+}
 function questionsHTML(qs) {
   return qs.map((q, i) => `<div class="q">${i + 1}. ${esc(q.q)}</div>` + q.options.map((o, j) => `<button class="opt" data-q="${i}" data-o="${j}">${esc(o)}</button>`).join("")).join("");
 }
@@ -229,9 +241,10 @@ function startTimer(el, minutes, onEnd) {
 
 function readingView(r) {
   setHeader("Reading", true);
+  const qs = mixQuestions(r.questions);
   setTimeout(() => {
     const stop = startTimer($("#timer"), r.minutes, () => $("#timer").textContent = "Time's up");
-    const submit = wireQuestions($("#qs"), r.questions, (score, total) => {
+    const submit = wireQuestions($("#qs"), qs, (score, total) => {
       stop(); markDone("reading", "reading", r.id, score, total);
       $("#result").innerHTML = resultBox(score, total);
       $("#submit").disabled = true;
@@ -241,7 +254,7 @@ function readingView(r) {
   });
   return `<div class="card"><div class="row"><div class="grow"><h2>${esc(r.title)}</h2><div class="muted">${esc(r.part)}</div></div><div class="timer" id="timer"></div></div>
     <h3>Read the text</h3><div class="passage">${mdTable(r.passage)}</div></div>
-    <div class="card" id="qs">${questionsHTML(r.questions)}
+    <div class="card" id="qs">${questionsHTML(qs)}
     <div class="btns"><button class="btn block" id="submit">Submit answers</button></div><div id="result"></div></div>`;
 }
 function resultBox(score, total) {
@@ -252,6 +265,7 @@ function resultBox(score, total) {
 
 function listeningView(l) {
   setHeader("Listening", true);
+  const qs = mixQuestions(l.questions);
   let played = 0, playing = false;
   setTimeout(() => {
     const play = async () => {
@@ -268,7 +282,7 @@ function listeningView(l) {
     };
     $("#play").onclick = play;
     $("#skip").onclick = () => $("#qs").classList.remove("hidden");
-    const submit = wireQuestions($("#qs"), l.questions, (score, total) => {
+    const submit = wireQuestions($("#qs"), qs, (score, total) => {
       markDone("listening", "listening", l.id, score, total);
       $("#result").innerHTML = resultBox(score, total) + `<div class="card"><h3>Transcript</h3>${l.script.map(([w, t]) => `<p><b>${w}:</b> ${esc(t)}</p>`).join("")}</div>`;
       $("#submit").disabled = true;
@@ -280,7 +294,7 @@ function listeningView(l) {
     <p class="muted">Your phone reads the conversation aloud. Listen once, like the real test, then answer. Turn up the volume and turn off silent mode on iPhone.</p>
     <div class="btns"><button class="btn block" id="play">▶ Play recording</button></div>
     <div class="btns"><button class="btn ghost" id="skip">No sound? Show questions</button></div></div>
-    <div class="card hidden" id="qs">${questionsHTML(l.questions)}
+    <div class="card hidden" id="qs">${questionsHTML(qs)}
     <div class="btns"><button class="btn block" id="submit">Submit answers</button></div><div id="result"></div></div>`;
 }
 

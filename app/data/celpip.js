@@ -168,6 +168,139 @@ Lucy`,
         { q: "What will Grace be told about the lunch?", options: ["Nothing at all", "That it is her farewell", "That it is a client lunch", "That it is cancelled"], answer: 2 },
         { q: "By when must colleagues reply to Lucy?", options: ["Monday", "Tuesday", "Wednesday", "Friday"], answer: 1 }
       ]
+    },
+    {
+      id: "r9", part: "Reading Part 2 – Diagram (schedule)", minutes: 9,
+      title: "Choosing an English conversation class",
+      passage: `Maple Community Centre – Winter English Classes (8 weeks, starting January 12)
+
+| Class | Day & time | Level | Fee | Childcare |
+|---|---|---|---|---|
+| Everyday English | Mon & Wed 6–8 pm | Beginner | Free | Yes |
+| Workplace English | Tue 7–9 pm | Intermediate | $60 | No |
+| Test Prep (CELPIP/IELTS) | Sat 9 am–12 pm | Upper-intermediate | $120 | Yes |
+| Conversation Café | Thu 1–2:30 pm | All levels | Free | No |
+
+Register online or at the front desk. A placement test is required for all paid classes. Seniors (65+) get 50% off paid classes.
+
+Email from Ngozi to her neighbour:
+"Hi Rose, I finally have time for English classes! I work 9 to 5 on weekdays, so evenings or weekends are best. My English is already quite good, but I need a higher score for immigration. I'll have to bring my son, who is four. I think the ______ class is perfect for me."`,
+      questions: [
+        { q: "Which class should Ngozi choose?", options: ["Everyday English", "Workplace English", "Test Prep (CELPIP/IELTS)", "Conversation Café"], answer: 2 },
+        { q: "Why is the Conversation Café unsuitable for Ngozi?", options: ["It is too expensive", "It meets during her working hours", "It is only for beginners", "It needs a placement test"], answer: 1 },
+        { q: "What must Ngozi do before joining her class?", options: ["Pay at the front desk only", "Take a placement test", "Show proof of age", "Attend a Conversation Café"], answer: 1 },
+        { q: "How much would a 67-year-old pay for Workplace English?", options: ["Free", "$30", "$60", "$120"], answer: 1 },
+        { q: "Which free class offers childcare?", options: ["Everyday English", "Workplace English", "Test Prep", "Conversation Café"], answer: 0 }
+      ]
+    },
+    {
+      id: "r10", part: "Reading Part 1 – Correspondence", minutes: 11,
+      title: "A reply from the landlord",
+      passage: `Dear Mr. Adeyemi,
+
+Thank you for your email of March 2 about the leaking kitchen tap and the broken lock on the back door. I am sorry for the inconvenience, and especially for the delay in replying; I have been out of the country for a family emergency.
+
+I have arranged for a plumber, Dave from QuickFix, to visit on Thursday between 10 am and 1 pm. If this time does not suit you, please call him directly at 555-0148 to choose another slot this week. The lock is a more urgent safety issue, so a locksmith will come tomorrow morning at 8 am. You do not need to be home; I will let him in with my spare key, if that is acceptable to you.
+
+You also asked whether you could paint the second bedroom. I am happy for you to do so as long as you choose a light, neutral colour. I will pay for the paint if you send me the receipt, but I cannot pay for your time.
+
+Finally, a reminder that the building's fire alarm test is on the 20th at 11 am.
+
+Best regards,
+Helen Park`,
+      questions: [
+        { q: "Why did Helen reply late?", options: ["She was on holiday", "She had a family emergency abroad", "She lost Mr. Adeyemi's email", "She was waiting for the plumber"], answer: 1 },
+        { q: "What should Mr. Adeyemi do if Thursday morning is inconvenient?", options: ["Email Helen", "Fix the tap himself", "Phone the plumber to rearrange", "Wait until next week"], answer: 2 },
+        { q: "Why is the locksmith coming before the plumber?", options: ["The locksmith is cheaper", "The lock is a safety concern", "The plumber is on holiday", "Mr. Adeyemi asked for it"], answer: 1 },
+        { q: "What does Helen agree to pay for?", options: ["The paint only", "The paint and his time", "A professional painter", "Nothing"], answer: 0 },
+        { q: "What condition does Helen set for painting?", options: ["It must be done on the 20th", "He must use a neutral, light colour", "She must be present", "Only the kitchen may be painted"], answer: 1 }
+      ]
+    },
+    {
+      id: "r11", part: "Reading Part 3 – Information", minutes: 10,
+      title: "Saving for your child's education",
+      passage: `A. A Registered Education Savings Plan (RESP) is a special account that helps parents save for their children's studies after high school. Money in the account grows tax-free until it is withdrawn.
+
+B. The biggest advantage is the Canada Education Savings Grant. The government adds 20 percent to the first $2,500 you contribute each year, which means up to $500 per child annually, to a lifetime maximum of $7,200.
+
+C. Families with lower incomes may also receive the Canada Learning Bond. It provides up to $2,000 per child, and parents do not need to contribute any money of their own to receive it. However, the child must have a Social Insurance Number.
+
+D. RESPs can be opened at most banks and credit unions. Some private "group plans" have strict rules and high fees, so read the contract carefully, and ask how much you would lose if you stopped contributing.
+
+E. If the child does not continue their education, you can usually transfer the money to a sibling's plan or withdraw your own contributions without penalty. The government grants, however, must be returned.`,
+      questions: [
+        { q: "Which paragraph explains what happens if the child does not go to college or university?", options: ["A", "B", "D", "E"], answer: 3 },
+        { q: "Which paragraph warns about high fees?", options: ["B", "C", "D", "E"], answer: 2 },
+        { q: "How much can the government grant add per child each year?", options: ["$500", "$2,000", "$2,500", "$7,200"], answer: 0 },
+        { q: "What is required to receive the Canada Learning Bond?", options: ["A $2,500 contribution", "A high family income", "A Social Insurance Number for the child", "A group plan"], answer: 2 },
+        { q: "According to paragraph A, money in an RESP…", options: ["is taxed every year", "grows without tax until withdrawn", "can only be used for high school", "must be withdrawn after five years"], answer: 1 }
+      ]
+    },
+    {
+      id: "r12", part: "Reading Part 4 – Viewpoints", minutes: 13,
+      title: "Should newcomers be required to pass a language test to rent?",
+      passage: `A proposal by a group of property managers in one Ontario city has caused a heated debate. They suggest that new tenants should show basic English or French skills before signing a lease, arguing that misunderstandings about rules, rent payments and safety are common.
+
+"Last winter, a tenant didn't understand a notice about a water shutdown and flooded two apartments," says manager Paul Greco. "We're not trying to exclude anyone. We just want everyone to understand their responsibilities."
+
+Housing advocates strongly disagree. Fatima Haidari, who runs a settlement agency, calls the idea discriminatory and probably illegal under the provincial Human Rights Code. "Newcomers already struggle to find housing. Adding a language test would push families into overcrowded or unsafe homes," she says. She points out that landlords could solve the problem by translating key notices or using pictures.
+
+A lawyer interviewed for this article agreed that refusing tenants because of language would likely violate human rights law. She suggested that cities fund free translation services for small landlords instead.
+
+The city council is expected to discuss the issue next month, but most councillors have already said they will not support a language requirement.`,
+      questions: [
+        { q: "What do the property managers propose?", options: ["Higher rent for newcomers", "A basic language requirement before signing a lease", "Free English classes for tenants", "Translating all leases"], answer: 1 },
+        { q: "Why does Paul Greco mention the flooding?", options: ["To show a misunderstood notice caused damage", "To complain about old pipes", "To ask for insurance money", "To criticize the city"], answer: 0 },
+        { q: "What does Fatima Haidari suggest landlords do instead?", options: ["Hire more managers", "Translate notices or use pictures", "Raise deposits", "Ask tenants to take classes"], answer: 1 },
+        { q: "What is the lawyer's opinion?", options: ["The test would be legal", "Refusing tenants for language would probably break the law", "Landlords should decide", "Tenants should pay for translation"], answer: 1 },
+        { q: "What is the likely outcome at city council?", options: ["The proposal will probably be rejected", "It will become law next month", "It will be tested in one building", "Councillors are evenly divided"], answer: 0 }
+      ]
+    },
+    {
+      id: "r13", part: "Reading Part 1 – Correspondence", minutes: 11,
+      title: "Volunteering at the food bank",
+      passage: `Hi Kemi,
+
+It was great to meet you at the newcomer fair last week, and thank you for signing up to volunteer with us at Eastside Food Bank!
+
+Before your first shift, please complete our online safety training. It takes about 45 minutes and you'll receive a certificate at the end; just bring it with you on your first day. You'll also need closed-toe shoes, because we move heavy boxes in the warehouse.
+
+You mentioned that you speak Yoruba and French. That's wonderful! Many of our clients speak French, so after a few weeks in the warehouse, you could move to the front desk to help with registration, if you'd like. We'd also love your help translating our new welcome flyer into French.
+
+Shifts are three hours long. We are most short of volunteers on Saturday mornings, but you are welcome to choose any time that works for you through our online calendar. If you can't make a shift, please cancel at least 24 hours in advance so we can find someone else.
+
+Finally, volunteer hours can be included on your résumé, and after 50 hours we're happy to write a reference letter.
+
+See you soon,
+Martin
+Volunteer Coordinator`,
+      questions: [
+        { q: "What must Kemi bring to her first shift?", options: ["Her résumé", "Her training certificate", "A French dictionary", "A reference letter"], answer: 1 },
+        { q: "Why must volunteers wear closed-toe shoes?", options: ["It is a uniform rule", "They handle heavy boxes", "The floor is often wet", "Clients prefer it"], answer: 1 },
+        { q: "Why might Kemi later work at the front desk?", options: ["She has a certificate", "Many clients speak French", "The warehouse is closing", "She asked for an easier job"], answer: 1 },
+        { q: "What does Martin ask volunteers to do if they cannot attend?", options: ["Find a replacement", "Cancel at least a day before", "Call him on the day", "Work an extra shift"], answer: 1 },
+        { q: "What will the food bank offer after 50 hours of volunteering?", options: ["A paid job", "A reference letter", "Free food", "A French course"], answer: 1 }
+      ]
+    },
+    {
+      id: "r14", part: "Reading Part 3 – Information", minutes: 10,
+      title: "Avoiding rental scams",
+      passage: `A. Rental scams are increasingly common in big Canadian cities, and newcomers are often targeted because they may be searching for homes from abroad. Knowing the warning signs can save you thousands of dollars.
+
+B. Be suspicious if the rent is far below other listings in the same neighbourhood. Scammers often copy photos from real listings and advertise them at an attractive price to get many replies quickly.
+
+C. Never send a deposit before you or someone you trust has seen the unit in person and met the landlord. A common trick is to claim the landlord is "working overseas" and will mail the keys after payment.
+
+D. Ask to see identification and confirm that the person actually owns the property. In many provinces you can search land title records online for a small fee. Also check that the lease follows your province's standard form, if one exists.
+
+E. If you think you have been targeted, report it to the Canadian Anti-Fraud Centre and your local police. Even if you have not lost money, your report can help protect others.`,
+      questions: [
+        { q: "Which paragraph explains why newcomers are frequent victims?", options: ["A", "B", "C", "D"], answer: 0 },
+        { q: "Which paragraph describes a trick involving keys sent by mail?", options: ["B", "C", "D", "E"], answer: 1 },
+        { q: "Which paragraph advises checking who owns the property?", options: ["A", "B", "D", "E"], answer: 2 },
+        { q: "Why do scammers advertise low prices?", options: ["To pay less tax", "To attract many responses quickly", "Because the units are small", "Because the law requires it"], answer: 1 },
+        { q: "According to paragraph E, why report a scam even if you lost no money?", options: ["To get compensation", "To help protect other people", "To get a lower rent", "Because it is required by law"], answer: 1 }
+      ]
     }
   ],
 
@@ -285,6 +418,123 @@ Lucy`,
         { q: "What criticism is made about the trials?", options: ["They were too long", "Participating companies chose to join", "They were only in Canada", "They paid workers less"], answer: 1 },
         { q: "What does the speaker suggest is most realistic?", options: ["All sectors will adopt it", "No sector will adopt it", "It will spread in office jobs; others will find other flexibility", "It will be required by law"], answer: 2 },
         { q: "What is the speaker's overall tone?", options: ["Angry", "Balanced", "Humorous", "Completely opposed"], answer: 1 }
+      ]
+    },
+    {
+      id: "l7", part: "Listening Part 1 – Problem solving",
+      title: "A problem with a phone bill",
+      script: [
+        ["W", "Hello, I'm calling about my phone bill. It's two hundred and ten dollars this month, but my plan is only sixty-five."],
+        ["M", "I'm sorry about that. Let me look at your account. I see the extra charges are for international calls to Nigeria, about a hundred and forty dollars."],
+        ["W", "Yes, I call my mother every week, but I added an international package last month. It was supposed to include five hundred minutes."],
+        ["M", "Let me check. You're right, you requested it on the third, but it was never activated. That was our mistake."],
+        ["W", "So will I have to pay those charges?"],
+        ["M", "No. I'll remove the international charges completely, and I've activated the package now, so it starts today. Because of the trouble, I'll also give you a credit of twenty dollars on your next bill."],
+        ["W", "Thank you. Will I get a confirmation?"],
+        ["M", "Yes, you'll receive an email within the hour. Your new total for this month is sixty-five dollars plus tax."]
+      ],
+      questions: [
+        { q: "Why is the woman calling?", options: ["To cancel her plan", "Her bill is much higher than expected", "Her phone is broken", "To change her number"], answer: 1 },
+        { q: "What caused the extra charges?", options: ["Data use abroad", "International calls without the package active", "A late payment fee", "A new phone"], answer: 1 },
+        { q: "Whose mistake was it?", options: ["The woman's", "Her mother's", "The phone company's", "Nobody's"], answer: 2 },
+        { q: "What extra compensation does the man offer?", options: ["A free phone", "A $20 credit", "Free calls for a year", "A lower monthly plan"], answer: 1 },
+        { q: "How will the woman receive confirmation?", options: ["By text message", "By email", "By mail", "On her next bill only"], answer: 1 }
+      ]
+    },
+    {
+      id: "l8", part: "Listening Part 2 – Daily life conversation",
+      title: "Choosing where to live",
+      script: [
+        ["M", "I've found two apartments online. One is in the downtown area, and the other is near your new office in Mississauga."],
+        ["W", "What's the difference in rent?"],
+        ["M", "Downtown is two thousand three hundred a month for one bedroom. The Mississauga one is two thousand for two bedrooms, and it has parking."],
+        ["W", "The extra bedroom would be great when my sister visits. But I don't drive yet, so parking doesn't matter much."],
+        ["M", "True. But downtown is an hour by train from your office, and the trains are often delayed in winter."],
+        ["W", "That's a lot of commuting. On the other hand, downtown is where all our friends live, and there's so much to do."],
+        ["M", "We could try Mississauga for a year. If we miss the city, we can move when the lease ends."],
+        ["W", "That makes sense. Can you book a viewing for Saturday?"]
+      ],
+      questions: [
+        { q: "What is one advantage of the Mississauga apartment?", options: ["It's closer to their friends", "It's cheaper and larger", "It's near a train station", "It's newly built"], answer: 1 },
+        { q: "Why is parking not important to the woman?", options: ["She has no car and doesn't drive yet", "Parking is free everywhere", "She prefers cycling", "Her sister has the car"], answer: 0 },
+        { q: "What does the man say about the trains?", options: ["They are expensive", "They are often late in winter", "They don't go to Mississauga", "They are very crowded"], answer: 1 },
+        { q: "What does the woman like about downtown?", options: ["It's quieter", "Friends and activities are there", "It's closer to her office", "The rent is lower"], answer: 1 },
+        { q: "What do they decide?", options: ["To live downtown", "To try Mississauga for a year", "To keep looking", "To buy a house"], answer: 1 }
+      ]
+    },
+    {
+      id: "l9", part: "Listening Part 3 – Information",
+      title: "First day at a new job: orientation",
+      script: [
+        ["W", "Good morning, everyone, and welcome to Northgate Logistics. I'm Sandra from Human Resources, and I'll walk you through your first week."],
+        ["W", "Today you'll get your ID badge and laptop. Please keep your badge with you at all times. You'll need it to enter the building and to use the printers."],
+        ["W", "Tomorrow you'll complete health and safety training. It's mandatory, and you cannot work in the warehouse area until you've passed the short quiz at the end."],
+        ["W", "Your first pay will arrive two weeks from Friday by direct deposit. If you haven't given us your banking information yet, please do so before Wednesday, or your first pay will be delayed."],
+        ["W", "Finally, everyone is matched with a buddy, an experienced colleague who can answer everyday questions. For anything about pay, benefits or vacation, please contact me directly."]
+      ],
+      questions: [
+        { q: "What is the ID badge used for?", options: ["Paying for lunch", "Entering the building and printing", "Parking", "Logging in to the laptop"], answer: 1 },
+        { q: "What must new employees do before working in the warehouse?", options: ["Meet their buddy", "Pass a safety quiz", "Get a laptop", "Sign a contract"], answer: 1 },
+        { q: "What happens if banking details are given after Wednesday?", options: ["The first pay may be late", "They will be paid by cheque", "They cannot start work", "They lose a vacation day"], answer: 0 },
+        { q: "What is the role of the buddy?", options: ["To handle pay questions", "To answer everyday questions", "To run safety training", "To give ID badges"], answer: 1 },
+        { q: "Who should employees contact about vacation?", options: ["Their buddy", "Their manager", "Sandra in HR", "The safety trainer"], answer: 2 }
+      ]
+    },
+    {
+      id: "l10", part: "Listening Part 4 – News item",
+      title: "A heat warning in the city",
+      script: [
+        ["M", "Environment Canada has issued a heat warning for the region, starting tomorrow and lasting at least three days. Daytime temperatures are expected to reach thirty-four degrees, feeling closer to forty with the humidity."],
+        ["M", "Overnight temperatures will stay above twenty-two degrees, giving little relief, especially for people in apartments without air conditioning."],
+        ["M", "The city is opening eight cooling centres in libraries and community centres, which will stay open until eleven p.m. Public pools will also extend their hours."],
+        ["M", "Health officials are asking residents to check on older neighbours, to drink water before feeling thirsty, and never to leave children or pets in parked cars, even for a few minutes."],
+        ["M", "Outdoor workers are reminded that employers must provide water, shade and regular breaks during extreme heat."]
+      ],
+      questions: [
+        { q: "How long is the heat warning expected to last?", options: ["One day", "At least three days", "One week", "Until the weekend only"], answer: 1 },
+        { q: "Why are the nights a concern?", options: ["Storms are expected", "Temperatures stay high overnight", "Power will be cut", "Pools close early"], answer: 1 },
+        { q: "Where are the cooling centres?", options: ["In shopping malls", "In libraries and community centres", "In schools", "At hospitals"], answer: 1 },
+        { q: "What advice is given about drinking water?", options: ["Drink only when thirsty", "Drink before you feel thirsty", "Drink only bottled water", "Avoid cold water"], answer: 1 },
+        { q: "What must employers provide for outdoor workers?", options: ["Extra pay", "Water, shade and breaks", "Air-conditioned cars", "A day off"], answer: 1 }
+      ]
+    },
+    {
+      id: "l11", part: "Listening Part 5 – Discussion",
+      title: "Planning a school fundraiser",
+      script: [
+        ["W", "Okay, we need to raise five thousand dollars for the new playground. Any ideas?"],
+        ["M", "A bake sale is easy, but last year we only made about six hundred dollars."],
+        ["W2", "What about a fun run? Families get sponsors, and local businesses could donate prizes. A school near me raised eight thousand that way."],
+        ["M", "I like it, but it needs a lot of volunteers, and we'd need permission from the city to use the park."],
+        ["W", "We could hold it on the school field instead. Then we only need the principal's approval."],
+        ["W2", "And we could still have the bake sale on the same day. People will be hungry after running!"],
+        ["M", "Good idea. I'll ask the principal tomorrow, and I can contact the hardware store about prizes."],
+        ["W", "Great. I'll make a sign-up sheet for volunteers."]
+      ],
+      questions: [
+        { q: "What is the money for?", options: ["A school trip", "A new playground", "Library books", "Sports uniforms"], answer: 1 },
+        { q: "Why is the man unsure about the fun run at first?", options: ["It raises little money", "It needs many volunteers and city permission", "Parents won't join", "It's too late in the year"], answer: 1 },
+        { q: "How do they solve the permission problem?", options: ["Hold it on the school field", "Ask the mayor", "Cancel the run", "Hold it indoors"], answer: 0 },
+        { q: "What is combined with the fun run?", options: ["A raffle", "A bake sale", "A concert", "A car wash"], answer: 1 },
+        { q: "What will the first woman do?", options: ["Contact the hardware store", "Speak to the principal", "Make a volunteer sign-up sheet", "Bake cakes"], answer: 2 }
+      ]
+    },
+    {
+      id: "l12", part: "Listening Part 6 – Viewpoints",
+      title: "Should cities ban gas-powered leaf blowers?",
+      script: [
+        ["M", "Several Canadian cities are considering bans on gas-powered leaf blowers. Supporters say the machines are extremely loud and polluting. One hour of use can produce as much pollution as driving a car hundreds of kilometres."],
+        ["M", "Residents who work from home, as well as parents of young children, say the noise disturbs them for hours every week during spring and fall."],
+        ["M", "However, landscaping companies warn that a sudden ban would be costly. Electric blowers have improved, but commercial models are expensive and their batteries often last less than an hour, which slows down large jobs."],
+        ["M", "Some business owners also worry that higher costs will be passed on to customers, including seniors who rely on these services."],
+        ["M", "A compromise used in some American cities is a gradual phase-out over several years, combined with rebates to help companies buy electric equipment."]
+      ],
+      questions: [
+        { q: "Why do supporters want a ban?", options: ["Blowers are too expensive", "Blowers are noisy and polluting", "Blowers damage gardens", "Blowers cause accidents"], answer: 1 },
+        { q: "Who is especially bothered by the noise?", options: ["Landscaping workers", "People working from home and parents of small children", "Tourists", "City officials"], answer: 1 },
+        { q: "What is one problem with commercial electric blowers?", options: ["Their batteries run out quickly", "They are louder", "They are illegal", "They are heavier"], answer: 0 },
+        { q: "Why are some business owners worried?", options: ["Customers may pay higher prices", "They will lose their licences", "Electric blowers are unavailable", "Workers will quit"], answer: 0 },
+        { q: "What compromise is mentioned?", options: ["A ban only in summer", "A gradual phase-out with rebates", "Allowing blowers only on weekends", "Taxing gasoline"], answer: 1 }
       ]
     }
   ],
