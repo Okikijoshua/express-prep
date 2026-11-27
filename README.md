@@ -1,6 +1,7 @@
 # Express Prep: CELPIP + French study app, with CELPIP seat alerts for Nigeria
 
-App: https://okikijoshua.github.io/express-prep/
+App: **https://expressprep.pages.dev** (hosted free on Cloudflare Pages, which publishes the `app/` folder automatically on every push).
+The old link https://okikijoshua.github.io/express-prep/ still works as a backup.
 
 There are two parts. Both are free.
 
@@ -38,7 +39,7 @@ To subscribe: install **ntfy** ([Android](https://play.google.com/store/apps/det
 ## Setting up a phone
 1. Install **ntfy** and subscribe to the channel you want: your private one, or a public city channel.
    - On Samsung, also go to **Settings → Apps → ntfy → Battery → Unrestricted**, so alerts aren't delayed.
-2. Open the app link.
+2. Open **https://expressprep.pages.dev**.
    - **iPhone:** use **Safari**, then tap **Share → Add to Home Screen**.
    - **Android:** use **Chrome**, then tap **⋮ → Install app** (or **Add to Home screen**).
 3. Open the app from the home screen, then enter your CELPIP date on **Today**.
@@ -66,6 +67,6 @@ To subscribe: install **ntfy** ([Android](https://play.google.com/store/apps/det
 - `tracker/check_celpip.py`: the seat checker (Python standard library only)
 - `tracker/cities.json`: the cities and their public channel names
 - `.github/workflows/celpip-tracker.yml`: runs the checker every 3 hours
-- `.github/workflows/pages.yml`: publishes `app/` as the website
+- `.github/workflows/pages.yml`: publishes `app/` to the backup GitHub Pages link (Cloudflare Pages publishes the main link by itself)
 - `app/`: the study app (`index.html`, `app.js`, and the content in `data/celpip.js` and `data/french.js`)
 - `tools/make_icons.py`: regenerates the app icons
