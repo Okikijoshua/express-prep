@@ -1,0 +1,35 @@
+name: CELPIP Lagos tracker
+
+on:
+  schedule:
+    # every 3 hours (times are UTC; Lagos is UTC+1)
+    - cron: "17 */3 * * *"
+  workflow_dispatch: {}   # lets you press "Run workflow" by hand
+
+permissions:
+  contents: write
+
+concurrency:
+  group: celpip-tracker
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check CELPIP dates
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          APP_URL: ${{ vars.APP_URL }}
+        run: python tracker/check_celpip.py
+      - name: Save state
+        run: |
+          git config user.name "celpip-tracker"
+          git config user.email "actions@users.noreply.github.com"
+          git add tracker/state.json app/status.json
+          git diff --cached --quiet || git commit -m "tracker: update $(date -u +%F_%H%M)"
+          git push
