@@ -527,29 +527,61 @@ function frQuizView() {
 
 /* ----- Test dates ----- */
 V.dates = () => {
-  setHeader("CELPIP dates · Lagos");
+  setHeader("CELPIP test dates");
   setTimeout(async () => {
     const el = $("#sessions");
+    let d;
     try {
       const r = await fetch("status.json?t=" + Date.now(), { cache: "no-store" });
       if (!r.ok) throw new Error(r.status);
-      const d = await r.json();
-      const open = d.sessions.filter(s => s.available);
-      const fmt = iso => new Date(iso + "T12:00:00").toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short", year: "numeric" });
-      const place = s => /ojo|lasu/i.test(s.address + s.centre) ? "Ojo – LASU" : "Victoria Island – Dragnet";
-      const latest = d.sessions.length ? d.sessions[d.sessions.length - 1].date : null;
-      el.innerHTML = `<div class="card"><div class="row"><div class="grow"><h2>${open.length} session${open.length === 1 ? "" : "s"} with seats</h2>
-        <div class="muted">Last checked ${new Date(d.checked_at).toLocaleString()}${latest ? ` · dates listed up to ${fmt(latest)}` : ""}</div></div></div></div>
-        <div class="card">${open.length ? open.map(s => `<div class="session"><div class="row"><div class="grow"><b>${fmt(s.date)} · ${esc(s.time)}</b><br><span class="muted">${place(s)} · ${esc(s.price)}</span></div>
-          <a class="btn" href="${esc(s.register_url || "https://www.celpip.ca/take-celpip/find-a-test-date/")}" target="_blank" rel="noopener">Book</a></div></div>`).join("") : `<p class="muted">No open seats right now. You'll get a phone alert as soon as one appears.</p>`}</div>
-        <div class="card"><h2>Sold out (${d.sessions.length - open.length})</h2><div class="muted">${d.sessions.filter(s => !s.available).map(s => `${fmt(s.date)} ${esc(s.time)} – ${place(s)}`).join("<br>") || "None"}</div></div>`;
+      d = await r.json();
     } catch (e) {
-      el.innerHTML = `<div class="card muted">Couldn't load the latest list (${esc(e.message)}). It appears once the tracker has run at least once. You can always check the official page below.</div>`;
+      el.innerHTML = `<div class="card muted">Couldn't load the latest list (${esc(e.message)}). Check your connection, or use the official page below.</div>`;
+      return;
     }
+    // older status.json had one Lagos list at the top level
+    const cities = d.cities || { lagos: { name: "Lagos", public_topic: "", checked_at: d.checked_at, sessions: d.sessions || [] } };
+    const keys = Object.keys(cities);
+    const pickCity = () => { const k = S.settings.city; return cities[k] ? k : (cities.lagos ? "lagos" : keys[0]); };
+    const fmt = iso => new Date(iso + "T12:00:00").toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+    const place = s => /victoria island/i.test(s.address) ? "Victoria Island" : (s.address.split(",").pop().trim() || s.centre);
+    const render = () => {
+      const k = pickCity(), c = cities[k];
+      const open = c.sessions.filter(s => s.available);
+      const latest = c.sessions.length ? c.sessions[c.sessions.length - 1].date : null;
+      const topic = c.public_topic;
+      el.innerHTML = `
+        <div class="card"><div class="row"><label class="grow" for="city"><b>City</b></label>
+          <select id="city" style="font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)">
+          ${keys.map(x => `<option value="${x}" ${x === k ? "selected" : ""}>${esc(cities[x].name)} (${cities[x].sessions.filter(s => s.available).length} open)</option>`).join("")}</select></div></div>
+        <div class="card"><h2>${open.length} session${open.length === 1 ? "" : "s"} with seats in ${esc(c.name)}</h2>
+          <div class="muted">Last checked ${new Date(c.checked_at).toLocaleString()}${latest ? ` · dates listed up to ${fmt(latest)}` : ""}</div></div>
+        ${topic ? `<div class="card"><h2>🔔 Get seat alerts for ${esc(c.name)}</h2>
+          <div class="muted">Free phone alerts when a seat opens or new dates are released. Checked every 3 hours.</div>
+          <ol class="muted" style="padding-left:20px">
+            <li>Install <b>ntfy</b>: <a href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener">Android</a> · <a href="https://apps.apple.com/app/ntfy/id1625396347" target="_blank" rel="noopener">iPhone</a></li>
+            <li>In ntfy, tap <b>+</b> and subscribe to this channel:</li></ol>
+          <div class="row" style="background:var(--chip);border-radius:10px;padding:10px 12px"><code class="grow" style="font-size:15px;word-break:break-all">${esc(topic)}</code>
+            <button class="btn ghost" id="copytopic" style="min-height:36px;padding:8px 12px">Copy</button></div>
+          <div class="btns"><a class="btn" href="ntfy://ntfy.sh/${encodeURIComponent(topic)}">Open in ntfy</a>
+            <button class="btn ghost" id="sharetopic">Share with a friend</button></div></div>` : ""}
+        <div class="card">${open.length ? open.map(s => `<div class="session"><div class="row"><div class="grow"><b>${fmt(s.date)} · ${esc(s.time)}</b><br><span class="muted">${esc(place(s))} – ${esc(s.centre)} · ${esc(s.price)}</span></div>
+          <a class="btn" href="${esc(s.register_url || "https://www.celpip.ca/take-celpip/find-a-test-date/")}" target="_blank" rel="noopener">Book</a></div></div>`).join("") : `<p class="muted">No open seats right now.${topic ? " Subscribe above to get an alert as soon as one appears." : ""}</p>`}</div>
+        <details class="card"><summary><b>Sold out (${c.sessions.length - open.length})</b></summary><div class="muted" style="margin-top:8px">${c.sessions.filter(s => !s.available).map(s => `${fmt(s.date)} ${esc(s.time)} – ${esc(place(s))}`).join("<br>") || "None"}</div></details>`;
+      $("#city").onchange = e => { S.settings.city = e.target.value; save(); render(); };
+      if (topic) {
+        $("#copytopic").onclick = async () => { try { await navigator.clipboard.writeText(topic); $("#copytopic").textContent = "Copied ✓"; } catch { prompt("Copy this channel name:", topic); } };
+        $("#sharetopic").onclick = async () => {
+          const text = `Get free alerts when CELPIP seats open in ${c.name}: install the ntfy app and subscribe to "${topic}". Study app: ${location.origin + location.pathname}`;
+          if (navigator.share) { try { await navigator.share({ title: "CELPIP seat alerts", text }); } catch {} }
+          else { try { await navigator.clipboard.writeText(text); $("#sharetopic").textContent = "Message copied ✓"; } catch { prompt("Copy and send this:", text); } }
+        };
+      }
+    };
+    render();
   });
   return `<div id="sessions"><div class="card muted">Loading…</div></div>
-    <div class="card"><h2>How alerts work</h2><p class="muted">A free GitHub job checks celpip.ca every 3 hours for Lagos (Victoria Island + Ojo). When a seat opens or new dates are released, it sends a push notification through the <b>ntfy</b> app on both phones. Book quickly – Lagos seats go fast.</p>
-    <div class="btns"><a class="btn ghost" href="https://www.celpip.ca/take-celpip/find-a-test-date/" target="_blank" rel="noopener">Official test date page</a></div></div>`;
+    <div class="card muted">Always confirm on the <a href="https://www.celpip.ca/take-celpip/find-a-test-date/" target="_blank" rel="noopener">official test date page</a>. Seats in Nigeria sell out fast, so book as soon as you get an alert.</div>`;
 };
 
 /* ----- Progress ----- */

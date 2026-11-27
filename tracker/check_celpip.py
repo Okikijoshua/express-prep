@@ -1,22 +1,29 @@
 #!/usr/bin/env python3
 """
-CELPIP Lagos slot tracker.
+CELPIP seat tracker for Nigerian cities (Lagos, Abuja, Port Harcourt, Asaba).
 
 Reads the public "Find a Test Date" list on celpip.ca (the same data the
-website shows, no login needed) for CELPIP-General in Lagos region
-(Lagos Island / Victoria Island and Ojo), compares it with the last run,
-and sends a phone push notification through ntfy.sh when:
-  * a session has open seats that did not have them before, or
-  * new test dates are released (later than anything seen before).
+website shows, no login needed) for CELPIP-General in each city listed in
+tracker/cities.json, compares it with the last run, and sends push
+notifications through ntfy.sh:
 
-It also writes app/status.json so the study app can show the latest list,
-and sends one "still watching" summary a day so you know it is alive.
+* PUBLIC channel per city (topic in cities.json, anyone may subscribe):
+    - 🎯 a session has open seats that did not have them before
+    - 📅 new test dates are released
+* PRIVATE channel (NTFY_TOPIC secret) for one city (PRIVATE_CITY, default lagos):
+    - the same seat / new-date alerts
+    - "tracker is on" on the first run, a morning "daily check",
+      a 7 pm study reminder, and a warning if the site keeps blocking checks
 
+It also writes app/status.json so the study app can show every city.
 Only the Python standard library is used.
-Settings come from environment variables (see README):
-  NTFY_TOPIC   required to send notifications (keep it secret)
-  NTFY_SERVER  optional, default https://ntfy.sh
-  CELPIP_CITY  optional: "" (both, default), "Lagos" or "Ojo"
+
+Environment variables:
+  NTFY_TOPIC    private topic (keep secret); without it, private messages are printed
+  NTFY_SERVER   optional, default https://ntfy.sh
+  PRIVATE_CITY  optional city key for private alerts, default "lagos"
+  APP_URL       optional link opened by the study reminder
+  DRY_RUN=1     print every notification instead of sending (for testing)
 """
 
 import datetime as dt
@@ -25,30 +32,33 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.parse
 import urllib.request
 
 ENDPOINT = "https://www.celpip.ca/wp-content/themes/celpip/api/ajax-get-test-dates.php"
 FIND_PAGE = "https://www.celpip.ca/take-celpip/find-a-test-date/"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CITIES_FILE = os.path.join(ROOT, "tracker", "cities.json")
 STATE_FILE = os.path.join(ROOT, "tracker", "state.json")
 STATUS_FILE = os.path.join(ROOT, "app", "status.json")
 LAGOS_TZ = dt.timezone(dt.timedelta(hours=1))
 MONTHS = {m: i for i, m in enumerate(
     ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], 1)}
+PAUSE_BETWEEN_CITIES = 8  # seconds; keeps the checks gentle on celpip.ca
 
 
-def fetch_sessions(city=""):
+def fetch_sessions(country, region):
     form = [
-        ("online", ""), ("testCountry", "Nigeria"), ("testRegion", "Lagos"),
-        ("testCity", city), ("testType[]", "CELPIP-G"), ("testDate[]", "all"),
+        ("online", ""), ("testCountry", country), ("testRegion", region),
+        ("testCity", ""), ("testType[]", "CELPIP-G"), ("testDate[]", "all"),
         ("show", "500"), ("pageNum", "1"),
     ]
     req = urllib.request.Request(
         ENDPOINT,
         data=urllib.parse.urlencode(form).encode(),
         headers={
-            "User-Agent": "Mozilla/5.0 (personal CELPIP date reminder; checks a few times a day)",
+            "User-Agent": "Mozilla/5.0 (CELPIP seat reminder; checks every 3 hours)",
             "Content-Type": "application/x-www-form-urlencoded",
             "Referer": FIND_PAGE,
         },
@@ -87,7 +97,7 @@ def parse_table(table_html):
         if not (date_m and time_m and title_m):
             continue
         parts = strip_tags(date_m.group(1)).replace(",", "").split()
-        _weekday, mon, day = parts[0], parts[1], parts[2]
+        mon, day = parts[1], parts[2]
         link_m = re.search(r'href="(https://celpip-registration[^"]+)"', row)
         link = html.unescape(link_m.group(1)) if link_m else ""
         site = urllib.parse.parse_qs(urllib.parse.urlparse(link.replace("#", "")).query).get("siteCode", [""])[0]
@@ -111,19 +121,23 @@ def parse_table(table_html):
     return sessions
 
 
-def short_place(s):
-    return "Ojo (LASU)" if "Ojo" in s["address"] or "LASU" in s["centre"] else "VI / Lagos Island"
+def place(s):
+    # short, readable place name: "Ojo", "Victoria Island", or the last part of the address
+    addr = s["address"]
+    if "Victoria Island" in addr:
+        return "Victoria Island"
+    tail = addr.split(",")[-1].strip()
+    return tail or s["centre"]
 
 
 def describe(s):
     d = dt.date.fromisoformat(s["date"])
-    return f"{d.strftime('%a %d %b %Y')} {s['time']} – {short_place(s)} – {s['price']}"
+    return f"{d.strftime('%a %d %b %Y')} {s['time']} – {place(s)} ({s['centre']}) – {s['price']}"
 
 
-def notify(title, message, priority="default", tags="calendar", click=None):
-    topic = os.environ.get("NTFY_TOPIC", "").strip()
-    if not topic:
-        print(f"[no NTFY_TOPIC set] {title}\n{message}\n")
+def notify(topic, title, message, priority="default", tags="calendar", click=None):
+    if not topic or os.environ.get("DRY_RUN"):
+        print(f"[{'dry run' if topic else 'no topic'} → {topic or '-'}] {title}\n{message}\n")
         return
     server = os.environ.get("NTFY_SERVER", "https://ntfy.sh").rstrip("/")
     headers = {"Title": title.encode("utf-8"), "Priority": priority, "Tags": tags}
@@ -131,16 +145,19 @@ def notify(title, message, priority="default", tags="calendar", click=None):
         headers["Click"] = click
     req = urllib.request.Request(f"{server}/{topic}", data=message.encode("utf-8"),
                                  headers=headers, method="POST")
-    with urllib.request.urlopen(req, timeout=30) as r:
-        print("notified:", r.status, title)
-
-
-def load_state():
     try:
-        with open(STATE_FILE) as f:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            print("notified:", r.status, topic[:14] + "…", title)
+    except Exception as e:  # one failed notification must not stop the others
+        print("notify failed:", e, file=sys.stderr)
+
+
+def load_json(path, default):
+    try:
+        with open(path) as f:
             return json.load(f)
     except (FileNotFoundError, json.JSONDecodeError):
-        return {}
+        return default
 
 
 def save_json(path, data):
@@ -150,85 +167,122 @@ def save_json(path, data):
         f.write("\n")
 
 
+def migrate(state):
+    # first version stored Lagos-only fields at the top level
+    if "seen" in state and "cities" not in state:
+        state["cities"] = {"lagos": {k: state.pop(k) for k in ("seen", "open", "latest_date") if k in state}}
+    state.setdefault("cities", {})
+    return state
+
+
 def main():
-    city = os.environ.get("CELPIP_CITY", "").strip()
-    try:
-        sessions = fetch_sessions(city)
-    except Exception as e:  # network / site change
-        print("fetch failed:", e, file=sys.stderr)
-        state = load_state()
-        state["fail_count"] = state.get("fail_count", 0) + 1
-        if state["fail_count"] == 6:  # roughly 3 hours of failures in a row
-            notify("CELPIP tracker can't reach the site",
-                   f"The last {state['fail_count']} checks failed ({e}). Check the site manually.",
-                   tags="warning")
-        save_json(STATE_FILE, state)
-        return
-
+    cities = load_json(CITIES_FILE, [])
+    private_topic = os.environ.get("NTFY_TOPIC", "").strip()
+    private_city = os.environ.get("PRIVATE_CITY", "lagos").strip() or "lagos"
     now = dt.datetime.now(LAGOS_TZ)
-    state = load_state()
-    first_run = "seen" not in state
-    seen = set(state.get("seen", []))
-    was_open = set(state.get("open", []))
-    latest_before = state.get("latest_date", "")
-
-    open_now = [s for s in sessions if s["available"]]
-    newly_open = [s for s in open_now if s["id"] not in was_open]
-    new_dates = sorted({s["date"] for s in sessions if s["id"] not in seen and s["date"] > latest_before})
-
-    if first_run:
-        lines = [describe(s) for s in open_now] or ["No open seats right now."]
-        notify("CELPIP tracker is on ✅",
-               f"Watching Lagos (VI + Ojo). {len(sessions)} sessions listed, {len(open_now)} open:\n"
-               + "\n".join(lines[:8]), tags="white_check_mark", click=FIND_PAGE)
-    else:
-        if newly_open:
-            lines = [describe(s) for s in newly_open[:8]]
-            notify(f"🎯 CELPIP seat open in Lagos ({len(newly_open)})",
-                   "Book fast:\n" + "\n".join(lines),
-                   priority="urgent", tags="rotating_light",
-                   click=newly_open[0]["register_url"] or FIND_PAGE)
-        if new_dates:
-            first, last = new_dates[0], new_dates[-1]
-            span = first if first == last else f"{first} to {last}"
-            notify("📅 New CELPIP dates released (Lagos)",
-                   f"New sessions listed for {span}. "
-                   f"{sum(1 for s in sessions if s['date'] in new_dates and s['available'])} of them have seats.",
-                   priority="high", tags="calendar", click=FIND_PAGE)
-
-    # one daily "still alive" summary at/after 08:00 Lagos time
     today = now.date().isoformat()
-    if not first_run and state.get("last_summary") != today and now.hour >= 8:
-        nxt = open_now[0] if open_now else None
-        msg = (f"{len(open_now)} open session(s). Earliest: {describe(nxt)}" if nxt
-               else "Still no open seats. Latest listed date: "
-               + (sessions[-1]["date"] if sessions else "none"))
-        notify("CELPIP daily check", msg, priority="low", tags="eyes", click=FIND_PAGE)
+    state = migrate(load_json(STATE_FILE, {}))
+    status = load_json(STATUS_FILE, {})
+    old_status_cities = status.get("cities", {}) if isinstance(status.get("cities"), dict) else {}
+    out_cities = {}
+    failures = []
+    # brand-new install only (the Lagos-only version already sent its welcome and set last_summary)
+    private_first_run = "private_started" not in state and "last_summary" not in state
+
+    for i, city in enumerate(cities):
+        key = city["key"]
+        if i:
+            time.sleep(PAUSE_BETWEEN_CITIES)
+        try:
+            sessions = fetch_sessions(city["country"], city["region"])
+        except Exception as e:  # network / site change / Cloudflare challenge
+            print(f"{key}: fetch failed: {e}", file=sys.stderr)
+            failures.append(key)
+            if key in old_status_cities:
+                out_cities[key] = old_status_cities[key]  # keep the last good list in the app
+            continue
+
+        cs = state["cities"].get(key)
+        first_seen = cs is None
+        cs = cs or {}
+        seen, was_open = set(cs.get("seen", [])), set(cs.get("open", []))
+        latest_before = cs.get("latest_date", "")
+        open_now = [s for s in sessions if s["available"]]
+        newly_open = [s for s in open_now if s["id"] not in was_open]
+        new_dates = sorted({s["date"] for s in sessions if s["id"] not in seen and s["date"] > latest_before})
+
+        topics = [city.get("public_topic")]
+        if key == private_city and private_topic:
+            topics.append(private_topic)
+
+        if not first_seen:  # never alert on the very first look at a city
+            for topic in filter(None, topics):
+                if newly_open:
+                    notify(topic, f"🎯 CELPIP seat open in {city['name']} ({len(newly_open)})",
+                           "Book fast:\n" + "\n".join(describe(s) for s in newly_open[:8]),
+                           priority="urgent", tags="rotating_light",
+                           click=newly_open[0]["register_url"] or FIND_PAGE)
+                if new_dates:
+                    span = new_dates[0] if len(new_dates) == 1 else f"{new_dates[0]} to {new_dates[-1]}"
+                    with_seats = sum(1 for s in sessions if s["date"] in new_dates and s["available"])
+                    notify(topic, f"📅 New CELPIP dates in {city['name']}",
+                           f"New sessions listed for {span}. {with_seats} of them have seats.",
+                           priority="high", tags="calendar", click=FIND_PAGE)
+
+        state["cities"][key] = {
+            "seen": sorted(x for x in seen | {s["id"] for s in sessions} if x[:10] >= today),
+            "open": sorted(s["id"] for s in open_now),
+            "latest_date": max([latest_before] + [s["date"] for s in sessions]),
+        }
+        out_cities[key] = {
+            "name": city["name"],
+            "public_topic": city.get("public_topic", ""),
+            "checked_at": now.isoformat(timespec="minutes"),
+            "open_count": len(open_now),
+            "sessions": sessions,
+        }
+        print(f"{now:%Y-%m-%d %H:%M} {key}: sessions={len(sessions)} open={len(open_now)} "
+              f"newly_open={len(newly_open)} new_dates={len(new_dates)}{' (first look)' if first_seen else ''}")
+
+    # ---- private-only messages ----
+    mine = out_cities.get(private_city)
+    my_name = next((c["name"] for c in cities if c["key"] == private_city), private_city)
+    if mine and private_first_run:
+        open_now = [s for s in mine["sessions"] if s["available"]]
+        lines = [describe(s) for s in open_now] or ["No open seats right now."]
+        notify(private_topic, "CELPIP tracker is on ✅",
+               f"Watching {my_name}. {len(mine['sessions'])} sessions listed, {len(open_now)} open:\n"
+               + "\n".join(lines[:8]), tags="white_check_mark", click=FIND_PAGE)
+        state["private_started"] = today
+        state["last_summary"] = today
+    elif "private_started" not in state and state.get("last_summary"):
+        state["private_started"] = state["last_summary"]  # upgraded from the Lagos-only version
+
+    if mine and state.get("last_summary") != today and now.hour >= 8:
+        open_now = [s for s in mine["sessions"] if s["available"]]
+        msg = (f"{len(open_now)} open session(s) in {my_name}. Earliest: {describe(open_now[0])}" if open_now
+               else f"Still no open seats in {my_name}. Latest listed date: "
+               + (mine["sessions"][-1]["date"] if mine["sessions"] else "none"))
+        notify(private_topic, "CELPIP daily check", msg, priority="low", tags="eyes", click=FIND_PAGE)
         state["last_summary"] = today
 
-    # one evening study reminder (19:00+ Lagos time)
-    if not first_run and state.get("last_study_ping") != today and now.hour >= 19:
-        notify("📚 Daily test time",
-               "Open the study app: today's CELPIP set + French cards & quiz (about 30–40 min).",
+    if state.get("last_study_ping") != today and now.hour >= 19:
+        notify(private_topic, "📚 Daily test time",
+               "Open the study app for today's tasks (about 45 minutes).",
                tags="books", click=os.environ.get("APP_URL") or None)
         state["last_study_ping"] = today
 
-    state.update({
-        "seen": sorted(i for i in seen | {s["id"] for s in sessions} if i[:10] >= today),
-        "open": sorted(s["id"] for s in open_now),
-        "latest_date": max([latest_before] + [s["date"] for s in sessions]),
-        "fail_count": 0,
-    })
-    if first_run:
-        state["last_summary"] = today
+    if failures and len(failures) == len(cities):
+        state["fail_count"] = state.get("fail_count", 0) + 1
+        if state["fail_count"] == 6:  # about 18 hours of complete failures
+            notify(private_topic, "CELPIP tracker can't reach the site",
+                   f"The last {state['fail_count']} checks all failed. Check celpip.ca manually.", tags="warning")
+    else:
+        state["fail_count"] = 0
+
     save_json(STATE_FILE, state)
-    save_json(STATUS_FILE, {
-        "checked_at": now.isoformat(timespec="minutes"),
-        "open_count": len(open_now),
-        "sessions": sessions,
-    })
-    print(f"{now:%Y-%m-%d %H:%M} sessions={len(sessions)} open={len(open_now)} "
-          f"newly_open={len(newly_open)} new_dates={len(new_dates)}")
+    if out_cities:
+        save_json(STATUS_FILE, {"checked_at": now.isoformat(timespec="minutes"), "cities": out_cities})
 
 
 if __name__ == "__main__":
