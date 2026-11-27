@@ -20,7 +20,7 @@ function load() {
   S.history ||= [];   // [{date, skill, id, score, total}]
   S.srs ||= {};       // { "fr|en": {box, due, seen} }
   S.drafts ||= {};
-  S.settings ||= { celpipDate: "", frenchDate: "", newPerDay: 8 };
+  S.settings ||= { celpipDate: "", frenchDate: "" };
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} }
 load();
@@ -69,7 +69,8 @@ function dueCards() { const t = todayISO(); return allWords.filter(w => S.srs[w.
 function newCardsToday() {
   const t = todayISO();
   const introducedToday = allWords.filter(w => S.srs[w.key] && S.srs[w.key].seen === t).length;
-  const left = Math.max(0, (S.settings.newPerDay || 8) - introducedToday);
+  const perDay = S.settings.newPerDayOverride || (phase() === "french" ? 10 : 5);
+  const left = Math.max(0, perDay - introducedToday);
   return allWords.filter(w => !S.srs[w.key]).slice(0, left);
 }
 function grade(w, ok) {
@@ -80,23 +81,35 @@ function grade(w, ok) {
 }
 
 /* ---------- today plan ---------- */
+// Two phases: until the CELPIP date it's ~70% English / 30% French by time;
+// the day after the CELPIP date it switches to French only.
+const phase = () => { const d = S.settings.celpipDate; return d && todayISO() > d ? "french" : "english"; };
+const quizLength = () => phase() === "french" ? 10 : 6;
 function todayPlan() {
   const d = dayIndex();
-  const r = C.reading[d % C.reading.length];
+  const due = dueCards().length, nw = newCardsToday().length;
+  const unit = F.units[currentUnit() - 1];
+  const fr = phase() === "french";
+  const cards = { id: "fr-cards", lang: "fr", min: fr ? 12 : 8, icon: "🃏", t: "French flashcards", s: `${due} to review · ${nw} new`, href: "#french/cards" };
+  const quiz = { id: "fr-quiz", lang: "fr", min: fr ? 8 : 5, icon: "🧠", t: "French quiz", s: `${quizLength()} questions · listening + meaning`, href: "#french/quiz" };
+  if (fr) return [
+    { id: "fr-lesson", lang: "fr", min: 10, icon: "📘", t: `Lesson · Unit ${unit.id}`, s: unit.title, href: `#french/unit/${unit.id}` },
+    cards, quiz,
+    { id: "fr-shadow", lang: "fr", min: 8, icon: "🗣️", t: "Speak: listen & repeat", s: "Say each sentence aloud 3 times", href: "#french/shadow" },
+    { id: "fr-write", lang: "fr", min: 10, icon: "✍️", t: "Write in French", s: "5 sentences using this unit's words", href: "#french/write" },
+  ];
+  const r = C.reading[(d / 2 | 0) % C.reading.length];
   const l = C.listening[d % C.listening.length];
-  const writeDay = d % 2 === 0;
   const w = C.writing[(d / 2 | 0) % C.writing.length];
   const sp = C.speaking[(d / 2 | 0) % C.speaking.length];
-  const due = dueCards().length, nw = newCardsToday().length;
-  return [
-    { id: "fr-cards", icon: "🃏", t: "French flashcards", s: `${due} to review · ${nw} new`, href: "#french/cards" },
-    { id: "fr-quiz", icon: "🧠", t: "French quiz", s: "10 questions · listening + meaning", href: "#french/quiz" },
-    { id: "reading", icon: "📖", t: "CELPIP Reading", s: `${r.part} · ${r.title}`, href: `#celpip/reading/${r.id}` },
-    { id: "listening", icon: "🎧", t: "CELPIP Listening", s: `${l.part} · ${l.title}`, href: `#celpip/listening/${l.id}` },
-    writeDay
-      ? { id: "writing", icon: "✍️", t: "CELPIP Writing", s: `${w.type} · ${w.minutes} min`, href: `#celpip/writing/${w.id}` }
-      : { id: "speaking", icon: "🎙️", t: "CELPIP Speaking", s: `Task ${sp.task}: ${sp.name}`, href: `#celpip/speaking/${sp.task}` },
-  ];
+  const listening = { id: "listening", lang: "en", min: 8, icon: "🎧", t: "CELPIP Listening", s: `${l.part} · ${l.title}`, href: `#celpip/listening/${l.id}` };
+  const english = d % 2 === 0
+    ? [listening, { id: "writing", lang: "en", min: 27, icon: "✍️", t: "CELPIP Writing", s: w.type, href: `#celpip/writing/${w.id}` }]
+    : [{ id: "reading", lang: "en", min: 12, icon: "📖", t: "CELPIP Reading", s: `${r.part} · ${r.title}`, href: `#celpip/reading/${r.id}` },
+       listening,
+       { id: "speaking", lang: "en", min: 8, icon: "🎙️", t: "CELPIP Speaking", s: `Task ${sp.task}: ${sp.name}`, href: `#celpip/speaking/${sp.task}` },
+       { id: "vocab", lang: "en", min: 4, icon: "🔤", t: "English vocabulary", s: "8 quick words for writing & speaking", href: "#celpip/vocab" }];
+  return [...english, cards, quiz];
 }
 function streak() {
   let n = 0, d = todayISO();
@@ -104,7 +117,8 @@ function streak() {
   while (Object.keys(S.days[d] || {}).length >= 3) { n++; d = addDays(d, -1); }
   return n;
 }
-function countdown(iso) { if (!iso) return ""; const n = daysBetween(todayISO(), iso); return n >= 0 ? `${n} days` : "done"; }
+function countdown(iso) { if (!iso) return ""; const n = daysBetween(todayISO(), iso); return n > 0 ? `${n} days` : n === 0 ? "Today!" : "done"; }
+const fmtDate = iso => new Date(iso + "T12:00:00").toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
 
 /* ---------- views ---------- */
 const V = {};
@@ -114,34 +128,45 @@ function setHeader(title, back) {
   $("#back").classList.toggle("hidden", !back);
 }
 
+function phaseCard() {
+  const s = S.settings, t = todayISO();
+  if (!s.celpipDate) {
+    setTimeout(() => { const el = $("#setcd"); if (el) el.onchange = e => { S.settings.celpipDate = e.target.value; save(); route(); }; });
+    return `<div class="card"><h2>When is your CELPIP test?</h2>
+      <div class="muted">Until then, each day is about 70% English and 30% French. The day after your test, the app switches to French only.</div>
+      <div class="btns"><input type="date" id="setcd"></div></div>`;
+  }
+  if (t === s.celpipDate) return `<div class="card" style="text-align:center"><div class="big">🍀</div><h2>CELPIP test day!</h2><div class="muted">No studying today. Bring your ID, arrive 30 minutes early, and take a deep breath before Speaking. You've got this.</div></div>`;
+  if (t === addDays(s.celpipDate, -1)) return `<div class="card"><h2>🧳 Test tomorrow</h2><div class="muted">Keep today light: one listening set and some French cards. Check your ID, the test centre address and your travel time, then sleep early.</div></div>`;
+  if (phase() === "french") return `<div class="card"><h2>🥐 French focus</h2><div class="muted">Your CELPIP was on ${fmtDate(s.celpipDate)}, so every day is now 100% French. Goal: NCLC 7 in TEF or TCF Canada.</div></div>`;
+  return `<div class="card row"><div class="stat"><b>${countdown(s.celpipDate)}</b><span>to CELPIP (${fmtDate(s.celpipDate)})</span></div>
+    ${s.frenchDate ? `<div class="stat"><b>${countdown(s.frenchDate)}</b><span>to French exam</span></div>` : ""}</div>`;
+}
+
 V.today = () => {
   setHeader("Today");
   const plan = todayPlan();
   const done = plan.filter(p => doneToday(p.id)).length;
-  const unit = F.units[currentUnit() - 1];
-  const s = S.settings;
+  const total = plan.reduce((a, p) => a + p.min, 0);
+  const en = plan.filter(p => p.lang === "en").reduce((a, p) => a + p.min, 0);
+  const mix = en ? `≈ ${Math.round(en / total * 100)}% English · ${100 - Math.round(en / total * 100)}% French` : "100% French";
   return `
+  ${phaseCard()}
   <div class="card">
     <div class="row"><div class="grow"><h2>Day ${dayIndex() + 1} · ${done}/${plan.length} done</h2>
-    <div class="muted">${new Date().toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })}</div></div>
-    <div class="chip ${streak() ? "good" : ""}">🔥 ${streak()} day streak</div></div>
+    <div class="muted">${new Date().toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })} · about ${total} min · ${mix}</div></div>
+    <div class="chip ${streak() ? "good" : ""}">🔥 ${streak()}</div></div>
     <div class="bar" style="margin-top:10px"><i style="width:${done / plan.length * 100}%"></i></div>
   </div>
   <div class="card">
     ${plan.map(p => `<a class="task ${doneToday(p.id) ? "done" : ""}" href="${p.href}">
       <div class="ic">${doneToday(p.id) ? "✅" : p.icon}</div>
-      <div class="grow"><div class="t">${p.t}</div><div class="s">${esc(p.s)}${doneToday(p.id) ? ` · score ${S.days[todayISO()][p.id].score}/${S.days[todayISO()][p.id].total}` : ""}</div></div>
+      <div class="grow"><div class="t">${p.t}</div><div class="s">${esc(p.s)} · ${p.min} min${doneToday(p.id) ? ` · score ${S.days[todayISO()][p.id].score}/${S.days[todayISO()][p.id].total}` : ""}</div></div>
       <div class="chev">›</div></a>`).join("")}
   </div>
-  <div class="card">
-    <h2>📘 French lesson: Unit ${unit.id}</h2>
-    <div class="muted">${esc(unit.title)} · ${unit.level}</div>
-    <div class="btns"><a class="btn ghost" href="#french/unit/${unit.id}">Read the lesson</a></div>
-  </div>
-  ${(s.celpipDate || s.frenchDate) ? `<div class="card row">
-    ${s.celpipDate ? `<div class="stat"><b>${countdown(s.celpipDate)}</b><span>to CELPIP</span></div>` : ""}
-    ${s.frenchDate ? `<div class="stat"><b>${countdown(s.frenchDate)}</b><span>to French exam</span></div>` : ""}
-  </div>` : `<div class="card muted">Tip: set your exam dates in <a href="#progress">Progress</a> to see a countdown here.</div>`}`;
+  ${phase() === "english" ? `<div class="card"><h2>📘 French lesson: Unit ${currentUnit()}</h2>
+    <div class="muted">${esc(F.units[currentUnit() - 1].title)} · read it when you have extra time</div>
+    <div class="btns"><a class="btn ghost" href="#french/unit/${currentUnit()}">Read the lesson</a></div></div>` : ""}`;
 };
 
 /* ----- CELPIP ----- */
@@ -335,7 +360,7 @@ function vocabQuizView() {
   const qs = pick(C.vocab, 8).map(([w, m]) => ({ q: `What does "${w}" mean?`, options: shuffle([m, ...pick(C.vocab.filter(v => v[1] !== m), 3).map(v => v[1])]), answer: -1, m }));
   qs.forEach(q => q.answer = q.options.indexOf(q.m));
   setTimeout(() => {
-    const submit = wireQuestions($("#qs"), qs, (score, total) => { S.history.push({ date: todayISO(), skill: "vocab", id: "vocab", score, total }); save(); $("#result").innerHTML = resultBox(score, total); $("#submit").disabled = true; });
+    const submit = wireQuestions($("#qs"), qs, (score, total) => { markDone("vocab", "vocab", "vocab", score, total); $("#result").innerHTML = resultBox(score, total); $("#submit").disabled = true; });
     $("#submit").onclick = submit;
   });
   return `<div class="card" id="qs">${questionsHTML(qs)}<div class="btns"><button class="btn block" id="submit">Submit</button></div><div id="result"></div></div>
@@ -348,6 +373,8 @@ V.french = (sub, id) => {
   if (sub === "quiz") return frQuizView();
   if (sub === "unit") return unitView(F.units.find(u => String(u.id) === id));
   if (sub === "exam") return examView();
+  if (sub === "shadow") return shadowView();
+  if (sub === "write") return frWriteView();
   setHeader("French");
   const cu = currentUnit();
   const learned = allWords.filter(w => S.srs[w.key] && S.srs[w.key].box >= 3).length;
@@ -366,7 +393,57 @@ function unitView(u) {
     <h3>Lesson</h3><div class="grammar">${u.grammar}</div>
     <h3>Words (tap 🔊 to hear)</h3>${u.words.map(([fr, en]) => `<div class="wordrow"><button class="speakword" onclick='sayFr(${JSON.stringify(fr)})'>🔊</button><b>${esc(fr)}</b><span class="muted grow">– ${esc(en)}</span></div>`).join("")}
     <h3>Example sentences</h3>${u.sentences.map(([fr, en]) => `<div class="wordrow"><button class="speakword" onclick='sayFr(${JSON.stringify(fr)})'>🔊</button><span class="grow"><b>${esc(fr)}</b><br><span class="muted">${esc(en)}</span></span></div>`).join("")}
-    <p class="muted">Say each sentence out loud 3 times after the phone. Speaking out loud is the fastest way to remember.</p></div>`;
+    <p class="muted">Say each sentence out loud 3 times after the phone. Speaking out loud is the fastest way to remember.</p>
+    <div class="btns"><button class="btn block" id="lessondone" ${doneToday("fr-lesson") ? "disabled" : ""}>${doneToday("fr-lesson") ? "✅ Lesson done today" : "I've studied this lesson"}</button></div></div>`;
+}
+document.addEventListener("click", e => {
+  if (e.target.id !== "lessondone") return;
+  markDone("fr-lesson", "french-lesson", location.hash.split("/")[2] || "", 1, 1);
+  location.hash = "#today";
+});
+
+function shadowView() {
+  setHeader("Listen & repeat", true);
+  const cu = currentUnit();
+  const sents = F.units.filter(u => u.id === cu || u.id === cu - 1).flatMap(u => u.sentences);
+  setTimeout(() => {
+    $("#playall").onclick = async () => {
+      $("#playall").disabled = true;
+      for (const [fr] of sents) { await speak(fr, "fr", { rate: 0.85 }); await new Promise(r => setTimeout(r, Math.max(2500, fr.length * 120))); }
+      $("#playall").disabled = false;
+    };
+    $("#shdone").onclick = () => { markDone("fr-shadow", "french-speaking", "shadow", sents.length, sents.length); location.hash = "#today"; };
+    cleanup = () => speechSynthesis && speechSynthesis.cancel();
+  });
+  return `<div class="card"><h2>🗣️ Shadowing</h2>
+    <div class="muted">Play a sentence, pause, then say it out loud. Copy the rhythm and the sounds, not only the words. Do each sentence 3 times. "Play all" leaves a gap after each sentence for you to repeat.</div>
+    <div class="btns"><button class="btn" id="playall">▶ Play all with pauses</button></div></div>
+    <div class="card">${sents.map(([fr, en]) => `<div class="wordrow"><button class="speakword" onclick='sayFr(${JSON.stringify(fr)})'>🔊</button><span class="grow"><b>${esc(fr)}</b><br><span class="muted">${esc(en)}</span></span></div>`).join("")}
+    <div class="btns"><button class="btn block" id="shdone">I repeated them all</button></div></div>`;
+}
+
+function frWriteView() {
+  setHeader("Write in French", true);
+  const u = F.units[currentUnit() - 1];
+  const key = "fr-write-" + todayISO();
+  setTimeout(() => {
+    const ta = $("#frtext");
+    ta.value = S.drafts[key] || "";
+    ta.oninput = () => { S.drafts[key] = ta.value; save(); };
+    $("#frdone").onclick = () => {
+      const checks = [...document.querySelectorAll("#frchecks input")];
+      markDone("fr-write", "french-writing", String(u.id), checks.filter(c => c.checked).length, checks.length);
+      $("#frresult").innerHTML = resultBox(checks.filter(c => c.checked).length, checks.length);
+    };
+  });
+  const checks = ["I wrote 5 full sentences", "I used at least 5 words from this unit", "Each sentence has a verb in the right form", "I checked le/la/les and un/une", "I read my sentences out loud"];
+  return `<div class="card"><h2>✍️ Unit ${u.id}: ${esc(u.title)}</h2>
+    <div class="muted">Write 5 sentences about your own life (family, work, your plans for Canada) using words from this unit. Short and correct is better than long.</div>
+    <h3>Words to use</h3><div class="muted">${u.words.map(w => esc(w[0])).join(" · ")}</div></div>
+    <div class="card"><textarea id="frtext" placeholder="1. …" autocapitalize="sentences" lang="fr" style="min-height:180px"></textarea>
+    <p class="muted">For corrections, paste your sentences into Claude with: "Correct my French and explain each mistake simply."</p></div>
+    <div class="card"><h2>Check</h2><div id="frchecks">${checks.map(c => `<label class="check"><input type="checkbox"> <span>${c}</span></label>`).join("")}</div>
+    <div class="btns"><button class="btn block" id="frdone">Finish</button></div><div id="frresult"></div></div>`;
 }
 
 function examView() {
@@ -410,7 +487,7 @@ function frQuizView() {
   const sentPool = F.units.filter(u => u.id <= currentUnit()).flatMap(u => u.sentences);
   const others = (w, field) => pick(allWords.filter(x => x[field] !== w[field] && Math.abs(x.unit - w.unit) <= 2), 3).map(x => x[field]);
   const qs = [];
-  const words = pick(pool, 10);
+  const words = pick(pool, quizLength());
   const sentOrder = shuffle(sentPool); let si = 0;
   words.forEach((w, n) => {
     const type = n % 4;
@@ -485,7 +562,7 @@ V.progress = () => {
     $("#cd").value = S.settings.celpipDate || ""; $("#fd").value = S.settings.frenchDate || "";
     $("#cd").onchange = e => { S.settings.celpipDate = e.target.value; save(); };
     $("#fd").onchange = e => { S.settings.frenchDate = e.target.value; save(); };
-    $("#np").value = S.settings.newPerDay; $("#np").onchange = e => { S.settings.newPerDay = Math.max(3, Math.min(20, +e.target.value || 8)); save(); };
+    $("#np").value = S.settings.newPerDayOverride || ""; $("#np").placeholder = phase() === "french" ? "10" : "5"; $("#np").onchange = e => { const v = +e.target.value; S.settings.newPerDayOverride = v ? Math.max(3, Math.min(20, v)) : 0; save(); };
     $("#export").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: "application/json" })); a.download = `express-prep-backup-${todayISO()}.json`; a.click(); };
     $("#import").onchange = async e => { const f = e.target.files[0]; if (!f) return; try { const d = JSON.parse(await f.text()); if (!d.srs || !d.days) throw 0; if (confirm("Replace all progress on this phone with the backup?")) { S = d; save(); route(); } } catch { alert("That file isn't a valid backup."); } };
   });
@@ -496,7 +573,7 @@ V.progress = () => {
   <div class="card"><h2>Settings</h2>
     <label class="row" style="margin:8px 0"><span class="grow">CELPIP exam date</span><input type="date" id="cd"></label>
     <label class="row" style="margin:8px 0"><span class="grow">French exam date</span><input type="date" id="fd"></label>
-    <label class="row" style="margin:8px 0"><span class="grow">New French words per day</span><input type="text" inputmode="numeric" id="np" style="width:60px"></label>
+    <label class="row" style="margin:8px 0"><span class="grow">New French words per day <span class="muted">(blank = automatic)</span></span><input type="text" inputmode="numeric" id="np" style="width:60px"></label>
     <div class="btns"><button class="btn ghost" id="export">Download backup</button><label class="btn ghost">Restore backup<input type="file" id="import" accept="application/json" class="hidden"></label></div>
     <p class="muted">Progress is saved on this phone only, so each of you has your own scores.</p></div>`;
 };
