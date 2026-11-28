@@ -11,6 +11,55 @@ const daysBetween = (a, b) => Math.round((new Date(b + "T12:00:00") - new Date(a
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const pick = (a, n) => shuffle(a).slice(0, n);
 
+/* ---------- icons (line icons, 24×24) ---------- */
+const ICONS = {
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  maple: '<path d="M12 2.5 10.2 6.6 7 5.6l.9 4.3-4.4.8 2.7 3.1-1.5 1.9 4.6.4L9 20.5l3-1.4 3 1.4-.3-4.4 4.6-.4-1.5-1.9 2.7-3.1-4.4-.8.9-4.3-3.2 1z"/><path d="M12 19.1V22"/>',
+  lang: '<path d="M4 5h9M8.5 3v2M6 5c.6 3.4 2.6 6 6 7.6M11 5c-.8 3.8-3.2 6.8-7 8.4"/><path d="m13 21 4-9 4 9M14.4 18h5.2"/>',
+  calendar: '<rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/>',
+  chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  book: '<path d="M2.5 5.5A2.5 2.5 0 0 1 5 3h5a2 2 0 0 1 2 2v15a2.5 2.5 0 0 0-2.5-2.5h-7z"/><path d="M21.5 5.5A2.5 2.5 0 0 0 19 3h-5a2 2 0 0 0-2 2v15a2.5 2.5 0 0 1 2.5-2.5h7z"/>',
+  headphones: '<path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>',
+  pen: '<path d="M12 20h9"/><path d="M16.4 3.6a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  mic: '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4M8 22h8"/>',
+  type: '<path d="M4 7V5h16v2M9 19h6M12 5v14"/>',
+  layers: '<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 12 10 5 10-5M2 17l10 5 10-5"/>',
+  target: '<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.5"/>',
+  cap: '<path d="M22 9.5 12 5 2 9.5 12 14z"/><path d="M6 11.5V16c3.5 2.7 8.5 2.7 12 0v-4.5M22 9.5v5"/>',
+  repeat: '<path d="m17 2 4 4-4 4"/><path d="M3 11V10a4 4 0 0 1 4-4h14M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  right: '<path d="m9 18 6-6-6-6"/>',
+  left: '<path d="m15 18-6-6 6-6"/>',
+  flame: '<path d="M12 22c4 0 7-2.7 7-6.8 0-3.2-2.1-5.7-3.6-7.2-.3 2-1.4 3.2-2.6 3.7.4-3.3-.9-6.7-3.8-9.2.2 3.9-4 6.6-4 11.2C5 19.3 8 22 12 22z"/>',
+  clock: '<circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3.2 2"/>',
+  bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',
+  volume: '<path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>',
+  play: '<path d="M7 4v16l13-8z"/>',
+  lock: '<rect x="4.5" y="11" width="15" height="10.5" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/>',
+  trophy: '<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8M9.5 18h5"/>',
+  bag: '<rect x="3" y="7" width="18" height="13.5" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',
+  spark: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',
+  share: '<path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>',
+  copy: '<rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>',
+  pin: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  info: '<circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.01"/>',
+  download: '<path d="M12 3v13M7 11l5 5 5-5M5 21h14"/>',
+  upload: '<path d="M12 21V8M7 13l5-5 5 5M5 3h14"/>',
+};
+const ic = (n, cls = "") => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ""}</svg>`;
+const tile = (n, tone) => `<div class="tile tone-${tone}">${ic(n)}</div>`;
+function ring(done, total, size = 92, label = "", sub = "") {
+  const r = size / 2 - 7, c = 2 * Math.PI * r, pct = total ? Math.min(1, done / total) : 0;
+  return `<div class="ring" style="width:${size}px;height:${size}px"><svg viewBox="0 0 ${size} ${size}" style="width:${size}px;height:${size}px">
+    <circle class="track" cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke-width="7"/>
+    <circle class="val" cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - pct)}"/></svg>
+    <div class="lbl"><div><b>${label}</b><span>${sub}</span></div></div></div>`;
+}
+const SKILL = { reading: ["book", "reading", "Reading"], listening: ["headphones", "listening", "Listening"], writing: ["pen", "writing", "Writing"],
+  speaking: ["mic", "speaking", "Speaking"], vocab: ["type", "vocab", "Vocabulary"], "french-quiz": ["target", "french", "French quiz"],
+  "french-cards": ["layers", "french", "Flashcards"], "french-lesson": ["cap", "lesson", "French lessons"], "french-speaking": ["repeat", "shadow", "French speaking"],
+  "french-writing": ["pen", "lesson", "French writing"] };
+
 /* ---------- storage ---------- */
 let S;
 function load() {
@@ -90,25 +139,25 @@ function todayPlan() {
   const due = dueCards().length, nw = newCardsToday().length;
   const unit = F.units[currentUnit() - 1];
   const fr = phase() === "french";
-  const cards = { id: "fr-cards", lang: "fr", min: fr ? 12 : 8, icon: "🃏", t: "French flashcards", s: `${due} to review · ${nw} new`, href: "#french/cards" };
-  const quiz = { id: "fr-quiz", lang: "fr", min: fr ? 8 : 5, icon: "🧠", t: "French quiz", s: `${quizLength()} questions · listening + meaning`, href: "#french/quiz" };
+  const cards = { id: "fr-cards", lang: "fr", min: fr ? 12 : 8, icon: "layers", tone: "french", t: "French flashcards", s: `${due} to review · ${nw} new`, href: "#french/cards" };
+  const quiz = { id: "fr-quiz", lang: "fr", min: fr ? 8 : 5, icon: "target", tone: "french", t: "French quiz", s: `${quizLength()} questions · listening + meaning`, href: "#french/quiz" };
   if (fr) return [
-    { id: "fr-lesson", lang: "fr", min: 10, icon: "📘", t: `Lesson · Unit ${unit.id}`, s: unit.title, href: `#french/unit/${unit.id}` },
+    { id: "fr-lesson", lang: "fr", min: 10, icon: "cap", tone: "lesson", t: `Lesson · Unit ${unit.id}`, s: unit.title, href: `#french/unit/${unit.id}` },
     cards, quiz,
-    { id: "fr-shadow", lang: "fr", min: 8, icon: "🗣️", t: "Speak: listen & repeat", s: "Say each sentence aloud 3 times", href: "#french/shadow" },
-    { id: "fr-write", lang: "fr", min: 10, icon: "✍️", t: "Write in French", s: "5 sentences using this unit's words", href: "#french/write" },
+    { id: "fr-shadow", lang: "fr", min: 8, icon: "repeat", tone: "shadow", t: "Speak: listen & repeat", s: "Say each sentence aloud 3 times", href: "#french/shadow" },
+    { id: "fr-write", lang: "fr", min: 10, icon: "pen", tone: "lesson", t: "Write in French", s: "5 sentences using this unit's words", href: "#french/write" },
   ];
   const r = C.reading[(d / 2 | 0) % C.reading.length];
   const l = C.listening[d % C.listening.length];
   const w = C.writing[(d / 2 | 0) % C.writing.length];
   const sp = C.speaking[(d / 2 | 0) % C.speaking.length];
-  const listening = { id: "listening", lang: "en", min: 8, icon: "🎧", t: "CELPIP Listening", s: `${l.part} · ${l.title}`, href: `#celpip/listening/${l.id}` };
+  const listening = { id: "listening", lang: "en", min: 8, icon: "headphones", tone: "listening", t: "CELPIP Listening", s: `${l.part} · ${l.title}`, href: `#celpip/listening/${l.id}` };
   const english = d % 2 === 0
-    ? [listening, { id: "writing", lang: "en", min: 27, icon: "✍️", t: "CELPIP Writing", s: w.type, href: `#celpip/writing/${w.id}` }]
-    : [{ id: "reading", lang: "en", min: 12, icon: "📖", t: "CELPIP Reading", s: `${r.part} · ${r.title}`, href: `#celpip/reading/${r.id}` },
+    ? [listening, { id: "writing", lang: "en", min: 27, icon: "pen", tone: "writing", t: "CELPIP Writing", s: w.type, href: `#celpip/writing/${w.id}` }]
+    : [{ id: "reading", lang: "en", min: 12, icon: "book", tone: "reading", t: "CELPIP Reading", s: `${r.part} · ${r.title}`, href: `#celpip/reading/${r.id}` },
        listening,
-       { id: "speaking", lang: "en", min: 8, icon: "🎙️", t: "CELPIP Speaking", s: `Task ${sp.task}: ${sp.name}`, href: `#celpip/speaking/${sp.task}` },
-       { id: "vocab", lang: "en", min: 4, icon: "🔤", t: "English vocabulary", s: "8 quick words for writing & speaking", href: "#celpip/vocab" }];
+       { id: "speaking", lang: "en", min: 8, icon: "mic", tone: "speaking", t: "CELPIP Speaking", s: `Task ${sp.task}: ${sp.name}`, href: `#celpip/speaking/${sp.task}` },
+       { id: "vocab", lang: "en", min: 4, icon: "type", tone: "vocab", t: "English vocabulary", s: "8 quick words for writing & speaking", href: "#celpip/vocab" }];
   return [...english, cards, quiz];
 }
 function streak() {
@@ -126,21 +175,24 @@ let cleanup = null;
 function setHeader(title, back) {
   $("#title").textContent = title;
   $("#back").classList.toggle("hidden", !back);
+  $("#hdr").classList.toggle("sub", !!back);
 }
 
 function phaseCard() {
   const s = S.settings, t = todayISO();
   if (!s.celpipDate) {
     setTimeout(() => { const el = $("#setcd"); if (el) el.onchange = e => { S.settings.celpipDate = e.target.value; save(); route(); }; });
-    return `<div class="card"><h2>When is your CELPIP test?</h2>
-      <div class="muted">Until then, each day is about 70% English and 30% French. The day after your test, the app switches to French only.</div>
-      <div class="btns"><input type="date" id="setcd"></div></div>`;
+    return `<div class="card"><div class="callout">${tile("calendar", "maple")}<div class="grow"><h2>When is your CELPIP test?</h2>
+      <div class="muted">Until then, each day is about 70% English and 30% French. The day after your test, the app switches to French only.</div></div></div>
+      <div class="btns"><input type="date" id="setcd" style="flex:1"></div></div>`;
   }
-  if (t === s.celpipDate) return `<div class="card" style="text-align:center"><div class="big">🍀</div><h2>CELPIP test day!</h2><div class="muted">No studying today. Bring your ID, arrive 30 minutes early, and take a deep breath before Speaking. You've got this.</div></div>`;
-  if (t === addDays(s.celpipDate, -1)) return `<div class="card"><h2>🧳 Test tomorrow</h2><div class="muted">Keep today light: one listening set and some French cards. Check your ID, the test centre address and your travel time, then sleep early.</div></div>`;
-  if (phase() === "french") return `<div class="card"><h2>🥐 French focus</h2><div class="muted">Your CELPIP was on ${fmtDate(s.celpipDate)}, so every day is now 100% French. Goal: NCLC 7 in TEF or TCF Canada.</div></div>`;
-  return `<div class="card row"><div class="stat"><b>${countdown(s.celpipDate)}</b><span>to CELPIP (${fmtDate(s.celpipDate)})</span></div>
-    ${s.frenchDate ? `<div class="stat"><b>${countdown(s.frenchDate)}</b><span>to French exam</span></div>` : ""}</div>`;
+  if (t === s.celpipDate) return `<div class="card" style="text-align:center;padding:28px 20px"><div class="tile tone-gold" style="margin:0 auto 12px;width:60px;height:60px;border-radius:20px">${ic("trophy")}</div><h2>CELPIP test day</h2><div class="muted">No studying today. Bring your ID, arrive 30 minutes early, and take a deep breath before Speaking. You've got this.</div></div>`;
+  if (t === addDays(s.celpipDate, -1)) return `<div class="card"><div class="callout">${tile("bag", "gold")}<div class="grow"><h2>Test tomorrow</h2><div class="muted">Keep today light: one listening set and some French cards. Check your ID, the test centre address and your travel time, then sleep early.</div></div></div></div>`;
+  if (phase() === "french") return `<div class="card"><div class="callout">${tile("spark", "french")}<div class="grow"><h2>French focus</h2><div class="muted">Your CELPIP was on ${fmtDate(s.celpipDate)}, so every day is now 100% French. Goal: NCLC 7 in TEF or TCF Canada.</div></div></div></div>`;
+  const n = daysBetween(t, s.celpipDate);
+  return `<div class="card countdown"><div class="flag">${ic("maple")}</div><div class="grow"><div class="eyebrow">CELPIP</div><div class="what">${new Date(s.celpipDate + "T12:00:00").toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" })}</div></div>
+    <div class="num">${n}<small>days</small></div></div>
+    ${s.frenchDate ? `<div class="card countdown"><div class="flag" style="color:var(--t-french);background:color-mix(in srgb,var(--t-french) 12%,transparent)">${ic("lang")}</div><div class="grow"><div class="eyebrow">French exam</div><div class="what">${new Date(s.frenchDate + "T12:00:00").toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" })}</div></div><div class="num">${Math.max(0, daysBetween(t, s.frenchDate))}<small>days</small></div></div>` : ""}`;
 }
 
 V.today = () => {
@@ -149,24 +201,42 @@ V.today = () => {
   const done = plan.filter(p => doneToday(p.id)).length;
   const total = plan.reduce((a, p) => a + p.min, 0);
   const en = plan.filter(p => p.lang === "en").reduce((a, p) => a + p.min, 0);
-  const mix = en ? `≈ ${Math.round(en / total * 100)}% English · ${100 - Math.round(en / total * 100)}% French` : "100% French";
+  const enPct = Math.round(en / total * 100);
+  const h = new Date().getHours();
+  const greet = h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
+  const left = plan.filter(p => !doneToday(p.id)).reduce((a, p) => a + p.min, 0);
+  const score = (p) => { const r = S.days[todayISO()][p.id]; return `${r.score}/${r.total}`; };
   return `
+  <section class="hero">
+    <div class="hero-top">
+      <div class="grow">
+        <div class="eyebrow">${new Date().toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })}</div>
+        <h2>${greet}</h2>
+        <div class="sub">${done === plan.length ? "Everything done today. Superb work." : `Day ${dayIndex() + 1} of your plan · ${left} min to go`}</div>
+      </div>
+      ${ring(done, plan.length, 92, `${done}/${plan.length}`, "done")}
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><b>${ic("flame")}${streak()}</b><span>day streak</span></div>
+      <div class="hero-stat"><b>${ic("clock")}${total}</b><span>min today</span></div>
+      <div class="hero-stat"><b>${ic("layers")}${introduced().length}</b><span>French words</span></div>
+    </div>
+    <div class="mix">
+      <div class="mixbar">${en ? `<i class="en" style="width:${enPct}%"></i>` : ""}<i class="fr" style="width:${100 - enPct}%"></i></div>
+      <div class="mixlegend">${en ? `<span>English ${enPct}%</span>` : "<span></span>"}<span class="fr">French ${100 - enPct}%</span></div>
+    </div>
+  </section>
   ${phaseCard()}
-  <div class="card">
-    <div class="row"><div class="grow"><h2>Day ${dayIndex() + 1} · ${done}/${plan.length} done</h2>
-    <div class="muted">${new Date().toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })} · about ${total} min · ${mix}</div></div>
-    <div class="chip ${streak() ? "good" : ""}">🔥 ${streak()}</div></div>
-    <div class="bar" style="margin-top:10px"><i style="width:${done / plan.length * 100}%"></i></div>
-  </div>
-  <div class="card">
+  <div class="section-title"><span>Today's plan</span><span>${plan.length} tasks</span></div>
+  <div class="card tasks">
     ${plan.map(p => `<a class="task ${doneToday(p.id) ? "done" : ""}" href="${p.href}">
-      <div class="ic">${doneToday(p.id) ? "✅" : p.icon}</div>
-      <div class="grow"><div class="t">${p.t}</div><div class="s">${esc(p.s)} · ${p.min} min${doneToday(p.id) ? ` · score ${S.days[todayISO()][p.id].score}/${S.days[todayISO()][p.id].total}` : ""}</div></div>
-      <div class="chev">›</div></a>`).join("")}
+      ${tile(p.icon, p.tone)}
+      <div class="grow"><div class="t">${esc(p.t)}</div><div class="s">${doneToday(p.id) ? `Done · score ${score(p)}` : esc(p.s)}</div></div>
+      <div class="meta"><span class="dur">${p.min} min</span><span class="tick">${ic("check")}</span></div></a>`).join("")}
   </div>
-  ${phase() === "english" ? `<div class="card"><h2>📘 French lesson: Unit ${currentUnit()}</h2>
-    <div class="muted">${esc(F.units[currentUnit() - 1].title)} · read it when you have extra time</div>
-    <div class="btns"><a class="btn ghost" href="#french/unit/${currentUnit()}">Read the lesson</a></div></div>` : ""}`;
+  ${phase() === "english" ? `<div class="section-title"><span>Extra</span></div>
+    <a class="card task" href="#french/unit/${currentUnit()}" style="padding:16px">${tile("cap", "lesson")}
+    <div class="grow"><div class="t">French lesson · Unit ${currentUnit()}</div><div class="s">${esc(F.units[currentUnit() - 1].title)}</div></div><span class="chev" style="color:var(--faint)">${ic("right")}</span></a>` : ""}`;
 };
 
 /* ----- CELPIP ----- */
@@ -176,16 +246,28 @@ V.celpip = (sub, id) => {
   if (sub === "writing" && id) return writingView(C.writing.find(x => x.id === id));
   if (sub === "speaking" && id) return speakingView(C.speaking.find(x => String(x.task) === id));
   if (sub === "vocab") return vocabQuizView();
-  setHeader("CELPIP-General");
-  const best = (skill, id) => { const h = S.history.filter(x => x.skill === skill && x.id === id); return h.length ? `<span class="chip good">${h[h.length - 1].score}/${h[h.length - 1].total}</span>` : `<span class="chip">new</span>`; };
+  setHeader("CELPIP");
+  const best = (skill, id) => { const h = S.history.filter(x => x.skill === skill && x.id === id); return h.length ? `<span class="chip good">${ic("check")}${h[h.length - 1].score}/${h[h.length - 1].total}</span>` : `<span class="chip">New</span>`; };
+  const section = (key, title, items, href, label, sub, bestKey) => `
+    <div class="card"><div class="card-head">${tile(SKILL[key][0], SKILL[key][1])}<h2>${title}</h2><span class="chip count">${items.length} sets</span></div>
+    <div class="list">${items.map(x => `<a href="${href(x)}"><div class="grow"><div class="lt">${esc(label(x))}</div><div class="ls">${esc(sub(x))}</div></div>${best(key, bestKey(x))}</a>`).join("")}</div></div>`;
   return `
-  <div class="card"><h2>About the test</h2><div class="muted">Computer-based, about 3 hours, all in one sitting: Listening (6 parts, ~47 min), Reading (4 parts, ~55 min), Writing (2 tasks, 53 min), Speaking (8 tasks, ~20 min). For Express Entry, aim for <b>CLB 9+</b> in every skill for the most points.</div></div>
-  <div class="card"><h2>📖 Reading</h2><div class="list">${C.reading.map(r => `<a href="#celpip/reading/${r.id}"><span>${esc(r.title)}<br><span class="muted">${esc(r.part)}</span></span>${best("reading", r.id)}</a>`).join("")}</div></div>
-  <div class="card"><h2>🎧 Listening</h2><div class="list">${C.listening.map(r => `<a href="#celpip/listening/${r.id}"><span>${esc(r.title)}<br><span class="muted">${esc(r.part)}</span></span>${best("listening", r.id)}</a>`).join("")}</div></div>
-  <div class="card"><h2>✍️ Writing</h2><div class="list">${C.writing.map(r => `<a href="#celpip/writing/${r.id}"><span>${esc(r.prompt.split("\n")[0].slice(0, 70))}…<br><span class="muted">${esc(r.type)}</span></span>${best("writing", r.id)}</a>`).join("")}</div></div>
-  <div class="card"><h2>🎙️ Speaking</h2><div class="list">${C.speaking.map(r => `<a href="#celpip/speaking/${r.task}"><span>Task ${r.task}: ${esc(r.name)}<br><span class="muted">${r.prep}s prep · ${r.speak}s speaking</span></span>${best("speaking", String(r.task))}</a>`).join("")}</div></div>
-  <div class="card"><h2>🔤 Vocabulary & linking words</h2><div class="muted">${C.vocab.length} high-value words for writing and speaking.</div><div class="btns"><a class="btn ghost" href="#celpip/vocab">Quick vocab quiz</a></div></div>
-  <div class="card muted">Also use the free official practice tests on celpip.ca – they are the closest to the real exam. Do at least 2 full timed practice tests before your test day.</div>`;
+  <section class="hero" style="padding-bottom:18px">
+    <div class="eyebrow">CELPIP-General</div>
+    <h2>Aim for CLB 9+</h2>
+    <div class="sub">One sitting, about 3 hours, on a computer. CLB 9 in every skill earns the most Express Entry points.</div>
+    <div class="hero-stats">
+      <div class="hero-stat"><b>${ic("headphones")}47</b><span>min listening</span></div>
+      <div class="hero-stat"><b>${ic("book")}55</b><span>min reading</span></div>
+      <div class="hero-stat"><b>${ic("pen")}53</b><span>min writing</span></div>
+    </div>
+  </section>
+  ${section("reading", "Reading", C.reading, r => `#celpip/reading/${r.id}`, r => r.title, r => r.part.replace("Reading ", ""), r => r.id)}
+  ${section("listening", "Listening", C.listening, r => `#celpip/listening/${r.id}`, r => r.title, r => r.part.replace("Listening ", ""), r => r.id)}
+  ${section("writing", "Writing", C.writing, r => `#celpip/writing/${r.id}`, r => r.prompt.split("\n")[0].slice(0, 64) + "…", r => r.type, r => r.id)}
+  ${section("speaking", "Speaking", C.speaking, r => `#celpip/speaking/${r.task}`, r => `Task ${r.task} · ${r.name}`, r => `${r.prep}s prep · ${r.speak}s speaking`, r => String(r.task))}
+  <a class="card task" href="#celpip/vocab" style="padding:16px">${tile("type", "vocab")}<div class="grow"><div class="t">Vocabulary & linking words</div><div class="s">${C.vocab.length} high-value words for writing and speaking</div></div><span style="color:var(--faint)">${ic("right")}</span></a>
+  <div class="card callout">${tile("info", "gold")}<div class="muted grow">Also take the free official practice tests on celpip.ca. They're the closest thing to the real exam. Do at least two full, timed tests before test day.</div></div>`;
 };
 
 function mdTable(text) {
@@ -253,14 +335,16 @@ function readingView(r) {
     cleanup = stop;
   });
   return `<div class="card"><div class="row"><div class="grow"><h2>${esc(r.title)}</h2><div class="muted">${esc(r.part)}</div></div><div class="timer" id="timer"></div></div>
-    <h3>Read the text</h3><div class="passage">${mdTable(r.passage)}</div></div>
+    <h3 style="margin-top:16px">Read the text</h3><div class="passage">${mdTable(r.passage)}</div></div>
     <div class="card" id="qs">${questionsHTML(qs)}
     <div class="btns"><button class="btn block" id="submit">Submit answers</button></div><div id="result"></div></div>`;
 }
 function resultBox(score, total) {
   const pct = score / total;
-  const msg = pct === 1 ? "Perfect! 🎉" : pct >= .8 ? "Strong – CLB 9+ territory." : pct >= .6 ? "Good. Review the red answers." : "Keep practising – go over the red answers, then try again tomorrow.";
-  return `<div class="card" style="margin-top:12px;text-align:center"><div class="big">${score}/${total}</div><div class="muted">${msg}</div><div class="btns" style="justify-content:center"><a class="btn" href="#today">Back to today</a></div></div>`;
+  const msg = pct === 1 ? "Perfect score." : pct >= .8 ? "Strong — CLB 9+ territory." : pct >= .6 ? "Good. Review the red answers." : "Keep practising. Go over the red answers, then try again tomorrow.";
+  return `<div class="card result" style="margin-top:14px">${ring(score, total, 120, `${score}/${total}`, `${Math.round(pct * 100)}%`)}
+    <h2 style="margin-top:6px">${pct === 1 ? "Excellent" : pct >= .6 ? "Nice work" : "Good effort"}</h2><div class="muted">${msg}</div>
+    <div class="btns" style="justify-content:center"><a class="btn" href="#today">Back to today</a></div></div>`;
 }
 
 function listeningView(l) {
@@ -270,7 +354,7 @@ function listeningView(l) {
   setTimeout(() => {
     const play = async () => {
       if (playing) return; playing = true; played++;
-      $("#play").disabled = true; $("#play").textContent = "▶ Playing…";
+      $("#play").disabled = true; $("#play").innerHTML = ic("headphones") + " Playing…";
       const speakers = [...new Set(l.script.map(s => s[0]))];
       for (const [who, line] of l.script) {
         if (!playing) break;
@@ -292,7 +376,7 @@ function listeningView(l) {
   });
   return `<div class="card"><h2>${esc(l.title)}</h2><div class="muted">${esc(l.part)}</div>
     <p class="muted">Your phone reads the conversation aloud. Listen once, like the real test, then answer. Turn up the volume and turn off silent mode on iPhone.</p>
-    <div class="btns"><button class="btn block" id="play">▶ Play recording</button></div>
+    <div class="btns"><button class="btn block" id="play">${ic("play")} Play recording</button></div>
     <div class="btns"><button class="btn ghost" id="skip">No sound? Show questions</button></div></div>
     <div class="card hidden" id="qs">${questionsHTML(qs)}
     <div class="btns"><button class="btn block" id="submit">Submit answers</button></div><div id="result"></div></div>`;
@@ -339,7 +423,7 @@ function speakingView(t) {
       try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch { stream = null; $("#micnote").textContent = "Microphone not available – practise speaking aloud with the timer."; }
       $("#phase").textContent = "Preparation";
       stopT = startTimer($("#timer"), t.prep / 60, async () => {
-        $("#phase").textContent = "Speak now 🎙️";
+        $("#phase").textContent = "Speak now";
         if (stream && window.MediaRecorder) {
           chunks = []; rec = new MediaRecorder(stream);
           rec.ondataavailable = e => e.data.size && chunks.push(e.data);
@@ -392,23 +476,34 @@ V.french = (sub, id) => {
   setHeader("French");
   const cu = currentUnit();
   const learned = allWords.filter(w => S.srs[w.key] && S.srs[w.key].box >= 3).length;
+  const started = introduced().length;
   return `
-  <div class="card"><h2>Your French path</h2>
-    <div class="muted">${introduced().length} of ${allWords.length} words started · ${learned} well known</div>
-    <div class="bar" style="margin-top:8px"><i style="width:${introduced().length / allWords.length * 100}%"></i></div>
-    <div class="btns"><a class="btn" href="#french/cards">Flashcards</a><a class="btn ghost" href="#french/quiz">Quiz</a><a class="btn ghost" href="#french/exam">TEF / TCF goals</a></div></div>
-  <div class="card"><h2>Units</h2><div class="list">${F.units.map(u => `<a href="#french/unit/${u.id}"><span>${u.id <= cu ? "" : "🔒 "}${u.id}. ${esc(u.title)}<br><span class="muted">${u.level}</span></span><span class="chip ${u.id < cu ? "good" : ""}">${u.id < cu ? "done" : u.id === cu ? "now" : "later"}</span></a>`).join("")}</div>
-  <p class="muted">New units open automatically as your daily flashcards introduce their words (8 new words a day ≈ one unit every 2 days). You can read any unit early.</p></div>`;
+  <section class="hero" style="background:radial-gradient(420px 220px at 100% 0%, rgba(126,162,255,.45), transparent 70%),radial-gradient(380px 260px at -10% 120%, rgba(210,40,63,.35), transparent 70%),linear-gradient(155deg,#0B1020 10%,#1A2B66 100%)">
+    <div class="hero-top"><div class="grow"><div class="eyebrow">Your French path</div><h2>Unit ${cu} of ${F.units.length}</h2>
+      <div class="sub">${esc(F.units[cu - 1].title)} · ${F.units[cu - 1].level}</div></div>
+      ${ring(started, allWords.length, 92, `${Math.round(started / allWords.length * 100)}%`, "started")}</div>
+    <div class="hero-stats">
+      <div class="hero-stat"><b>${ic("layers")}${started}</b><span>words started</span></div>
+      <div class="hero-stat"><b>${ic("check")}${learned}</b><span>well known</span></div>
+      <div class="hero-stat"><b>${ic("target")}${dueCards().length}</b><span>due today</span></div>
+    </div>
+  </section>
+  <div class="btns" style="margin:0 0 14px"><a class="btn" href="#french/cards">${ic("layers")} Flashcards</a><a class="btn ghost" href="#french/quiz">${ic("target")} Quiz</a></div>
+  <a class="card task" href="#french/exam" style="padding:16px">${tile("trophy", "gold")}<div class="grow"><div class="t">TEF / TCF Canada goals</div><div class="s">Why NCLC 7 matters, plus a 12-month plan</div></div><span style="color:var(--faint)">${ic("right")}</span></a>
+  <div class="section-title"><span>Units</span><span>A1 → B1</span></div>
+  <div class="card"><div class="list">${F.units.map(u => `<a href="#french/unit/${u.id}"><div class="unitnum ${u.id < cu ? "done" : u.id === cu ? "now" : ""}">${u.id < cu ? ic("check") : u.id}</div>
+    <div class="grow"><div class="lt">${esc(u.title)}</div><div class="ls">${u.level}${u.id > cu ? " · opens later" : u.id === cu ? " · current" : ""}</div></div>${u.id > cu ? `<span style="color:var(--faint)">${ic("lock")}</span>` : `<span style="color:var(--faint)">${ic("right")}</span>`}</a>`).join("")}</div>
+  <p class="muted" style="margin:12px 0 0">New units open automatically as your daily flashcards introduce their words. You can read any unit early.</p></div>`;
 };
 
 function unitView(u) {
   setHeader(`Unit ${u.id}`, true);
   return `<div class="card"><h2>${esc(u.title)}</h2><span class="chip">${u.level}</span>
     <h3>Lesson</h3><div class="grammar">${u.grammar}</div>
-    <h3>Words (tap 🔊 to hear)</h3>${u.words.map(([fr, en]) => `<div class="wordrow"><button class="speakword" onclick='sayFr(${JSON.stringify(fr)})'>🔊</button><b>${esc(fr)}</b><span class="muted grow">– ${esc(en)}</span></div>`).join("")}
-    <h3>Example sentences</h3>${u.sentences.map(([fr, en]) => `<div class="wordrow"><button class="speakword" onclick='sayFr(${JSON.stringify(fr)})'>🔊</button><span class="grow"><b>${esc(fr)}</b><br><span class="muted">${esc(en)}</span></span></div>`).join("")}
+    <h3>Words · tap to hear</h3>${u.words.map(([fr, en]) => `<div class="wordrow"><button class="speakword" onclick='sayFr(${JSON.stringify(fr)})'>${ic("volume")}</button><b>${esc(fr)}</b><span class="muted grow">– ${esc(en)}</span></div>`).join("")}
+    <h3>Example sentences</h3>${u.sentences.map(([fr, en]) => `<div class="wordrow"><button class="speakword" onclick='sayFr(${JSON.stringify(fr)})'>${ic("volume")}</button><span class="grow"><b>${esc(fr)}</b><br><span class="muted">${esc(en)}</span></span></div>`).join("")}
     <p class="muted">Say each sentence out loud 3 times after the phone. Speaking out loud is the fastest way to remember.</p>
-    <div class="btns"><button class="btn block" id="lessondone" ${doneToday("fr-lesson") ? "disabled" : ""}>${doneToday("fr-lesson") ? "✅ Lesson done today" : "I've studied this lesson"}</button></div></div>`;
+    <div class="btns"><button class="btn block" id="lessondone" ${doneToday("fr-lesson") ? "disabled" : ""}>${doneToday("fr-lesson") ? "Lesson done today" : "I've studied this lesson"}</button></div></div>`;
 }
 document.addEventListener("click", e => {
   if (e.target.id !== "lessondone") return;
@@ -429,10 +524,10 @@ function shadowView() {
     $("#shdone").onclick = () => { markDone("fr-shadow", "french-speaking", "shadow", sents.length, sents.length); location.hash = "#today"; };
     cleanup = () => speechSynthesis && speechSynthesis.cancel();
   });
-  return `<div class="card"><h2>🗣️ Shadowing</h2>
+  return `<div class="card"><div class="card-head">${tile("repeat", "shadow")}<h2>Shadowing</h2></div>
     <div class="muted">Play a sentence, pause, then say it out loud. Copy the rhythm and the sounds, not only the words. Do each sentence 3 times. "Play all" leaves a gap after each sentence for you to repeat.</div>
-    <div class="btns"><button class="btn" id="playall">▶ Play all with pauses</button></div></div>
-    <div class="card">${sents.map(([fr, en]) => `<div class="wordrow"><button class="speakword" onclick='sayFr(${JSON.stringify(fr)})'>🔊</button><span class="grow"><b>${esc(fr)}</b><br><span class="muted">${esc(en)}</span></span></div>`).join("")}
+    <div class="btns"><button class="btn" id="playall">${ic("play")} Play all with pauses</button></div></div>
+    <div class="card">${sents.map(([fr, en]) => `<div class="wordrow"><button class="speakword" onclick='sayFr(${JSON.stringify(fr)})'>${ic("volume")}</button><span class="grow"><b>${esc(fr)}</b><br><span class="muted">${esc(en)}</span></span></div>`).join("")}
     <div class="btns"><button class="btn block" id="shdone">I repeated them all</button></div></div>`;
 }
 
@@ -451,7 +546,7 @@ function frWriteView() {
     };
   });
   const checks = ["I wrote 5 full sentences", "I used at least 5 words from this unit", "Each sentence has a verb in the right form", "I checked le/la/les and un/une", "I read my sentences out loud"];
-  return `<div class="card"><h2>✍️ Unit ${u.id}: ${esc(u.title)}</h2>
+  return `<div class="card"><div class="card-head">${tile("pen", "lesson")}<h2>Unit ${u.id}: ${esc(u.title)}</h2></div>
     <div class="muted">Write 5 sentences about your own life (family, work, your plans for Canada) using words from this unit. Short and correct is better than long.</div>
     <h3>Words to use</h3><div class="muted">${u.words.map(w => esc(w[0])).join(" · ")}</div></div>
     <div class="card"><textarea id="frtext" placeholder="1. …" autocapitalize="sentences" lang="fr" style="min-height:180px"></textarea>
@@ -472,7 +567,7 @@ function cardsView() {
   const queue = shuffle(dueCards()).slice(0, 40).concat(newCardsToday());
   const total = queue.length; let i = 0, right = 0, flipped = false;
   const missed = new Set();
-  if (!total) return `<div class="card" style="text-align:center"><div class="big">🎉</div><h2>All done for today</h2><p class="muted">Come back tomorrow for reviews and new words.</p><a class="btn" href="#today">Back to today</a></div>`;
+  if (!total) return `<div class="card result">${ring(1, 1, 120, ic("check"), "")}<h2>All done for today</h2><p class="muted">Come back tomorrow for reviews and new words.</p><a class="btn" href="#today">Back to today</a></div>`;
   const render = () => {
     if (i >= queue.length) {
       if (!doneToday("fr-cards")) markDone("fr-cards", "french-cards", "cards", right, total);
@@ -481,8 +576,8 @@ function cardsView() {
     const w = queue[i]; flipped = false;
     const isNew = !S.srs[w.key];
     $("#fc").innerHTML = `<div class="muted" style="text-align:center">${Math.min(i + 1, queue.length)} / ${queue.length} ${isNew ? '· <span class="chip good">new word</span>' : ""} · Unit ${w.unit}</div>
-      <div class="card flash" id="flip"><div class="fr">${esc(w.fr)}</div><div class="en hidden" id="en">${esc(w.en)}</div><div class="muted" id="hint" style="margin-top:14px">Tap to see the meaning</div></div>
-      <div class="btns"><button class="btn ghost" id="say">🔊 Listen</button></div>
+      <div class="card flash" id="flip"><div class="fr">${esc(w.fr)}</div><div class="en hidden" id="en">${esc(w.en)}</div><div class="muted hint" id="hint" style="margin-top:14px">Tap to see the meaning</div></div>
+      <div class="btns"><button class="btn ghost" id="say">${ic("volume")} Listen</button></div>
       <div class="btns hidden" id="gr"><button class="btn bad" style="flex:1" id="again">Again</button><button class="btn good" style="flex:1" id="got">I knew it</button></div>`;
     sayFr(w.fr);
     $("#say").onclick = () => sayFr(w.fr);
@@ -507,7 +602,7 @@ function frQuizView() {
     const type = n % 4;
     if (type === 0) qs.push({ q: `"${w.fr}" means…`, options: shuffle([w.en, ...others(w, "en")]), correct: w.en, say: w.fr });
     else if (type === 1) qs.push({ q: `How do you say "${w.en}" in French?`, options: shuffle([w.fr, ...others(w, "fr")]), correct: w.fr });
-    else if (type === 2) qs.push({ q: `🔊 Listen and choose what you hear`, options: shuffle([w.fr, ...others(w, "fr")]), correct: w.fr, audio: w.fr });
+    else if (type === 2) qs.push({ q: `Listen and choose what you hear`, options: shuffle([w.fr, ...others(w, "fr")]), correct: w.fr, audio: w.fr });
     else {
       const s = si < sentOrder.length ? sentOrder[si++] : null;
       if (s) qs.push({ q: `"${s[0]}" means…`, options: shuffle([s[1], ...pick(sentPool.filter(x => x !== s), 3).map(x => x[1])]), correct: s[1], say: s[0] });
@@ -521,7 +616,7 @@ function frQuizView() {
     const q = qs[i];
     $("#fq").innerHTML = `<div class="muted">Question ${i + 1} / ${qs.length}</div><div class="bar" style="margin:6px 0 12px"><i style="width:${i / qs.length * 100}%"></i></div>
       <div class="q" style="font-size:18px">${esc(q.q)}</div>
-      ${q.audio ? `<div class="btns"><button class="btn ghost" id="replay">🔊 Play again</button></div>` : ""}
+      ${q.audio ? `<div class="btns"><button class="btn ghost" id="replay">${ic("volume")} Play again</button></div>` : ""}
       ${q.options.map((o, j) => `<button class="opt" data-j="${j}">${esc(o)}</button>`).join("")}
       <div id="next"></div>`;
     if (q.audio) { sayFr(q.audio); $("#replay").onclick = () => sayFr(q.audio); }
@@ -541,7 +636,7 @@ function frQuizView() {
 
 /* ----- Test dates ----- */
 V.dates = () => {
-  setHeader("CELPIP test dates");
+  setHeader("Test dates");
   setTimeout(async () => {
     const el = $("#sessions");
     let d;
@@ -565,23 +660,24 @@ V.dates = () => {
       const latest = c.sessions.length ? c.sessions[c.sessions.length - 1].date : null;
       const topic = c.public_topic;
       el.innerHTML = `
-        <div class="card"><div class="row"><label class="grow" for="city"><b>City</b></label>
-          <select id="city" style="font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)">
+        <div class="card row">${tile("pin", "maple")}<label class="grow" for="city" style="font-weight:650;white-space:nowrap">Test city</label>
+          <select id="city" style="max-width:62%">
           ${keys.map(x => `<option value="${x}" ${x === k ? "selected" : ""}>${esc(cities[x].name)} (${cities[x].sessions.filter(s => s.available).length} open)</option>`).join("")}</select></div></div>
-        <div class="card"><h2>${open.length} session${open.length === 1 ? "" : "s"} with seats in ${esc(c.name)}</h2>
-          <div class="muted">Last checked ${new Date(c.checked_at).toLocaleString()}${latest ? ` · dates listed up to ${fmt(latest)}` : ""}</div></div>
-        ${topic ? `<div class="card"><h2>🔔 Get seat alerts for ${esc(c.name)}</h2>
-          <div class="muted">Free phone alerts when a seat opens or new dates are released. Checked every 3 hours.</div>
-          <ol class="muted" style="padding-left:20px">
+        <section class="hero" style="padding-bottom:18px"><div class="eyebrow">${esc(c.name)} · CELPIP-General</div>
+          <h2>${open.length} session${open.length === 1 ? "" : "s"} open</h2>
+          <div class="sub">Checked ${new Date(c.checked_at).toLocaleString(undefined, { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })}${latest ? ` · dates listed to ${fmt(latest)}` : ""}</div></section>
+        ${topic ? `<div class="card"><div class="card-head">${tile("bell", "gold")}<div><h2>Seat alerts for ${esc(c.name)}</h2><div class="muted">Free. Checked every 3 hours.</div></div></div>
+          <ol class="steps">
             <li>Install <b>ntfy</b>: <a href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener">Android</a> · <a href="https://apps.apple.com/app/ntfy/id1625396347" target="_blank" rel="noopener">iPhone</a></li>
             <li>In ntfy, tap <b>+</b> and subscribe to this channel:</li></ol>
-          <div class="row" style="background:var(--chip);border-radius:10px;padding:10px 12px"><code class="grow" style="font-size:15px;word-break:break-all">${esc(topic)}</code>
-            <button class="btn ghost" id="copytopic" style="min-height:36px;padding:8px 12px">Copy</button></div>
-          <div class="btns"><a class="btn" href="ntfy://ntfy.sh/${encodeURIComponent(topic)}">Open in ntfy</a>
-            <button class="btn ghost" id="sharetopic">Share with a friend</button></div></div>` : ""}
-        <div class="card">${open.length ? open.map(s => `<div class="session"><div class="row"><div class="grow"><b>${fmt(s.date)} · ${esc(s.time)}</b><br><span class="muted">${esc(place(s))} – ${esc(s.centre)} · ${esc(s.price)}</span></div>
-          <a class="btn" href="${esc(s.register_url || "https://www.celpip.ca/take-celpip/find-a-test-date/")}" target="_blank" rel="noopener">Book</a></div></div>`).join("") : `<p class="muted">No open seats right now.${topic ? " Subscribe above to get an alert as soon as one appears." : ""}</p>`}</div>
-        <details class="card"><summary><b>Sold out (${c.sessions.length - open.length})</b></summary><div class="muted" style="margin-top:8px">${c.sessions.filter(s => !s.available).map(s => `${fmt(s.date)} ${esc(s.time)} – ${esc(place(s))}`).join("<br>") || "None"}</div></details>`;
+          <div class="topicbox"><code>${esc(topic)}</code><button class="btn ghost sm" id="copytopic">${ic("copy")} Copy</button></div>
+          <div class="btns"><a class="btn gold" href="ntfy://ntfy.sh/${encodeURIComponent(topic)}">${ic("bell")} Open in ntfy</a>
+            <button class="btn ghost" id="sharetopic">${ic("share")} Share</button></div></div>` : ""}
+        <div class="section-title"><span>Open sessions</span><span>${open.length}</span></div><div class="card">${open.length ? open.map(s => { const d = new Date(s.date + "T12:00:00"); return `<div class="session">
+          <div class="datebadge"><small>${d.toLocaleDateString(undefined, { month: "short" })}</small><b>${d.getDate()}</b></div>
+          <div class="grow"><div style="font-weight:650">${d.toLocaleDateString(undefined, { weekday: "short" })} · ${esc(s.time.replace(/^0/, ""))}</div><div class="muted">${esc(place(s))} · ${esc(s.price.replace(" NGN", ""))}</div></div>
+          <a class="btn sm" href="${esc(s.register_url || "https://www.celpip.ca/take-celpip/find-a-test-date/")}" target="_blank" rel="noopener">Book</a></div>`; }).join("") : `<p class="muted">No open seats right now.${topic ? " Subscribe above to get an alert as soon as one appears." : ""}</p>`}</div>
+        <details class="card"><summary><span>Sold out · ${c.sessions.length - open.length}</span><span style="color:var(--faint)">${ic("right")}</span></summary><div class="muted" style="margin-top:8px">${c.sessions.filter(s => !s.available).map(s => `${fmt(s.date)} ${esc(s.time)} – ${esc(place(s))}`).join("<br>") || "None"}</div></details>`;
       $("#city").onchange = e => { S.settings.city = e.target.value; save(); render(); };
       if (topic) {
         $("#copytopic").onclick = async () => { try { await navigator.clipboard.writeText(topic); $("#copytopic").textContent = "Copied ✓"; } catch { prompt("Copy this channel name:", topic); } };
@@ -601,7 +697,7 @@ V.dates = () => {
 /* ----- Progress ----- */
 V.progress = () => {
   setHeader("Progress");
-  const skills = [["reading", "📖 Reading"], ["listening", "🎧 Listening"], ["writing", "✍️ Writing"], ["speaking", "🎙️ Speaking"], ["french-quiz", "🧠 French quiz"], ["french-cards", "🃏 Flashcards"]];
+  const skills = [["reading"], ["listening"], ["writing"], ["speaking"], ["french-quiz"], ["french-cards"]];
   const avg = sk => { const h = S.history.filter(x => x.skill === sk).slice(-7); return h.length ? Math.round(h.reduce((a, x) => a + x.score / x.total, 0) / h.length * 100) : null; };
   const daysActive = Object.keys(S.days).length;
   setTimeout(() => {
@@ -612,16 +708,19 @@ V.progress = () => {
     $("#export").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: "application/json" })); a.download = `express-prep-backup-${todayISO()}.json`; a.click(); };
     $("#import").onchange = async e => { const f = e.target.files[0]; if (!f) return; try { const d = JSON.parse(await f.text()); if (!d.srs || !d.days) throw 0; if (confirm("Replace all progress on this phone with the backup?")) { S = d; save(); route(); } } catch { alert("That file isn't a valid backup."); } };
   });
-  return `<div class="card row"><div class="stat"><b>🔥 ${streak()}</b><span>day streak</span></div><div class="stat"><b>${daysActive}</b><span>days studied</span></div><div class="stat"><b>${introduced().length}</b><span>French words</span></div></div>
-  <div class="card"><h2>Average of last 7 attempts</h2>${skills.map(([k, n]) => { const a = avg(k); return `<div style="margin:10px 0"><div class="row"><span class="grow">${n}</span><b>${a === null ? "–" : a + "%"}</b></div><div class="bar"><i style="width:${a || 0}%"></i></div></div>`; }).join("")}
-  <p class="muted">Rough guide for CELPIP reading/listening practice: 80%+ ≈ CLB 9, 65–80% ≈ CLB 7–8.</p></div>
-  <div class="card"><h2>Recent activity</h2>${S.history.slice(-12).reverse().map(h => `<div class="wordrow"><span class="grow">${h.date} · ${h.skill}</span><b>${h.score}/${h.total}</b></div>`).join("") || '<p class="muted">Nothing yet – start with Today.</p>'}</div>
-  <div class="card"><h2>Settings</h2>
-    <label class="row" style="margin:8px 0"><span class="grow">CELPIP exam date</span><input type="date" id="cd"></label>
-    <label class="row" style="margin:8px 0"><span class="grow">French exam date</span><input type="date" id="fd"></label>
-    <label class="row" style="margin:8px 0"><span class="grow">New French words per day <span class="muted">(blank = automatic)</span></span><input type="text" inputmode="numeric" id="np" style="width:60px"></label>
-    <div class="btns"><button class="btn ghost" id="export">Download backup</button><label class="btn ghost">Restore backup<input type="file" id="import" accept="application/json" class="hidden"></label></div>
-    <p class="muted">Progress is saved on this phone only, so each of you has your own scores.</p></div>`;
+  return `<div class="stats" style="margin-bottom:14px"><div class="stat"><b>${streak()}</b><span>day streak</span></div><div class="stat"><b>${daysActive}</b><span>days studied</span></div><div class="stat"><b>${introduced().length}</b><span>French words</span></div></div>
+  <div class="section-title"><span>Skills</span><span>last 7 attempts</span></div>
+  <div class="card">${skills.map(([k]) => { const a = avg(k); const [icon, tone, name] = SKILL[k]; return `<div class="skillrow">${tile(icon, tone)}<div class="grow"><div style="font-weight:600;font-size:15px;margin-bottom:6px">${name}</div><div class="bar tone-${tone}"><i style="width:${a || 0}%"></i></div></div><div class="pct">${a === null ? "–" : a + "%"}</div></div>`; }).join("")}
+  <p class="muted" style="margin:12px 0 0">A rough guide for reading and listening practice: 80%+ ≈ CLB 9, and 65–80% ≈ CLB 7–8.</p></div>
+  <div class="section-title"><span>Recent activity</span></div>
+  <div class="card">${S.history.slice(-10).reverse().map(h => { const [icon, tone, name] = SKILL[h.skill] || ["spark", "gold", h.skill]; return `<div class="skillrow">${tile(icon, tone)}<div class="grow"><div style="font-weight:600">${name}</div><div class="muted">${new Date(h.date + "T12:00:00").toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" })}</div></div><span class="chip ${h.score / h.total >= .8 ? "good" : ""}">${h.score}/${h.total}</span></div>`; }).join("") || '<p class="muted" style="margin:0">Nothing yet. Start with Today.</p>'}</div>
+  <div class="section-title"><span>Settings</span></div>
+  <div class="card">
+    <label class="setting"><span class="grow">CELPIP exam date</span><input type="date" id="cd"></label>
+    <label class="setting"><span class="grow">French exam date</span><input type="date" id="fd"></label>
+    <label class="setting"><span class="grow">New French words a day<div class="muted">Leave blank for automatic</div></span><input type="text" inputmode="numeric" id="np" style="width:72px;text-align:center"></label>
+    <div class="btns"><button class="btn ghost" id="export">${ic("download")} Backup</button><label class="btn ghost">${ic("upload")} Restore<input type="file" id="import" accept="application/json" class="hidden"></label></div>
+    <p class="muted" style="margin:12px 0 0">Progress is saved on this phone only, so each person has their own scores.</p></div>`;
 };
 
 /* ---------- router ---------- */
@@ -634,6 +733,9 @@ function route() {
   document.querySelectorAll("#tabs a").forEach(a => a.classList.toggle("on", a.dataset.tab === (V[tab] ? tab : "today")));
   window.scrollTo(0, 0);
 }
+document.querySelectorAll("#tabs a").forEach(a => a.insertAdjacentHTML("afterbegin", ic(a.dataset.icon)));
+$("#back").innerHTML = ic("left");
+addEventListener("scroll", () => $("#hdr").classList.toggle("scrolled", scrollY > 4), { passive: true });
 addEventListener("hashchange", route);
 route();
 
