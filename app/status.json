@@ -1,10 +1,10 @@
 {
- "checked_at": "2026-11-29T13:04+01:00",
+ "checked_at": "2026-11-29T21:38+01:00",
  "cities": {
   "lagos": {
    "name": "Lagos",
    "public_topic": "celpip-seats-lagos-89e2j",
-   "checked_at": "2026-11-29T13:04+01:00",
+   "checked_at": "2026-11-29T21:38+01:00",
    "open_count": 11,
    "sessions": [
     {
@@ -705,7 +705,7 @@
   "abuja": {
    "name": "Abuja",
    "public_topic": "celpip-seats-abuja-89e2j",
-   "checked_at": "2026-11-29T13:04+01:00",
+   "checked_at": "2026-11-29T21:38+01:00",
    "open_count": 6,
    "sessions": [
     {
@@ -867,8 +867,8 @@
   "port-harcourt": {
    "name": "Port Harcourt",
    "public_topic": "celpip-seats-portharcourt-89e2j",
-   "checked_at": "2026-11-29T13:04+01:00",
-   "open_count": 111,
+   "checked_at": "2026-11-29T21:38+01:00",
+   "open_count": 110,
    "sessions": [
     {
      "id": "2026-12-02|01:00 PM|Topscan Inspections Limited",
@@ -1131,7 +1131,7 @@
      "centre": "Topscan Inspections Limited",
      "address": "No. 49b Birabi Street, G.R.A, Phase 1 , Port Harcourt",
      "price": "₦229000 NGN",
-     "available": true,
+     "available": false,
      "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=632&siteCode=NG6151.G.121826.1"
     },
     {
@@ -2206,8 +2206,8 @@
   "asaba": {
    "name": "Asaba",
    "public_topic": "celpip-seats-asaba-89e2j",
-   "checked_at": "2026-11-29T13:04+01:00",
-   "open_count": 40,
+   "checked_at": "2026-11-29T21:38+01:00",
+   "open_count": 39,
    "sessions": [
     {
      "id": "2026-12-03|02:00 PM|Initiative for Development Education and Learning",
@@ -2327,7 +2327,7 @@
      "centre": "Initiative for Development Education and Learning",
      "address": "37 Jesus Saves Road (near Presidential Lodge), off Summit Road , Asaba",
      "price": "₦229000 NGN",
-     "available": true,
+     "available": false,
      "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=610&siteCode=NG5347.G.121126.1"
     },
     {
