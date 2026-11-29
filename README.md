@@ -1,7 +1,11 @@
 # Express Prep: CELPIP + French study app, with CELPIP seat alerts for Nigeria
 
-App: **https://expressprep.pages.dev** (hosted free on Cloudflare Pages, which publishes the `app/` folder automatically on every push).
-The old link https://okikijoshua.github.io/express-prep/ still works as a backup.
+- **Home page:** https://expressprep.pages.dev
+- **Study app:** https://expressprep.pages.dev/app/
+
+Both are hosted free on Cloudflare Pages, which publishes the `app/` folder automatically on every push. The old link https://okikijoshua.github.io/express-prep/ still works as a backup.
+
+Phones that installed the app before it moved to `/app/` still work: opening the home-screen icon goes straight to the app.
 
 There are two parts. Both are free.
 
@@ -39,7 +43,7 @@ To subscribe: install **ntfy** ([Android](https://play.google.com/store/apps/det
 ## Setting up a phone
 1. Install **ntfy** and subscribe to the channel you want: your private one, or a public city channel.
    - On Samsung, also go to **Settings → Apps → ntfy → Battery → Unrestricted**, so alerts aren't delayed.
-2. Open **https://expressprep.pages.dev**.
+2. Open **https://expressprep.pages.dev/app/**.
    - **iPhone:** use **Safari**, then tap **Share → Add to Home Screen**.
    - **Android:** use **Chrome**, then tap **⋮ → Install app** (or **Add to Home screen**).
 3. Open the app from the home screen, then enter your CELPIP date on **Today**.
@@ -48,7 +52,7 @@ To subscribe: install **ntfy** ([Android](https://play.google.com/store/apps/det
 
 ## Maintenance (already set up on GitHub)
 - **Secret** `NTFY_TOPIC`: your private channel.
-- **Variable** `APP_URL`: the link the study reminder opens.
+- **Variable** `APP_URL`: the link the study reminder opens (`https://expressprep.pages.dev/app/#today`).
 - **Optional variable** `PRIVATE_CITY`: which city your private channel follows (`lagos`, `abuja`, `port-harcourt` or `asaba`). Add `PRIVATE_CITY: ${{ vars.PRIVATE_CITY }}` under `env:` in `.github/workflows/celpip-tracker.yml` to use it.
 - **Add a city:** add a line to `tracker/cities.json`, using the country and region names exactly as they appear in the filter on celpip.ca, plus a new channel name. All cities are checked in one run with a pause between each, so celpip.ca only gets a few requests every 3 hours, however many people subscribe.
 - **If the tracker gets blocked:** celpip.ca is protected by Cloudflare. The tracker doesn't try to get around it. If every city fails for 6 runs in a row (about 18 hours), your private channel gets a "can't reach the site" alert. You can also run the checker from your own Mac:
@@ -68,5 +72,8 @@ To subscribe: install **ntfy** ([Android](https://play.google.com/store/apps/det
 - `tracker/cities.json`: the cities and their public channel names
 - `.github/workflows/celpip-tracker.yml`: runs the checker every 3 hours
 - `.github/workflows/pages.yml`: publishes `app/` to the backup GitHub Pages link (Cloudflare Pages publishes the main link by itself)
-- `app/`: the study app (`index.html`, `app.js`, and the content in `data/celpip.js` and `data/french.js`)
+- `app/app/`: the study app (`index.html`, `app.js`, and the content in `data/celpip.js` and `data/french.js`)
+- `site/`: the home page (React, Tailwind, GSAP, Lenis). Edit it in `site/src`, then run `npm install` (first time only) and `npm run build` inside `site/`. The build copies the page into `app/` (`index.html`, `assets/`, `sw.js`); commit those files too, because Cloudflare doesn't run a build.
+  - Hero background: "Background Paths" by Kokonut UI (MIT), as listed on 21st.dev.
+  - Headline animation: SplitText from React Bits.
 - `tools/make_icons.py`: regenerates the app icons

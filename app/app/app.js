@@ -641,7 +641,7 @@ V.dates = () => {
     const el = $("#sessions");
     let d;
     try {
-      const r = await fetch("status.json?t=" + Date.now(), { cache: "no-store" });
+      const r = await fetch("../status.json?t=" + Date.now(), { cache: "no-store" });
       if (!r.ok) throw new Error(r.status);
       d = await r.json();
     } catch (e) {

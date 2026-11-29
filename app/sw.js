@@ -1,28 +1,13 @@
-// Offline support: app files are cached; status.json always tries the network first.
-const CACHE = "express-prep-v6";
-const SHELL = ["./", "index.html", "app.js", "data/celpip.js", "data/french.js", "manifest.webmanifest",
-  "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
-
-self.addEventListener("install", e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
-});
+// The study app used to live at the site root with its own offline cache.
+// It now lives in /app/ with its own worker. This worker clears the old root
+// cache, removes itself, and reloads open pages so they get the new site.
+self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
-    .then(() => self.clients.claim()));
-});
-self.addEventListener("fetch", e => {
-  const url = new URL(e.request.url);
-  if (url.origin !== location.origin) return;
-  if (url.pathname.endsWith("status.json")) {
-    e.respondWith(fetch(e.request).catch(() => caches.match("status.json", { ignoreSearch: true })));
-    return;
-  }
-  // stale-while-revalidate for the app shell, so updates arrive on the next open
-  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(hit => {
-    const net = fetch(e.request).then(res => {
-      if (res.ok) caches.open(CACHE).then(c => c.put(e.request, res.clone()));
-      return res;
-    }).catch(() => hit);
-    return hit || net;
-  }));
+  e.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(k => !k.startsWith("express-prep-app-")).map(k => caches.delete(k)));
+    await self.registration.unregister();
+    const pages = await self.clients.matchAll({ type: "window" });
+    pages.forEach(p => p.navigate(p.url));
+  })());
 });

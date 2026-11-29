@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Express Prep · CELPIP and French for Express Entry</title>
+<meta name="description" content="Free daily CELPIP practice, beginner French for TEF and TCF Canada, and CELPIP seat alerts for Lagos, Abuja, Port Harcourt and Asaba.">
+<meta name="theme-color" content="#0B1020">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script>
+  // Phones that installed the study app before it moved to /app/ open this page
+  // from the home screen. Send them straight to the app.
+  if (window.matchMedia("(display-mode: standalone)").matches || navigator.standalone) {
+    location.replace("app/" + (location.hash || "#today"));
+  }
+  // Retire the old root service worker (it cached the previous app here).
+  if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistration("./").then(function (r) {
+    if (r && r.scope === new URL("./", location.href).href) navigator.serviceWorker.register("sw.js");
+  });
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="root"></div>
+<script type="module" src="/src/main.tsx"></script>
+</body>
+</html>
