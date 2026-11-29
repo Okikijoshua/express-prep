@@ -76,4 +76,4 @@ To subscribe: install **ntfy** ([Android](https://play.google.com/store/apps/det
 - `site/`: the home page (React, Tailwind, GSAP, Lenis). Edit it in `site/src`, then run `npm install` (first time only) and `npm run build` inside `site/`. The build copies the page into `app/` (`index.html`, `assets/`, `sw.js`); commit those files too, because Cloudflare doesn't run a build.
   - Hero background: "Background Paths" by Kokonut UI (MIT), as listed on 21st.dev.
   - Headline animation: SplitText from React Bits.
-- `tools/make_icons.py`: regenerates the app icons
+- `tools/make_icons.py`: redraws the app icons (needs Pillow and the Playfair Display font file; usage is at the top of the script)

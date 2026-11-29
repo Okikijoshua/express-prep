@@ -1,5 +1,5 @@
 // Offline support: app files are cached; status.json always tries the network first.
-const CACHE = "express-prep-app-v7";
+const CACHE = "express-prep-app-v8";
 const SHELL = ["./", "index.html", "app.js", "data/celpip.js", "data/french.js", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 
