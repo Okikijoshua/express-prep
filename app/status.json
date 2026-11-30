@@ -1,10 +1,10 @@
 {
- "checked_at": "2026-11-29T21:38+01:00",
+ "checked_at": "2026-11-30T03:44+01:00",
  "cities": {
   "lagos": {
    "name": "Lagos",
    "public_topic": "celpip-seats-lagos-89e2j",
-   "checked_at": "2026-11-29T21:38+01:00",
+   "checked_at": "2026-11-30T03:44+01:00",
    "open_count": 11,
    "sessions": [
     {
@@ -705,7 +705,7 @@
   "abuja": {
    "name": "Abuja",
    "public_topic": "celpip-seats-abuja-89e2j",
-   "checked_at": "2026-11-29T21:38+01:00",
+   "checked_at": "2026-11-30T03:44+01:00",
    "open_count": 6,
    "sessions": [
     {
@@ -867,7 +867,7 @@
   "port-harcourt": {
    "name": "Port Harcourt",
    "public_topic": "celpip-seats-portharcourt-89e2j",
-   "checked_at": "2026-11-29T21:38+01:00",
+   "checked_at": "2026-11-30T03:44+01:00",
    "open_count": 110,
    "sessions": [
     {
@@ -2206,7 +2206,7 @@
   "asaba": {
    "name": "Asaba",
    "public_topic": "celpip-seats-asaba-89e2j",
-   "checked_at": "2026-11-29T21:38+01:00",
+   "checked_at": "2026-11-30T03:44+01:00",
    "open_count": 39,
    "sessions": [
     {
