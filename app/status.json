@@ -1,10 +1,10 @@
 {
- "checked_at": "2026-12-04T15:57+01:00",
+ "checked_at": "2026-12-04T23:33+01:00",
  "cities": {
   "lagos": {
    "name": "Lagos",
    "public_topic": "celpip-seats-lagos-89e2j",
-   "checked_at": "2026-12-04T15:57+01:00",
+   "checked_at": "2026-12-04T23:33+01:00",
    "open_count": 25,
    "sessions": [
     {
@@ -92,7 +92,7 @@
      "centre": "LASU CBT18 Limited",
      "address": "Lagos State University Main Campus , Ojo",
      "price": "₦229000 NGN",
-     "available": false,
+     "available": true,
      "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=624&siteCode=NG6184.G.121026.1"
     },
     {
@@ -235,7 +235,7 @@
      "centre": "Dragnet Prometric Test Center",
      "address": "Katia Gardens, Plot 1676, 3rd Floor, Oladele Olashore Street / Off Sanusi Fafunwa Street, Victoria Island , Lagos",
      "price": "₦229000 NGN",
-     "available": false,
+     "available": true,
      "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=624&siteCode=NG8456.G.121726.2"
     },
     {
@@ -422,7 +422,7 @@
      "centre": "LASU CBT18 Limited",
      "address": "Lagos State University Main Campus , Ojo",
      "price": "₦259000 NGN",
-     "available": true,
+     "available": false,
      "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=624&siteCode=NG6184.G.012027.1"
     },
     {
@@ -576,7 +576,7 @@
      "centre": "Dragnet Prometric Test Center",
      "address": "Katia Gardens, Plot 1676, 3rd Floor, Oladele Olashore Street / Off Sanusi Fafunwa Street, Victoria Island , Lagos",
      "price": "₦259000 NGN",
-     "available": true,
+     "available": false,
      "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=624&siteCode=NG8456.G.020327.2"
     },
     {
@@ -804,8 +804,8 @@
   "abuja": {
    "name": "Abuja",
    "public_topic": "celpip-seats-abuja-89e2j",
-   "checked_at": "2026-12-04T15:57+01:00",
-   "open_count": 0,
+   "checked_at": "2026-12-04T23:33+01:00",
+   "open_count": 3,
    "sessions": [
     {
      "id": "2026-12-10|01:00 PM|Dragnet Test Center Abuja",
@@ -815,7 +815,7 @@
      "centre": "Dragnet Test Center Abuja",
      "address": "Galaxy Uniprep Center Suite 309 Plot 106 & 107 Ahmadu Bello Way, Kado District , Abuja",
      "price": "₦229000 NGN",
-     "available": false,
+     "available": true,
      "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=600&siteCode=NG5490.G.121026.2"
     },
     {
@@ -826,7 +826,7 @@
      "centre": "Dragnet Test Center Abuja",
      "address": "Galaxy Uniprep Center Suite 309 Plot 106 & 107 Ahmadu Bello Way, Kado District , Abuja",
      "price": "₦229000 NGN",
-     "available": false,
+     "available": true,
      "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=600&siteCode=NG5490.G.121026.1"
     },
     {
@@ -859,7 +859,7 @@
      "centre": "Dragnet Test Center Abuja",
      "address": "Galaxy Uniprep Center Suite 309 Plot 106 & 107 Ahmadu Bello Way, Kado District , Abuja",
      "price": "₦229000 NGN",
-     "available": false,
+     "available": true,
      "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=600&siteCode=NG5490.G.121226.2"
     },
     {
@@ -900,8 +900,8 @@
   "port-harcourt": {
    "name": "Port Harcourt",
    "public_topic": "celpip-seats-portharcourt-89e2j",
-   "checked_at": "2026-12-04T15:57+01:00",
-   "open_count": 99,
+   "checked_at": "2026-12-04T23:33+01:00",
+   "open_count": 98,
    "sessions": [
     {
      "id": "2026-12-09|01:00 PM|Topscan Inspections Limited",
@@ -977,7 +977,7 @@
      "centre": "Topscan Inspections Limited",
      "address": "No. 49b Birabi Street, G.R.A, Phase 1 , Port Harcourt",
      "price": "₦229000 NGN",
-     "available": true,
+     "available": false,
      "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=632&siteCode=NG6151.G.121226.2"
     },
     {
@@ -2129,8 +2129,8 @@
   "asaba": {
    "name": "Asaba",
    "public_topic": "celpip-seats-asaba-89e2j",
-   "checked_at": "2026-12-04T15:57+01:00",
-   "open_count": 34,
+   "checked_at": "2026-12-04T23:33+01:00",
+   "open_count": 32,
    "sessions": [
     {
      "id": "2026-12-09|02:00 PM|Initiative for Development Education and Learning",
@@ -2173,7 +2173,7 @@
      "centre": "Initiative for Development Education and Learning",
      "address": "37 Jesus Saves Road (near Presidential Lodge), off Summit Road , Asaba",
      "price": "₦229000 NGN",
-     "available": true,
+     "available": false,
      "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=610&siteCode=NG5347.G.121126.2"
     },
     {
@@ -2217,7 +2217,7 @@
      "centre": "Initiative for Development Education and Learning",
      "address": "37 Jesus Saves Road (near Presidential Lodge), off Summit Road , Asaba",
      "price": "₦229000 NGN",
-     "available": true,
+     "available": false,
      "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=610&siteCode=NG5347.G.121626.2"
     },
     {

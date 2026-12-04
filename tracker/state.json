@@ -86,11 +86,11 @@
     "2027-04-03|01:00 PM|Dragnet Prometric Test Center"
    ],
    "open": [
-    "2027-01-20|09:00 AM|LASU CBT18 Limited",
+    "2026-12-10|09:00 AM|LASU CBT18 Limited",
+    "2026-12-17|01:00 PM|Dragnet Prometric Test Center",
     "2027-01-21|09:00 AM|LASU CBT18 Limited",
     "2027-01-27|09:00 AM|LASU CBT18 Limited",
     "2027-01-28|09:00 AM|LASU CBT18 Limited",
-    "2027-02-03|01:00 PM|Dragnet Prometric Test Center",
     "2027-02-03|09:00 AM|Dragnet Prometric Test Center",
     "2027-02-04|01:00 PM|Dragnet Prometric Test Center",
     "2027-02-04|09:00 AM|Dragnet Prometric Test Center",
@@ -129,7 +129,11 @@
     "2026-12-16|01:00 PM|Dragnet Test Center Abuja",
     "2026-12-16|09:00 AM|Dragnet Test Center Abuja"
    ],
-   "open": [],
+   "open": [
+    "2026-12-10|01:00 PM|Dragnet Test Center Abuja",
+    "2026-12-10|09:00 AM|Dragnet Test Center Abuja",
+    "2026-12-12|01:00 PM|Dragnet Test Center Abuja"
+   ],
    "latest_date": "2026-12-16"
   },
   "port-harcourt": {
@@ -259,7 +263,6 @@
     "2026-12-10|09:00 AM|Topscan Inspections Limited",
     "2026-12-11|01:00 PM|Topscan Inspections Limited",
     "2026-12-11|09:00 AM|Topscan Inspections Limited",
-    "2026-12-12|01:00 PM|Topscan Inspections Limited",
     "2026-12-16|01:00 PM|Topscan Inspections Limited",
     "2026-12-17|01:00 PM|Topscan Inspections Limited",
     "2026-12-17|09:00 AM|Topscan Inspections Limited",
@@ -408,8 +411,6 @@
    "open": [
     "2026-12-09|02:00 PM|Initiative for Development Education and Learning",
     "2026-12-10|02:00 PM|Initiative for Development Education and Learning",
-    "2026-12-11|02:00 PM|Initiative for Development Education and Learning",
-    "2026-12-16|02:00 PM|Initiative for Development Education and Learning",
     "2027-01-07|09:00 AM|Initiative for Development Education and Learning",
     "2027-01-08|02:00 PM|Initiative for Development Education and Learning",
     "2027-01-09|02:00 PM|Initiative for Development Education and Learning",
@@ -445,5 +446,5 @@
   }
  },
  "private_started": "2026-11-27",
- "last_study_ping": "2026-11-29"
+ "last_study_ping": "2026-12-04"
 }
