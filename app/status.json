@@ -1,11 +1,11 @@
 {
- "checked_at": "2026-12-05T19:06+01:00",
+ "checked_at": "2026-12-06T01:11+01:00",
  "cities": {
   "lagos": {
    "name": "Lagos",
    "public_topic": "celpip-seats-lagos-89e2j",
-   "checked_at": "2026-12-05T19:06+01:00",
-   "open_count": 24,
+   "checked_at": "2026-12-06T01:11+01:00",
+   "open_count": 22,
    "sessions": [
     {
      "id": "2026-12-09|01:00 PM|Dragnet Prometric Test Center",
@@ -554,7 +554,7 @@
      "centre": "Dragnet Prometric Test Center",
      "address": "Katia Gardens, Plot 1676, 3rd Floor, Oladele Olashore Street / Off Sanusi Fafunwa Street, Victoria Island , Lagos",
      "price": "₦259000 NGN",
-     "available": true,
+     "available": false,
      "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=624&siteCode=NG8456.G.012927.1"
     },
     {
@@ -598,7 +598,7 @@
      "centre": "Dragnet Prometric Test Center",
      "address": "Katia Gardens, Plot 1676, 3rd Floor, Oladele Olashore Street / Off Sanusi Fafunwa Street, Victoria Island , Lagos",
      "price": "₦259000 NGN",
-     "available": true,
+     "available": false,
      "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=624&siteCode=NG8456.G.020427.2"
     },
     {
@@ -804,7 +804,7 @@
   "abuja": {
    "name": "Abuja",
    "public_topic": "celpip-seats-abuja-89e2j",
-   "checked_at": "2026-12-05T19:06+01:00",
+   "checked_at": "2026-12-06T01:11+01:00",
    "open_count": 0,
    "sessions": [
     {
@@ -900,7 +900,7 @@
   "port-harcourt": {
    "name": "Port Harcourt",
    "public_topic": "celpip-seats-portharcourt-89e2j",
-   "checked_at": "2026-12-05T19:06+01:00",
+   "checked_at": "2026-12-06T01:11+01:00",
    "open_count": 97,
    "sessions": [
     {
@@ -2129,8 +2129,8 @@
   "asaba": {
    "name": "Asaba",
    "public_topic": "celpip-seats-asaba-89e2j",
-   "checked_at": "2026-12-05T19:06+01:00",
-   "open_count": 33,
+   "checked_at": "2026-12-06T01:11+01:00",
+   "open_count": 32,
    "sessions": [
     {
      "id": "2026-12-09|02:00 PM|Initiative for Development Education and Learning",
@@ -2217,7 +2217,7 @@
      "centre": "Initiative for Development Education and Learning",
      "address": "37 Jesus Saves Road (near Presidential Lodge), off Summit Road , Asaba",
      "price": "₦229000 NGN",
-     "available": true,
+     "available": false,
      "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=610&siteCode=NG5347.G.121626.2"
     },
     {

@@ -4,8 +4,6 @@
  "cities": {
   "lagos": {
    "seen": [
-    "2026-12-05|01:00 PM|Dragnet Prometric Test Center",
-    "2026-12-05|09:00 AM|Dragnet Prometric Test Center",
     "2026-12-06|01:00 PM|Dragnet Prometric Test Center",
     "2026-12-06|09:00 AM|Dragnet Prometric Test Center",
     "2026-12-09|01:00 PM|Dragnet Prometric Test Center",
@@ -85,9 +83,7 @@
     "2027-01-21|09:00 AM|LASU CBT18 Limited",
     "2027-01-27|09:00 AM|LASU CBT18 Limited",
     "2027-01-28|09:00 AM|LASU CBT18 Limited",
-    "2027-01-29|09:00 AM|Dragnet Prometric Test Center",
     "2027-02-03|09:00 AM|Dragnet Prometric Test Center",
-    "2027-02-04|01:00 PM|Dragnet Prometric Test Center",
     "2027-02-04|09:00 AM|Dragnet Prometric Test Center",
     "2027-02-19|01:00 PM|Dragnet Prometric Test Center",
     "2027-02-19|09:00 AM|Dragnet Prometric Test Center",
@@ -111,8 +107,6 @@
   },
   "abuja": {
    "seen": [
-    "2026-12-05|01:00 PM|Dragnet Test Center Abuja",
-    "2026-12-05|09:00 AM|Dragnet Test Center Abuja",
     "2026-12-10|01:00 PM|Dragnet Test Center Abuja",
     "2026-12-10|09:00 AM|Dragnet Test Center Abuja",
     "2026-12-11|01:00 PM|Dragnet Test Center Abuja",
@@ -127,8 +121,6 @@
   },
   "port-harcourt": {
    "seen": [
-    "2026-12-05|01:00 PM|Topscan Inspections Limited",
-    "2026-12-05|09:00 AM|Topscan Inspections Limited",
     "2026-12-06|08:00 AM|Topscan Inspections Limited",
     "2026-12-06|12:00 PM|Topscan Inspections Limited",
     "2026-12-09|01:00 PM|Topscan Inspections Limited",
@@ -346,8 +338,6 @@
   },
   "asaba": {
    "seen": [
-    "2026-12-05|02:00 PM|Initiative for Development Education and Learning",
-    "2026-12-05|10:00 AM|Initiative for Development Education and Learning",
     "2026-12-09|02:00 PM|Initiative for Development Education and Learning",
     "2026-12-09|10:00 AM|Initiative for Development Education and Learning",
     "2026-12-10|02:00 PM|Initiative for Development Education and Learning",
@@ -395,7 +385,6 @@
    "open": [
     "2026-12-09|02:00 PM|Initiative for Development Education and Learning",
     "2026-12-10|02:00 PM|Initiative for Development Education and Learning",
-    "2026-12-16|02:00 PM|Initiative for Development Education and Learning",
     "2027-01-07|09:00 AM|Initiative for Development Education and Learning",
     "2027-01-08|02:00 PM|Initiative for Development Education and Learning",
     "2027-01-09|02:00 PM|Initiative for Development Education and Learning",
