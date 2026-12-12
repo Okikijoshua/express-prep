@@ -1,11 +1,11 @@
 {
- "checked_at": "2026-12-12T00:39+01:00",
+ "checked_at": "2026-12-12T15:53+01:00",
  "cities": {
   "lagos": {
    "name": "Lagos",
    "public_topic": "celpip-seats-lagos-89e2j",
-   "checked_at": "2026-12-12T00:39+01:00",
-   "open_count": 31,
+   "checked_at": "2026-12-12T15:53+01:00",
+   "open_count": 29,
    "sessions": [
     {
      "id": "2026-12-16|01:00 PM|Dragnet Prometric Test Center",
@@ -81,7 +81,7 @@
      "centre": "Dragnet Prometric Test Center",
      "address": "Katia Gardens, Plot 1676, 3rd Floor, Oladele Olashore Street / Off Sanusi Fafunwa Street, Victoria Island , Lagos",
      "price": "₦229000 NGN",
-     "available": true,
+     "available": false,
      "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=624&siteCode=NG8456.G.121726.1"
     },
     {
@@ -224,7 +224,7 @@
      "centre": "Dragnet Prometric Test Center",
      "address": "Katia Gardens, Plot 1676, 3rd Floor, Oladele Olashore Street / Off Sanusi Fafunwa Street, Victoria Island , Lagos",
      "price": "₦259000 NGN",
-     "available": true,
+     "available": false,
      "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=624&siteCode=NG8456.G.010927.2"
     },
     {
@@ -760,7 +760,7 @@
   "abuja": {
    "name": "Abuja",
    "public_topic": "celpip-seats-abuja-89e2j",
-   "checked_at": "2026-12-12T00:39+01:00",
+   "checked_at": "2026-12-12T15:53+01:00",
    "open_count": 0,
    "sessions": [
     {
@@ -790,8 +790,8 @@
   "port-harcourt": {
    "name": "Port Harcourt",
    "public_topic": "celpip-seats-portharcourt-89e2j",
-   "checked_at": "2026-12-12T00:39+01:00",
-   "open_count": 94,
+   "checked_at": "2026-12-12T15:53+01:00",
+   "open_count": 92,
    "sessions": [
     {
      "id": "2026-12-16|01:00 PM|Topscan Inspections Limited",
@@ -867,7 +867,7 @@
      "centre": "Topscan Inspections Limited",
      "address": "No. 49b Birabi Street, G.R.A, Phase 1 , Port Harcourt",
      "price": "₦229000 NGN",
-     "available": true,
+     "available": false,
      "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=632&siteCode=NG6151.G.121926.2"
     },
     {
@@ -966,7 +966,7 @@
      "centre": "Topscan Inspections Limited",
      "address": "No. 49b Birabi Street, G.R.A, Phase 1 , Port Harcourt",
      "price": "₦259000 NGN",
-     "available": true,
+     "available": false,
      "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=632&siteCode=NG6151.G.010927.3"
     },
     {
@@ -1986,7 +1986,7 @@
   "asaba": {
    "name": "Asaba",
    "public_topic": "celpip-seats-asaba-89e2j",
-   "checked_at": "2026-12-12T00:39+01:00",
+   "checked_at": "2026-12-12T15:53+01:00",
    "open_count": 31,
    "sessions": [
     {
