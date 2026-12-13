@@ -4,8 +4,6 @@
  "cities": {
   "lagos": {
    "seen": [
-    "2026-12-12|01:00 PM|Dragnet Prometric Test Center",
-    "2026-12-12|09:00 AM|Dragnet Prometric Test Center",
     "2026-12-13|01:00 PM|Dragnet Prometric Test Center",
     "2026-12-13|09:00 AM|Dragnet Prometric Test Center",
     "2026-12-16|01:00 PM|Dragnet Prometric Test Center",
@@ -112,8 +110,6 @@
   },
   "abuja": {
    "seen": [
-    "2026-12-12|01:00 PM|Dragnet Test Center Abuja",
-    "2026-12-12|09:00 AM|Dragnet Test Center Abuja",
     "2026-12-16|01:00 PM|Dragnet Test Center Abuja",
     "2026-12-16|09:00 AM|Dragnet Test Center Abuja"
    ],
@@ -122,8 +118,6 @@
   },
   "port-harcourt": {
    "seen": [
-    "2026-12-12|01:00 PM|Topscan Inspections Limited",
-    "2026-12-12|09:00 AM|Topscan Inspections Limited",
     "2026-12-16|01:00 PM|Topscan Inspections Limited",
     "2026-12-16|09:00 AM|Topscan Inspections Limited",
     "2026-12-17|01:00 PM|Topscan Inspections Limited",
@@ -332,8 +326,6 @@
   },
   "asaba": {
    "seen": [
-    "2026-12-12|02:00 PM|Initiative for Development Education and Learning",
-    "2026-12-12|10:00 AM|Initiative for Development Education and Learning",
     "2026-12-16|02:00 PM|Initiative for Development Education and Learning",
     "2026-12-16|10:00 AM|Initiative for Development Education and Learning",
     "2026-12-17|02:00 PM|Initiative for Development Education and Learning",
