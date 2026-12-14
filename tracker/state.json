@@ -1,11 +1,9 @@
 {
  "fail_count": 0,
- "last_summary": "2026-12-13",
+ "last_summary": "2026-12-14",
  "cities": {
   "lagos": {
    "seen": [
-    "2026-12-13|01:00 PM|Dragnet Prometric Test Center",
-    "2026-12-13|09:00 AM|Dragnet Prometric Test Center",
     "2026-12-16|01:00 PM|Dragnet Prometric Test Center",
     "2026-12-16|05:00 PM|Dragnet Prometric Test Center",
     "2026-12-16|09:00 AM|Dragnet Prometric Test Center",
@@ -364,7 +362,6 @@
     "2027-01-07|09:00 AM|Initiative for Development Education and Learning",
     "2027-01-08|02:00 PM|Initiative for Development Education and Learning",
     "2027-01-09|02:00 PM|Initiative for Development Education and Learning",
-    "2027-01-09|10:00 AM|Initiative for Development Education and Learning",
     "2027-01-15|02:00 PM|Initiative for Development Education and Learning",
     "2027-01-16|02:00 PM|Initiative for Development Education and Learning",
     "2027-01-16|09:00 AM|Initiative for Development Education and Learning",
