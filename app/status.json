@@ -1,11 +1,11 @@
 {
- "checked_at": "2026-12-16T06:59+01:00",
+ "checked_at": "2026-12-16T18:20+01:00",
  "cities": {
   "lagos": {
    "name": "Lagos",
    "public_topic": "celpip-seats-lagos-89e2j",
-   "checked_at": "2026-12-16T06:59+01:00",
-   "open_count": 26,
+   "checked_at": "2026-12-16T18:20+01:00",
+   "open_count": 25,
    "sessions": [
     {
      "id": "2026-12-18|01:00 PM|Dragnet Prometric Test Center",
@@ -114,7 +114,7 @@
      "centre": "Dragnet Prometric Test Center",
      "address": "Katia Gardens, Plot 1676, 3rd Floor, Oladele Olashore Street / Off Sanusi Fafunwa Street, Victoria Island , Lagos",
      "price": "₦259000 NGN",
-     "available": true,
+     "available": false,
      "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=624&siteCode=NG8456.G.010827.1"
     },
     {
@@ -694,7 +694,7 @@
   "abuja": {
    "name": "Abuja",
    "public_topic": "celpip-seats-abuja-89e2j",
-   "checked_at": "2026-12-16T06:59+01:00",
+   "checked_at": "2026-12-16T18:20+01:00",
    "open_count": 38,
    "sessions": [
     {
@@ -1120,8 +1120,8 @@
   "port-harcourt": {
    "name": "Port Harcourt",
    "public_topic": "celpip-seats-portharcourt-89e2j",
-   "checked_at": "2026-12-16T06:59+01:00",
-   "open_count": 92,
+   "checked_at": "2026-12-16T18:20+01:00",
+   "open_count": 90,
    "sessions": [
     {
      "id": "2026-12-18|01:00 PM|Topscan Inspections Limited",
@@ -1164,7 +1164,7 @@
      "centre": "Topscan Inspections Limited",
      "address": "No. 49b Birabi Street, G.R.A, Phase 1 , Port Harcourt",
      "price": "₦229000 NGN",
-     "available": true,
+     "available": false,
      "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=632&siteCode=NG6151.G.121926.1"
     },
     {
@@ -1593,7 +1593,7 @@
      "centre": "Topscan Inspections Limited",
      "address": "No. 49b Birabi Street, G.R.A, Phase 1 , Port Harcourt",
      "price": "₦259000 NGN",
-     "available": true,
+     "available": false,
      "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=632&siteCode=NG6151.G.013027.2"
     },
     {
@@ -2272,7 +2272,7 @@
   "asaba": {
    "name": "Asaba",
    "public_topic": "celpip-seats-asaba-89e2j",
-   "checked_at": "2026-12-16T06:59+01:00",
+   "checked_at": "2026-12-16T18:20+01:00",
    "open_count": 29,
    "sessions": [
     {
