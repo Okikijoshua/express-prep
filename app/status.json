@@ -1,56 +1,12 @@
 {
- "checked_at": "2026-12-15T13:03+01:00",
+ "checked_at": "2026-12-16T06:59+01:00",
  "cities": {
   "lagos": {
    "name": "Lagos",
    "public_topic": "celpip-seats-lagos-89e2j",
-   "checked_at": "2026-12-15T13:03+01:00",
-   "open_count": 28,
+   "checked_at": "2026-12-16T06:59+01:00",
+   "open_count": 26,
    "sessions": [
-    {
-     "id": "2026-12-17|01:00 PM|Dragnet Prometric Test Center",
-     "date": "2026-12-17",
-     "weekday": "Thu",
-     "time": "01:00 PM",
-     "centre": "Dragnet Prometric Test Center",
-     "address": "Katia Gardens, Plot 1676, 3rd Floor, Oladele Olashore Street / Off Sanusi Fafunwa Street, Victoria Island , Lagos",
-     "price": "₦229000 NGN",
-     "available": false,
-     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=624&siteCode=NG8456.G.121726.2"
-    },
-    {
-     "id": "2026-12-17|05:00 PM|Dragnet Prometric Test Center",
-     "date": "2026-12-17",
-     "weekday": "Thu",
-     "time": "05:00 PM",
-     "centre": "Dragnet Prometric Test Center",
-     "address": "Katia Gardens, Plot 1676, 3rd Floor, Oladele Olashore Street / Off Sanusi Fafunwa Street, Victoria Island , Lagos",
-     "price": "₦259000 NGN",
-     "available": false,
-     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=624&siteCode=NG8456.G.121726.3"
-    },
-    {
-     "id": "2026-12-17|09:00 AM|Dragnet Prometric Test Center",
-     "date": "2026-12-17",
-     "weekday": "Thu",
-     "time": "09:00 AM",
-     "centre": "Dragnet Prometric Test Center",
-     "address": "Katia Gardens, Plot 1676, 3rd Floor, Oladele Olashore Street / Off Sanusi Fafunwa Street, Victoria Island , Lagos",
-     "price": "₦229000 NGN",
-     "available": false,
-     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=624&siteCode=NG8456.G.121726.1"
-    },
-    {
-     "id": "2026-12-17|09:00 AM|LASU CBT18 Limited",
-     "date": "2026-12-17",
-     "weekday": "Thu",
-     "time": "09:00 AM",
-     "centre": "LASU CBT18 Limited",
-     "address": "Lagos State University Main Campus , Ojo",
-     "price": "₦259000 NGN",
-     "available": false,
-     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=624&siteCode=NG6184.G.121726.1"
-    },
     {
      "id": "2026-12-18|01:00 PM|Dragnet Prometric Test Center",
      "date": "2026-12-18",
@@ -191,7 +147,7 @@
      "centre": "Dragnet Prometric Test Center",
      "address": "Katia Gardens, Plot 1676, 3rd Floor, Oladele Olashore Street / Off Sanusi Fafunwa Street, Victoria Island , Lagos",
      "price": "₦259000 NGN",
-     "available": true,
+     "available": false,
      "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=624&siteCode=NG8456.G.010927.1"
     },
     {
@@ -477,7 +433,7 @@
      "centre": "Dragnet Prometric Test Center",
      "address": "Katia Gardens, Plot 1676, 3rd Floor, Oladele Olashore Street / Off Sanusi Fafunwa Street, Victoria Island , Lagos",
      "price": "₦259000 NGN",
-     "available": true,
+     "available": false,
      "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=624&siteCode=NG8456.G.020427.1"
     },
     {
@@ -738,38 +694,435 @@
   "abuja": {
    "name": "Abuja",
    "public_topic": "celpip-seats-abuja-89e2j",
-   "checked_at": "2026-12-15T13:03+01:00",
-   "open_count": 0,
-   "sessions": []
+   "checked_at": "2026-12-16T06:59+01:00",
+   "open_count": 38,
+   "sessions": [
+    {
+     "id": "2027-01-08|01:00 PM|Dragnet Test Center Abuja",
+     "date": "2027-01-08",
+     "weekday": "Fri",
+     "time": "01:00 PM",
+     "centre": "Dragnet Test Center Abuja",
+     "address": "Galaxy Uniprep Center Suite 309 Plot 106 & 107 Ahmadu Bello Way, Kado District , Abuja",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=600&siteCode=NG5490.G.010827.2"
+    },
+    {
+     "id": "2027-01-08|09:00 AM|Dragnet Test Center Abuja",
+     "date": "2027-01-08",
+     "weekday": "Fri",
+     "time": "09:00 AM",
+     "centre": "Dragnet Test Center Abuja",
+     "address": "Galaxy Uniprep Center Suite 309 Plot 106 & 107 Ahmadu Bello Way, Kado District , Abuja",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=600&siteCode=NG5490.G.010827.1"
+    },
+    {
+     "id": "2027-01-09|01:00 PM|Dragnet Test Center Abuja",
+     "date": "2027-01-09",
+     "weekday": "Sat",
+     "time": "01:00 PM",
+     "centre": "Dragnet Test Center Abuja",
+     "address": "Galaxy Uniprep Center Suite 309 Plot 106 & 107 Ahmadu Bello Way, Kado District , Abuja",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=600&siteCode=NG5490.G.010927.2"
+    },
+    {
+     "id": "2027-01-09|09:00 AM|Dragnet Test Center Abuja",
+     "date": "2027-01-09",
+     "weekday": "Sat",
+     "time": "09:00 AM",
+     "centre": "Dragnet Test Center Abuja",
+     "address": "Galaxy Uniprep Center Suite 309 Plot 106 & 107 Ahmadu Bello Way, Kado District , Abuja",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=600&siteCode=NG5490.G.010927.1"
+    },
+    {
+     "id": "2027-01-14|01:00 PM|Dragnet Test Center Abuja",
+     "date": "2027-01-14",
+     "weekday": "Thu",
+     "time": "01:00 PM",
+     "centre": "Dragnet Test Center Abuja",
+     "address": "Galaxy Uniprep Center Suite 309 Plot 106 & 107 Ahmadu Bello Way, Kado District , Abuja",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=600&siteCode=NG5490.G.011427.2"
+    },
+    {
+     "id": "2027-01-14|09:00 AM|Dragnet Test Center Abuja",
+     "date": "2027-01-14",
+     "weekday": "Thu",
+     "time": "09:00 AM",
+     "centre": "Dragnet Test Center Abuja",
+     "address": "Galaxy Uniprep Center Suite 309 Plot 106 & 107 Ahmadu Bello Way, Kado District , Abuja",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=600&siteCode=NG5490.G.011427.1"
+    },
+    {
+     "id": "2027-01-21|01:00 PM|Dragnet Test Center Abuja",
+     "date": "2027-01-21",
+     "weekday": "Thu",
+     "time": "01:00 PM",
+     "centre": "Dragnet Test Center Abuja",
+     "address": "Galaxy Uniprep Center Suite 309 Plot 106 & 107 Ahmadu Bello Way, Kado District , Abuja",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=600&siteCode=NG5490.G.012127.2"
+    },
+    {
+     "id": "2027-01-21|09:00 AM|Dragnet Test Center Abuja",
+     "date": "2027-01-21",
+     "weekday": "Thu",
+     "time": "09:00 AM",
+     "centre": "Dragnet Test Center Abuja",
+     "address": "Galaxy Uniprep Center Suite 309 Plot 106 & 107 Ahmadu Bello Way, Kado District , Abuja",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=600&siteCode=NG5490.G.012127.1"
+    },
+    {
+     "id": "2027-01-22|01:00 PM|Dragnet Test Center Abuja",
+     "date": "2027-01-22",
+     "weekday": "Fri",
+     "time": "01:00 PM",
+     "centre": "Dragnet Test Center Abuja",
+     "address": "Galaxy Uniprep Center Suite 309 Plot 106 & 107 Ahmadu Bello Way, Kado District , Abuja",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=600&siteCode=NG5490.G.012227.2"
+    },
+    {
+     "id": "2027-01-22|09:00 AM|Dragnet Test Center Abuja",
+     "date": "2027-01-22",
+     "weekday": "Fri",
+     "time": "09:00 AM",
+     "centre": "Dragnet Test Center Abuja",
+     "address": "Galaxy Uniprep Center Suite 309 Plot 106 & 107 Ahmadu Bello Way, Kado District , Abuja",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=600&siteCode=NG5490.G.012227.1"
+    },
+    {
+     "id": "2027-01-29|01:00 PM|Dragnet Test Center Abuja",
+     "date": "2027-01-29",
+     "weekday": "Fri",
+     "time": "01:00 PM",
+     "centre": "Dragnet Test Center Abuja",
+     "address": "Galaxy Uniprep Center Suite 309 Plot 106 & 107 Ahmadu Bello Way, Kado District , Abuja",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=600&siteCode=NG5490.G.012927.2"
+    },
+    {
+     "id": "2027-01-29|09:00 AM|Dragnet Test Center Abuja",
+     "date": "2027-01-29",
+     "weekday": "Fri",
+     "time": "09:00 AM",
+     "centre": "Dragnet Test Center Abuja",
+     "address": "Galaxy Uniprep Center Suite 309 Plot 106 & 107 Ahmadu Bello Way, Kado District , Abuja",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=600&siteCode=NG5490.G.012927.1"
+    },
+    {
+     "id": "2027-01-30|01:00 PM|Dragnet Test Center Abuja",
+     "date": "2027-01-30",
+     "weekday": "Sat",
+     "time": "01:00 PM",
+     "centre": "Dragnet Test Center Abuja",
+     "address": "Galaxy Uniprep Center Suite 309 Plot 106 & 107 Ahmadu Bello Way, Kado District , Abuja",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=600&siteCode=NG5490.G.013027.2"
+    },
+    {
+     "id": "2027-01-30|09:00 AM|Dragnet Test Center Abuja",
+     "date": "2027-01-30",
+     "weekday": "Sat",
+     "time": "09:00 AM",
+     "centre": "Dragnet Test Center Abuja",
+     "address": "Galaxy Uniprep Center Suite 309 Plot 106 & 107 Ahmadu Bello Way, Kado District , Abuja",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=600&siteCode=NG5490.G.013027.1"
+    },
+    {
+     "id": "2027-02-04|01:00 PM|Dragnet Test Center Abuja",
+     "date": "2027-02-04",
+     "weekday": "Thu",
+     "time": "01:00 PM",
+     "centre": "Dragnet Test Center Abuja",
+     "address": "Galaxy Uniprep Center Suite 309 Plot 106 & 107 Ahmadu Bello Way, Kado District , Abuja",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=600&siteCode=NG5490.G.020427.2"
+    },
+    {
+     "id": "2027-02-04|09:00 AM|Dragnet Test Center Abuja",
+     "date": "2027-02-04",
+     "weekday": "Thu",
+     "time": "09:00 AM",
+     "centre": "Dragnet Test Center Abuja",
+     "address": "Galaxy Uniprep Center Suite 309 Plot 106 & 107 Ahmadu Bello Way, Kado District , Abuja",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=600&siteCode=NG5490.G.020427.1"
+    },
+    {
+     "id": "2027-02-11|01:00 PM|Dragnet Test Center Abuja",
+     "date": "2027-02-11",
+     "weekday": "Thu",
+     "time": "01:00 PM",
+     "centre": "Dragnet Test Center Abuja",
+     "address": "Galaxy Uniprep Center Suite 309 Plot 106 & 107 Ahmadu Bello Way, Kado District , Abuja",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=600&siteCode=NG5490.G.021127.2"
+    },
+    {
+     "id": "2027-02-11|09:00 AM|Dragnet Test Center Abuja",
+     "date": "2027-02-11",
+     "weekday": "Thu",
+     "time": "09:00 AM",
+     "centre": "Dragnet Test Center Abuja",
+     "address": "Galaxy Uniprep Center Suite 309 Plot 106 & 107 Ahmadu Bello Way, Kado District , Abuja",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=600&siteCode=NG5490.G.021127.1"
+    },
+    {
+     "id": "2027-02-12|01:00 PM|Dragnet Test Center Abuja",
+     "date": "2027-02-12",
+     "weekday": "Fri",
+     "time": "01:00 PM",
+     "centre": "Dragnet Test Center Abuja",
+     "address": "Galaxy Uniprep Center Suite 309 Plot 106 & 107 Ahmadu Bello Way, Kado District , Abuja",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=600&siteCode=NG5490.G.021227.2"
+    },
+    {
+     "id": "2027-02-12|09:00 AM|Dragnet Test Center Abuja",
+     "date": "2027-02-12",
+     "weekday": "Fri",
+     "time": "09:00 AM",
+     "centre": "Dragnet Test Center Abuja",
+     "address": "Galaxy Uniprep Center Suite 309 Plot 106 & 107 Ahmadu Bello Way, Kado District , Abuja",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=600&siteCode=NG5490.G.021227.1"
+    },
+    {
+     "id": "2027-02-19|01:00 PM|Dragnet Test Center Abuja",
+     "date": "2027-02-19",
+     "weekday": "Fri",
+     "time": "01:00 PM",
+     "centre": "Dragnet Test Center Abuja",
+     "address": "Galaxy Uniprep Center Suite 309 Plot 106 & 107 Ahmadu Bello Way, Kado District , Abuja",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=600&siteCode=NG5490.G.021927.2"
+    },
+    {
+     "id": "2027-02-19|09:00 AM|Dragnet Test Center Abuja",
+     "date": "2027-02-19",
+     "weekday": "Fri",
+     "time": "09:00 AM",
+     "centre": "Dragnet Test Center Abuja",
+     "address": "Galaxy Uniprep Center Suite 309 Plot 106 & 107 Ahmadu Bello Way, Kado District , Abuja",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=600&siteCode=NG5490.G.021927.1"
+    },
+    {
+     "id": "2027-02-20|01:00 PM|Dragnet Test Center Abuja",
+     "date": "2027-02-20",
+     "weekday": "Sat",
+     "time": "01:00 PM",
+     "centre": "Dragnet Test Center Abuja",
+     "address": "Galaxy Uniprep Center Suite 309 Plot 106 & 107 Ahmadu Bello Way, Kado District , Abuja",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=600&siteCode=NG5490.G.022027.2"
+    },
+    {
+     "id": "2027-02-20|09:00 AM|Dragnet Test Center Abuja",
+     "date": "2027-02-20",
+     "weekday": "Sat",
+     "time": "09:00 AM",
+     "centre": "Dragnet Test Center Abuja",
+     "address": "Galaxy Uniprep Center Suite 309 Plot 106 & 107 Ahmadu Bello Way, Kado District , Abuja",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=600&siteCode=NG5490.G.022027.1"
+    },
+    {
+     "id": "2027-02-26|01:00 PM|Dragnet Test Center Abuja",
+     "date": "2027-02-26",
+     "weekday": "Fri",
+     "time": "01:00 PM",
+     "centre": "Dragnet Test Center Abuja",
+     "address": "Galaxy Uniprep Center Suite 309 Plot 106 & 107 Ahmadu Bello Way, Kado District , Abuja",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=600&siteCode=NG5490.G.022627.2"
+    },
+    {
+     "id": "2027-02-26|09:00 AM|Dragnet Test Center Abuja",
+     "date": "2027-02-26",
+     "weekday": "Fri",
+     "time": "09:00 AM",
+     "centre": "Dragnet Test Center Abuja",
+     "address": "Galaxy Uniprep Center Suite 309 Plot 106 & 107 Ahmadu Bello Way, Kado District , Abuja",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=600&siteCode=NG5490.G.022627.1"
+    },
+    {
+     "id": "2027-02-27|01:00 PM|Dragnet Test Center Abuja",
+     "date": "2027-02-27",
+     "weekday": "Sat",
+     "time": "01:00 PM",
+     "centre": "Dragnet Test Center Abuja",
+     "address": "Galaxy Uniprep Center Suite 309 Plot 106 & 107 Ahmadu Bello Way, Kado District , Abuja",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=600&siteCode=NG5490.G.022727.2"
+    },
+    {
+     "id": "2027-02-27|09:00 AM|Dragnet Test Center Abuja",
+     "date": "2027-02-27",
+     "weekday": "Sat",
+     "time": "09:00 AM",
+     "centre": "Dragnet Test Center Abuja",
+     "address": "Galaxy Uniprep Center Suite 309 Plot 106 & 107 Ahmadu Bello Way, Kado District , Abuja",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=600&siteCode=NG5490.G.022727.1"
+    },
+    {
+     "id": "2027-03-04|01:00 PM|Dragnet Test Center Abuja",
+     "date": "2027-03-04",
+     "weekday": "Thu",
+     "time": "01:00 PM",
+     "centre": "Dragnet Test Center Abuja",
+     "address": "Galaxy Uniprep Center Suite 309 Plot 106 & 107 Ahmadu Bello Way, Kado District , Abuja",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=600&siteCode=NG5490.G.030427.2"
+    },
+    {
+     "id": "2027-03-04|09:00 AM|Dragnet Test Center Abuja",
+     "date": "2027-03-04",
+     "weekday": "Thu",
+     "time": "09:00 AM",
+     "centre": "Dragnet Test Center Abuja",
+     "address": "Galaxy Uniprep Center Suite 309 Plot 106 & 107 Ahmadu Bello Way, Kado District , Abuja",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=600&siteCode=NG5490.G.030427.1"
+    },
+    {
+     "id": "2027-03-06|01:00 PM|Dragnet Test Center Abuja",
+     "date": "2027-03-06",
+     "weekday": "Sat",
+     "time": "01:00 PM",
+     "centre": "Dragnet Test Center Abuja",
+     "address": "Galaxy Uniprep Center Suite 309 Plot 106 & 107 Ahmadu Bello Way, Kado District , Abuja",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=600&siteCode=NG5490.G.030627.2"
+    },
+    {
+     "id": "2027-03-06|09:00 AM|Dragnet Test Center Abuja",
+     "date": "2027-03-06",
+     "weekday": "Sat",
+     "time": "09:00 AM",
+     "centre": "Dragnet Test Center Abuja",
+     "address": "Galaxy Uniprep Center Suite 309 Plot 106 & 107 Ahmadu Bello Way, Kado District , Abuja",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=600&siteCode=NG5490.G.030627.1"
+    },
+    {
+     "id": "2027-03-19|01:00 PM|Dragnet Test Center Abuja",
+     "date": "2027-03-19",
+     "weekday": "Fri",
+     "time": "01:00 PM",
+     "centre": "Dragnet Test Center Abuja",
+     "address": "Galaxy Uniprep Center Suite 309 Plot 106 & 107 Ahmadu Bello Way, Kado District , Abuja",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=600&siteCode=NG5490.G.031927.2"
+    },
+    {
+     "id": "2027-03-19|09:00 AM|Dragnet Test Center Abuja",
+     "date": "2027-03-19",
+     "weekday": "Fri",
+     "time": "09:00 AM",
+     "centre": "Dragnet Test Center Abuja",
+     "address": "Galaxy Uniprep Center Suite 309 Plot 106 & 107 Ahmadu Bello Way, Kado District , Abuja",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=600&siteCode=NG5490.G.031927.1"
+    },
+    {
+     "id": "2027-03-20|01:00 PM|Dragnet Test Center Abuja",
+     "date": "2027-03-20",
+     "weekday": "Sat",
+     "time": "01:00 PM",
+     "centre": "Dragnet Test Center Abuja",
+     "address": "Galaxy Uniprep Center Suite 309 Plot 106 & 107 Ahmadu Bello Way, Kado District , Abuja",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=600&siteCode=NG5490.G.032027.2"
+    },
+    {
+     "id": "2027-03-20|09:00 AM|Dragnet Test Center Abuja",
+     "date": "2027-03-20",
+     "weekday": "Sat",
+     "time": "09:00 AM",
+     "centre": "Dragnet Test Center Abuja",
+     "address": "Galaxy Uniprep Center Suite 309 Plot 106 & 107 Ahmadu Bello Way, Kado District , Abuja",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=600&siteCode=NG5490.G.032027.1"
+    },
+    {
+     "id": "2027-03-25|01:00 PM|Dragnet Test Center Abuja",
+     "date": "2027-03-25",
+     "weekday": "Thu",
+     "time": "01:00 PM",
+     "centre": "Dragnet Test Center Abuja",
+     "address": "Galaxy Uniprep Center Suite 309 Plot 106 & 107 Ahmadu Bello Way, Kado District , Abuja",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=600&siteCode=NG5490.G.032527.2"
+    },
+    {
+     "id": "2027-03-25|09:00 AM|Dragnet Test Center Abuja",
+     "date": "2027-03-25",
+     "weekday": "Thu",
+     "time": "09:00 AM",
+     "centre": "Dragnet Test Center Abuja",
+     "address": "Galaxy Uniprep Center Suite 309 Plot 106 & 107 Ahmadu Bello Way, Kado District , Abuja",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=600&siteCode=NG5490.G.032527.1"
+    }
+   ]
   },
   "port-harcourt": {
    "name": "Port Harcourt",
    "public_topic": "celpip-seats-portharcourt-89e2j",
-   "checked_at": "2026-12-15T13:03+01:00",
-   "open_count": 91,
+   "checked_at": "2026-12-16T06:59+01:00",
+   "open_count": 92,
    "sessions": [
-    {
-     "id": "2026-12-17|01:00 PM|Topscan Inspections Limited",
-     "date": "2026-12-17",
-     "weekday": "Thu",
-     "time": "01:00 PM",
-     "centre": "Topscan Inspections Limited",
-     "address": "No. 49b Birabi Street, G.R.A, Phase 1 , Port Harcourt",
-     "price": "₦229000 NGN",
-     "available": false,
-     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=632&siteCode=NG6151.G.121726.2"
-    },
-    {
-     "id": "2026-12-17|09:00 AM|Topscan Inspections Limited",
-     "date": "2026-12-17",
-     "weekday": "Thu",
-     "time": "09:00 AM",
-     "centre": "Topscan Inspections Limited",
-     "address": "No. 49b Birabi Street, G.R.A, Phase 1 , Port Harcourt",
-     "price": "₦229000 NGN",
-     "available": false,
-     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=632&siteCode=NG6151.G.121726.1"
-    },
     {
      "id": "2026-12-18|01:00 PM|Topscan Inspections Limited",
      "date": "2026-12-18",
@@ -811,7 +1164,7 @@
      "centre": "Topscan Inspections Limited",
      "address": "No. 49b Birabi Street, G.R.A, Phase 1 , Port Harcourt",
      "price": "₦229000 NGN",
-     "available": false,
+     "available": true,
      "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=632&siteCode=NG6151.G.121926.1"
     },
     {
@@ -1919,31 +2272,9 @@
   "asaba": {
    "name": "Asaba",
    "public_topic": "celpip-seats-asaba-89e2j",
-   "checked_at": "2026-12-15T13:03+01:00",
+   "checked_at": "2026-12-16T06:59+01:00",
    "open_count": 29,
    "sessions": [
-    {
-     "id": "2026-12-17|02:00 PM|Initiative for Development Education and Learning",
-     "date": "2026-12-17",
-     "weekday": "Thu",
-     "time": "02:00 PM",
-     "centre": "Initiative for Development Education and Learning",
-     "address": "37 Jesus Saves Road (near Presidential Lodge), off Summit Road , Asaba",
-     "price": "₦229000 NGN",
-     "available": false,
-     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=610&siteCode=NG5347.G.121726.2"
-    },
-    {
-     "id": "2026-12-17|10:00 AM|Initiative for Development Education and Learning",
-     "date": "2026-12-17",
-     "weekday": "Thu",
-     "time": "10:00 AM",
-     "centre": "Initiative for Development Education and Learning",
-     "address": "37 Jesus Saves Road (near Presidential Lodge), off Summit Road , Asaba",
-     "price": "₦229000 NGN",
-     "available": false,
-     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=610&siteCode=NG5347.G.121726.1"
-    },
     {
      "id": "2026-12-18|02:00 PM|Initiative for Development Education and Learning",
      "date": "2026-12-18",
