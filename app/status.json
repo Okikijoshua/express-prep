@@ -1,23 +1,12 @@
 {
- "checked_at": "2026-12-16T18:20+01:00",
+ "checked_at": "2026-12-17T01:14+01:00",
  "cities": {
   "lagos": {
    "name": "Lagos",
    "public_topic": "celpip-seats-lagos-89e2j",
-   "checked_at": "2026-12-16T18:20+01:00",
-   "open_count": 25,
+   "checked_at": "2026-12-17T01:14+01:00",
+   "open_count": 26,
    "sessions": [
-    {
-     "id": "2026-12-18|01:00 PM|Dragnet Prometric Test Center",
-     "date": "2026-12-18",
-     "weekday": "Fri",
-     "time": "01:00 PM",
-     "centre": "Dragnet Prometric Test Center",
-     "address": "Katia Gardens, Plot 1676, 3rd Floor, Oladele Olashore Street / Off Sanusi Fafunwa Street, Victoria Island , Lagos",
-     "price": "₦259000 NGN",
-     "available": false,
-     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=624&siteCode=NG8456.G.121826.2"
-    },
     {
      "id": "2026-12-18|05:00 PM|Dragnet Prometric Test Center",
      "date": "2026-12-18",
@@ -28,28 +17,6 @@
      "price": "₦259000 NGN",
      "available": false,
      "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=624&siteCode=NG8456.G.121826.3"
-    },
-    {
-     "id": "2026-12-18|09:00 AM|Dragnet Prometric Test Center",
-     "date": "2026-12-18",
-     "weekday": "Fri",
-     "time": "09:00 AM",
-     "centre": "Dragnet Prometric Test Center",
-     "address": "Katia Gardens, Plot 1676, 3rd Floor, Oladele Olashore Street / Off Sanusi Fafunwa Street, Victoria Island , Lagos",
-     "price": "₦259000 NGN",
-     "available": false,
-     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=624&siteCode=NG8456.G.121826.1"
-    },
-    {
-     "id": "2026-12-18|09:00 AM|LASU CBT18 Limited",
-     "date": "2026-12-18",
-     "weekday": "Fri",
-     "time": "09:00 AM",
-     "centre": "LASU CBT18 Limited",
-     "address": "Lagos State University Main Campus , Ojo",
-     "price": "₦259000 NGN",
-     "available": false,
-     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=624&siteCode=NG6184.G.121826.1"
     },
     {
      "id": "2027-01-06|09:00 AM|LASU CBT18 Limited",
@@ -444,7 +411,7 @@
      "centre": "Dragnet Prometric Test Center",
      "address": "Katia Gardens, Plot 1676, 3rd Floor, Oladele Olashore Street / Off Sanusi Fafunwa Street, Victoria Island , Lagos",
      "price": "₦259000 NGN",
-     "available": true,
+     "available": false,
      "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=624&siteCode=NG8456.G.021927.2"
     },
     {
@@ -688,13 +655,35 @@
      "price": "₦259000 NGN",
      "available": true,
      "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=624&siteCode=NG8456.G.041527.1"
+    },
+    {
+     "id": "2027-04-17|01:00 PM|Dragnet Prometric Test Center",
+     "date": "2027-04-17",
+     "weekday": "Sat",
+     "time": "01:00 PM",
+     "centre": "Dragnet Prometric Test Center",
+     "address": "Katia Gardens, Plot 1676, 3rd Floor, Oladele Olashore Street / Off Sanusi Fafunwa Street, Victoria Island , Lagos",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=624&siteCode=NG8456.G.041727.2"
+    },
+    {
+     "id": "2027-04-17|09:00 AM|Dragnet Prometric Test Center",
+     "date": "2027-04-17",
+     "weekday": "Sat",
+     "time": "09:00 AM",
+     "centre": "Dragnet Prometric Test Center",
+     "address": "Katia Gardens, Plot 1676, 3rd Floor, Oladele Olashore Street / Off Sanusi Fafunwa Street, Victoria Island , Lagos",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=624&siteCode=NG8456.G.041727.1"
     }
    ]
   },
   "abuja": {
    "name": "Abuja",
    "public_topic": "celpip-seats-abuja-89e2j",
-   "checked_at": "2026-12-16T18:20+01:00",
+   "checked_at": "2026-12-17T01:14+01:00",
    "open_count": 38,
    "sessions": [
     {
@@ -1120,7 +1109,7 @@
   "port-harcourt": {
    "name": "Port Harcourt",
    "public_topic": "celpip-seats-portharcourt-89e2j",
-   "checked_at": "2026-12-16T18:20+01:00",
+   "checked_at": "2026-12-17T01:14+01:00",
    "open_count": 90,
    "sessions": [
     {
@@ -2272,7 +2261,7 @@
   "asaba": {
    "name": "Asaba",
    "public_topic": "celpip-seats-asaba-89e2j",
-   "checked_at": "2026-12-16T18:20+01:00",
+   "checked_at": "2026-12-17T01:14+01:00",
    "open_count": 29,
    "sessions": [
     {
