@@ -1,6 +1,6 @@
 {
  "fail_count": 0,
- "last_summary": "2026-12-16",
+ "last_summary": "2026-12-17",
  "cities": {
   "lagos": {
    "seen": [
@@ -74,9 +74,6 @@
     "2027-04-17|09:00 AM|Dragnet Prometric Test Center"
    ],
    "open": [
-    "2027-01-07|01:00 PM|Dragnet Prometric Test Center",
-    "2027-01-08|01:00 PM|Dragnet Prometric Test Center",
-    "2027-02-19|09:00 AM|Dragnet Prometric Test Center",
     "2027-02-26|01:00 PM|Dragnet Prometric Test Center",
     "2027-02-26|09:00 AM|Dragnet Prometric Test Center",
     "2027-03-03|01:00 PM|Dragnet Prometric Test Center",
