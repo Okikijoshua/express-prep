@@ -46,7 +46,7 @@ The tracker can also post every opening to an X account: one post per city per c
 
 1. Create the alerts account on X. In its settings turn on the **Automated** label, linked to your personal account, and say in the bio that it is a bot and who runs it.
 2. Signed in as that account, open the X developer console, add credits, and create an app: permissions **Read and write**, type **Web App, Automated App or Bot**, callback URL `http://127.0.0.1:8765/callback`.
-3. Run `python3 tools/x_connect.py` and paste in the Client ID and Client Secret. It asks before turning posting on.
+3. Run `python3 tools/x_connect.py` and paste in the Client ID and Client Secret. It shows an intro post, and once you type yes it publishes it as a test and turns posting on. Pin that post.
 
 - Posts have no links on purpose: X charges about 13 times more for a post with a link. Put the app link in the bio.
 - To stop posting, delete the `X_CLIENT_ID` secret on GitHub.

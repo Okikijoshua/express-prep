@@ -24,6 +24,7 @@ import secrets
 import shutil
 import subprocess
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 import webbrowser
@@ -34,6 +35,11 @@ GH = shutil.which("gh") or os.path.expanduser("~/.local/bin/gh")
 GH_ENV = dict(os.environ)
 if os.path.isdir(os.path.expanduser("~/.gh")):
     GH_ENV.setdefault("GH_CONFIG_DIR", os.path.expanduser("~/.gh"))
+
+
+INTRO = ("Automated alerts for CELPIP test seats in Lagos, Abuja, Port Harcourt and Asaba. "
+         "I post when seats open or new dates are released. Unofficial: always book on the "
+         "official CELPIP website.")
 
 
 def request(url, data=None, headers=None):
@@ -90,8 +96,14 @@ def main():
         who = "@" + me["data"]["username"]
     except Exception:
         who = "an account X would not name (check you approved it from the right one)"
-    if input(f"Alerts will be posted publicly from {who}. Type yes to turn this on: ").strip().lower() != "yes":
+    if input(f"Alerts will be posted publicly from {who}.\nAn intro post goes out now as a test:\n\n  {INTRO}\n\nType yes to post it and turn this on: ").strip().lower() != "yes":
         sys.exit("Stopped. Nothing was saved.")
+    try:
+        request("https://api.x.com/2/tweets", json.dumps({"text": INTRO}).encode(),
+                {"Authorization": f"Bearer {token['access_token']}", "Content-Type": "application/json"})
+    except urllib.error.HTTPError as e:
+        sys.exit(f"X refused the test post ({e.code}): {e.read().decode(errors='replace')[:300]}\n"
+                 "Nothing was saved. Check the app has Read and write permission and the account has credits.")
     # The ID goes last: the tracker stays off until it exists.
     for name, value in [("X_CLIENT_SECRET", client_secret), ("X_REFRESH_TOKEN", token["refresh_token"]),
                         ("X_CLIENT_ID", client_id)]:
