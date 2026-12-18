@@ -25,6 +25,7 @@ jobs:
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           APP_URL: ${{ vars.APP_URL }}
+          X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
         run: python tracker/check_celpip.py
       - name: Save state
         run: |
@@ -33,3 +34,12 @@ jobs:
           git add tracker/state.json app/status.json
           git diff --cached --quiet || git commit -m "tracker: update $(date -u +%F_%H%M)"
           git push
+      # Runs only when there is something to post and X is connected (tools/x_connect.py)
+      - name: Post to X
+        if: ${{ hashFiles('tracker/x_queue.json') != '' }}
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
+          X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
+          X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
+        run: python tracker/x_post.py

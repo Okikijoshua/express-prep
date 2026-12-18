@@ -15,6 +15,9 @@ notifications through ntfy.sh:
     - "tracker is on" on the first run, a morning "daily check",
       a 7 pm study reminder, and a warning if the site keeps blocking checks
 
+* X (Twitter), only when X_CLIENT_ID is set: one post per city per run, queued in
+  tracker/x_queue.json for tracker/x_post.py to send.
+
 It also writes app/status.json so the study app can show every city.
 Only the Python standard library is used.
 
@@ -41,10 +44,18 @@ FIND_PAGE = "https://www.celpip.ca/take-celpip/find-a-test-date/"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CITIES_FILE = os.path.join(ROOT, "tracker", "cities.json")
 STATE_FILE = os.path.join(ROOT, "tracker", "state.json")
+X_QUEUE_FILE = os.path.join(ROOT, "tracker", "x_queue.json")
 STATUS_FILE = os.path.join(ROOT, "app", "status.json")
 LAGOS_TZ = dt.timezone(dt.timedelta(hours=1))
 MONTHS = {m: i for i, m in enumerate(
     ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], 1)}
+# celpip.ca sometimes returns only part of a city's list. A list much shorter than
+# the last one is ignored, unless it stays short for several checks in a row.
+PARTIAL_RATIO = 0.8
+PARTIAL_MIN_MISSING = 8
+PARTIAL_LIMIT = 3
+X_REPEAT_HOURS = 24  # don't post the same session on X again within this time
+X_DAILY_CAP = 12     # safety limit on paid posts per day
 PAUSE_BETWEEN_CITIES = 8  # seconds; keeps the checks gentle on celpip.ca
 
 
@@ -152,6 +163,38 @@ def notify(topic, title, message, priority="default", tags="calendar", click=Non
         print("notify failed:", e, file=sys.stderr)
 
 
+def is_partial(sessions, previous, today):
+    expected = sum(1 for s in previous if s["date"] >= today)
+    return len(sessions) < expected * PARTIAL_RATIO and expected - len(sessions) >= PARTIAL_MIN_MISSING
+
+
+def open_to_remember(sessions, was_open, today):
+    """Open sessions, plus earlier open ones missing from this list.
+
+    A session that vanishes from the list was not shown as sold out, so its
+    return must not count as a newly opened seat."""
+    listed = {s["id"] for s in sessions}
+    missing = {x for x in was_open if x not in listed and x[:10] >= today}
+    return sorted({s["id"] for s in sessions if s["available"]} | missing)
+
+
+def queue_x_post(state, queue, city_name, newly_open, new_dates, now):
+    """Adds at most one X post for this city, and remembers what it covered."""
+    from x_post import compose
+    cutoff = (now - dt.timedelta(hours=X_REPEAT_HOURS)).isoformat()
+    posted = {k: v for k, v in state.get("x_posted", {}).items() if v > cutoff}
+    state["x_posted"] = posted
+    fresh = [s for s in newly_open if s["id"] not in posted]
+    day = state.get("x_day", {})
+    today = now.date().isoformat()
+    count = day.get("count", 0) if day.get("date") == today else 0
+    if not fresh or count >= X_DAILY_CAP:
+        return
+    queue.append(compose(city_name, fresh, new_dates, now))
+    posted.update({s["id"]: now.isoformat() for s in fresh})
+    state["x_day"] = {"date": today, "count": count + 1}
+
+
 def load_json(path, default):
     try:
         with open(path) as f:
@@ -186,6 +229,7 @@ def main():
     old_status_cities = status.get("cities", {}) if isinstance(status.get("cities"), dict) else {}
     out_cities = {}
     failures = []
+    x_queue = []
     # brand-new install only (the Lagos-only version already sent its welcome and set last_summary)
     private_first_run = "private_started" not in state and "last_summary" not in state
 
@@ -205,6 +249,13 @@ def main():
         cs = state["cities"].get(key)
         first_seen = cs is None
         cs = cs or {}
+        previous = old_status_cities.get(key, {}).get("sessions", [])
+        if is_partial(sessions, previous, today) and cs.get("partial", 0) < PARTIAL_LIMIT:
+            print(f"{key}: ignoring incomplete list ({len(sessions)} sessions, had {len(previous)})", file=sys.stderr)
+            cs["partial"] = cs.get("partial", 0) + 1
+            state["cities"][key] = cs
+            out_cities[key] = old_status_cities[key]
+            continue
         seen, was_open = set(cs.get("seen", [])), set(cs.get("open", []))
         latest_before = cs.get("latest_date", "")
         open_now = [s for s in sessions if s["available"]]
@@ -229,9 +280,12 @@ def main():
                            f"New sessions listed for {span}. {with_seats} of them have seats.",
                            priority="high", tags="calendar", click=FIND_PAGE)
 
+            if os.environ.get("X_CLIENT_ID"):
+                queue_x_post(state, x_queue, city["name"], newly_open, new_dates, now)
+
         state["cities"][key] = {
             "seen": sorted(x for x in seen | {s["id"] for s in sessions} if x[:10] >= today),
-            "open": sorted(s["id"] for s in open_now),
+            "open": open_to_remember(sessions, was_open, today),
             "latest_date": max([latest_before] + [s["date"] for s in sessions]),
         }
         out_cities[key] = {
@@ -281,6 +335,8 @@ def main():
         state["fail_count"] = 0
 
     save_json(STATE_FILE, state)
+    if x_queue:
+        save_json(X_QUEUE_FILE, x_queue)
     if out_cities:
         save_json(STATUS_FILE, {"checked_at": now.isoformat(timespec="minutes"), "cities": out_cities})
 

@@ -40,6 +40,20 @@ To subscribe: install **ntfy** ([Android](https://play.google.com/store/apps/det
 
 ---
 
+## Posting to X (Twitter)
+
+The tracker can also post every opening to an X account: one post per city per check, listing up to 4 sessions. It stays off until the account is connected.
+
+1. Create the alerts account on X. In its settings turn on the **Automated** label, linked to your personal account, and say in the bio that it is a bot and who runs it.
+2. Signed in as that account, open the X developer console, add credits, and create an app: permissions **Read and write**, type **Web App, Automated App or Bot**, callback URL `http://127.0.0.1:8765/callback`.
+3. Run `python3 tools/x_connect.py` and paste in the Client ID and Client Secret. It asks before turning posting on.
+
+- Posts have no links on purpose: X charges about 13 times more for a post with a link. Put the app link in the bio.
+- To stop posting, delete the `X_CLIENT_ID` secret on GitHub.
+- The login renews itself and is kept encrypted in `tracker/x_token.enc`; the key is only in GitHub's secrets.
+
+---
+
 ## Setting up a phone
 1. Install **ntfy** and subscribe to the channel you want: your private one, or a public city channel.
    - On Samsung, also go to **Settings → Apps → ntfy → Battery → Unrestricted**, so alerts aren't delayed.
@@ -69,6 +83,8 @@ To subscribe: install **ntfy** ([Android](https://play.google.com/store/apps/det
 
 ## Files
 - `tracker/check_celpip.py`: the seat checker (Python standard library only)
+- `tracker/x_post.py`: sends the queued posts to X
+- `tools/x_connect.py`: connects the X account (run once)
 - `tracker/cities.json`: the cities and their public channel names
 - `.github/workflows/celpip-tracker.yml`: runs the checker every 3 hours
 - `.github/workflows/pages.yml`: publishes `app/` to the backup GitHub Pages link (Cloudflare Pages publishes the main link by itself)
