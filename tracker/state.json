@@ -306,7 +306,6 @@
     "2027-01-22|01:00 PM|Topscan Inspections Limited",
     "2027-01-22|06:00 PM|Topscan Inspections Limited",
     "2027-01-22|08:00 AM|Topscan Inspections Limited",
-    "2027-01-23|01:00 PM|Topscan Inspections Limited",
     "2027-01-23|06:00 PM|Topscan Inspections Limited",
     "2027-01-23|08:00 AM|Topscan Inspections Limited",
     "2027-01-27|01:00 PM|Topscan Inspections Limited",
@@ -451,5 +450,5 @@
   }
  },
  "private_started": "2026-11-27",
- "last_study_ping": "2026-12-17"
+ "last_study_ping": "2026-12-18"
 }
