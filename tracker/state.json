@@ -66,7 +66,6 @@
     "2027-04-17|09:00 AM|Dragnet Prometric Test Center"
    ],
    "open": [
-    "2027-02-26|09:00 AM|Dragnet Prometric Test Center",
     "2027-03-03|01:00 PM|Dragnet Prometric Test Center",
     "2027-03-03|09:00 AM|Dragnet Prometric Test Center",
     "2027-03-05|01:00 PM|Dragnet Prometric Test Center",
@@ -442,5 +441,5 @@
   }
  },
  "private_started": "2026-11-27",
- "last_study_ping": "2026-12-18"
+ "last_study_ping": "2026-12-19"
 }
