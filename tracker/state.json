@@ -70,7 +70,6 @@
     "2027-03-03|09:00 AM|Dragnet Prometric Test Center",
     "2027-03-05|01:00 PM|Dragnet Prometric Test Center",
     "2027-03-05|09:00 AM|Dragnet Prometric Test Center",
-    "2027-03-06|01:00 PM|Dragnet Prometric Test Center",
     "2027-03-06|09:00 AM|Dragnet Prometric Test Center",
     "2027-03-17|01:00 PM|Dragnet Prometric Test Center",
     "2027-03-17|09:00 AM|Dragnet Prometric Test Center",
@@ -88,8 +87,7 @@
     "2027-04-17|01:00 PM|Dragnet Prometric Test Center",
     "2027-04-17|09:00 AM|Dragnet Prometric Test Center"
    ],
-   "latest_date": "2027-04-17",
-   "partial": 1
+   "latest_date": "2027-04-17"
   },
   "abuja": {
    "seen": [
@@ -172,8 +170,7 @@
     "2027-03-25|01:00 PM|Dragnet Test Center Abuja",
     "2027-03-25|09:00 AM|Dragnet Test Center Abuja"
    ],
-   "latest_date": "2027-03-25",
-   "partial": 1
+   "latest_date": "2027-03-25"
   },
   "port-harcourt": {
    "seen": [
@@ -294,7 +291,6 @@
     "2027-01-22|06:00 PM|Topscan Inspections Limited",
     "2027-01-22|08:00 AM|Topscan Inspections Limited",
     "2027-01-23|06:00 PM|Topscan Inspections Limited",
-    "2027-01-23|08:00 AM|Topscan Inspections Limited",
     "2027-01-27|01:00 PM|Topscan Inspections Limited",
     "2027-01-27|06:00 PM|Topscan Inspections Limited",
     "2027-01-27|08:00 AM|Topscan Inspections Limited",
@@ -366,8 +362,7 @@
     "2027-03-06|05:00 PM|Topscan Inspections Limited",
     "2027-03-06|08:00 AM|Topscan Inspections Limited"
    ],
-   "latest_date": "2027-03-06",
-   "partial": 1
+   "latest_date": "2027-03-06"
   },
   "asaba": {
    "seen": [
@@ -437,5 +432,5 @@
   }
  },
  "private_started": "2026-11-27",
- "last_study_ping": "2026-12-20"
+ "last_study_ping": "2026-12-21"
 }
