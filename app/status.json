@@ -1,10 +1,10 @@
 {
- "checked_at": "2026-12-22T11:23+01:00",
+ "checked_at": "2026-12-22T20:24+01:00",
  "cities": {
   "lagos": {
    "name": "Lagos",
    "public_topic": "celpip-seats-lagos-89e2j",
-   "checked_at": "2026-12-22T11:23+01:00",
+   "checked_at": "2026-12-22T20:24+01:00",
    "open_count": 20,
    "sessions": [
     {
@@ -672,7 +672,7 @@
   "abuja": {
    "name": "Abuja",
    "public_topic": "celpip-seats-abuja-89e2j",
-   "checked_at": "2026-12-22T11:23+01:00",
+   "checked_at": "2026-12-22T20:24+01:00",
    "open_count": 38,
    "sessions": [
     {
@@ -1098,7 +1098,7 @@
   "port-harcourt": {
    "name": "Port Harcourt",
    "public_topic": "celpip-seats-portharcourt-89e2j",
-   "checked_at": "2026-12-22T11:23+01:00",
+   "checked_at": "2026-12-22T20:24+01:00",
    "open_count": 86,
    "sessions": [
     {
@@ -2184,8 +2184,8 @@
   "asaba": {
    "name": "Asaba",
    "public_topic": "celpip-seats-asaba-89e2j",
-   "checked_at": "2026-12-22T11:23+01:00",
-   "open_count": 29,
+   "checked_at": "2026-12-22T20:24+01:00",
+   "open_count": 28,
    "sessions": [
     {
      "id": "2027-01-07|09:00 AM|Initiative for Development Education and Learning",
@@ -2195,7 +2195,7 @@
      "centre": "Initiative for Development Education and Learning",
      "address": "37 Jesus Saves Road (near Presidential Lodge), off Summit Road , Asaba",
      "price": "₦259000 NGN",
-     "available": true,
+     "available": false,
      "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=610&siteCode=NG5347.G.010727.1"
     },
     {
