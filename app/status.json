@@ -1,10 +1,10 @@
 {
- "checked_at": "2026-12-21T22:07+01:00",
+ "checked_at": "2026-12-22T03:42+01:00",
  "cities": {
   "lagos": {
    "name": "Lagos",
    "public_topic": "celpip-seats-lagos-89e2j",
-   "checked_at": "2026-12-21T22:07+01:00",
+   "checked_at": "2026-12-22T03:42+01:00",
    "open_count": 20,
    "sessions": [
     {
@@ -672,7 +672,7 @@
   "abuja": {
    "name": "Abuja",
    "public_topic": "celpip-seats-abuja-89e2j",
-   "checked_at": "2026-12-21T22:07+01:00",
+   "checked_at": "2026-12-22T03:42+01:00",
    "open_count": 38,
    "sessions": [
     {
@@ -1098,8 +1098,8 @@
   "port-harcourt": {
    "name": "Port Harcourt",
    "public_topic": "celpip-seats-portharcourt-89e2j",
-   "checked_at": "2026-12-21T22:07+01:00",
-   "open_count": 85,
+   "checked_at": "2026-12-22T03:42+01:00",
+   "open_count": 86,
    "sessions": [
     {
      "id": "2027-01-07|01:00 PM|Topscan Inspections Limited",
@@ -1164,7 +1164,7 @@
      "centre": "Topscan Inspections Limited",
      "address": "No. 49b Birabi Street, G.R.A, Phase 1 , Port Harcourt",
      "price": "₦259000 NGN",
-     "available": false,
+     "available": true,
      "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=632&siteCode=NG6151.G.010927.3"
     },
     {
@@ -2184,7 +2184,7 @@
   "asaba": {
    "name": "Asaba",
    "public_topic": "celpip-seats-asaba-89e2j",
-   "checked_at": "2026-12-21T22:07+01:00",
+   "checked_at": "2026-12-22T03:42+01:00",
    "open_count": 29,
    "sessions": [
     {
