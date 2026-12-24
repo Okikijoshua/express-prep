@@ -9,6 +9,7 @@
     "2027-01-07|09:00 AM|Dragnet Prometric Test Center",
     "2027-01-07|09:00 AM|LASU CBT18 Limited",
     "2027-01-08|01:00 PM|Dragnet Prometric Test Center",
+    "2027-01-08|05:00 PM|Dragnet Prometric Test Center",
     "2027-01-08|09:00 AM|Dragnet Prometric Test Center",
     "2027-01-08|09:00 AM|LASU CBT18 Limited",
     "2027-01-09|01:00 PM|Dragnet Prometric Test Center",
@@ -21,6 +22,7 @@
     "2027-01-20|01:00 PM|Dragnet Prometric Test Center",
     "2027-01-20|09:00 AM|LASU CBT18 Limited",
     "2027-01-21|01:00 PM|Dragnet Prometric Test Center",
+    "2027-01-21|05:00 PM|Dragnet Prometric Test Center",
     "2027-01-21|09:00 AM|Dragnet Prometric Test Center",
     "2027-01-21|09:00 AM|LASU CBT18 Limited",
     "2027-01-22|01:00 PM|Dragnet Prometric Test Center",
@@ -28,6 +30,7 @@
     "2027-01-22|09:00 AM|LASU CBT18 Limited",
     "2027-01-27|09:00 AM|LASU CBT18 Limited",
     "2027-01-28|01:00 PM|Dragnet Prometric Test Center",
+    "2027-01-28|05:00 PM|Dragnet Prometric Test Center",
     "2027-01-28|09:00 AM|Dragnet Prometric Test Center",
     "2027-01-28|09:00 AM|LASU CBT18 Limited",
     "2027-01-29|01:00 PM|Dragnet Prometric Test Center",
@@ -103,6 +106,9 @@
     "2027-04-23|09:00 AM|LASU CBT18 Limited"
    ],
    "open": [
+    "2027-01-08|05:00 PM|Dragnet Prometric Test Center",
+    "2027-01-21|05:00 PM|Dragnet Prometric Test Center",
+    "2027-01-28|05:00 PM|Dragnet Prometric Test Center",
     "2027-02-03|09:00 AM|LASU CBT18 Limited",
     "2027-02-04|09:00 AM|LASU CBT18 Limited",
     "2027-02-05|09:00 AM|LASU CBT18 Limited",
