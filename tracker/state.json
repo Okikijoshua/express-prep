@@ -110,6 +110,8 @@
     "2027-01-21|05:00 PM|Dragnet Prometric Test Center",
     "2027-01-22|09:00 AM|LASU CBT18 Limited",
     "2027-01-28|05:00 PM|Dragnet Prometric Test Center",
+    "2027-01-29|09:00 AM|LASU CBT18 Limited",
+    "2027-02-03|09:00 AM|LASU CBT18 Limited",
     "2027-02-04|09:00 AM|LASU CBT18 Limited",
     "2027-02-05|09:00 AM|LASU CBT18 Limited",
     "2027-02-10|09:00 AM|LASU CBT18 Limited",
@@ -138,7 +140,6 @@
     "2027-03-19|01:00 PM|Dragnet Prometric Test Center",
     "2027-03-19|09:00 AM|Dragnet Prometric Test Center",
     "2027-03-19|09:00 AM|LASU CBT18 Limited",
-    "2027-03-20|01:00 PM|Dragnet Prometric Test Center",
     "2027-03-20|09:00 AM|Dragnet Prometric Test Center",
     "2027-03-24|09:00 AM|LASU CBT18 Limited",
     "2027-03-25|09:00 AM|LASU CBT18 Limited",
@@ -510,5 +511,5 @@
   }
  },
  "private_started": "2026-11-27",
- "last_study_ping": "2026-12-25"
+ "last_study_ping": "2026-12-26"
 }
