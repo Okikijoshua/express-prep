@@ -1,11 +1,11 @@
 {
- "checked_at": "2026-12-28T12:43+01:00",
+ "checked_at": "2026-12-28T23:35+01:00",
  "cities": {
   "lagos": {
    "name": "Lagos",
    "public_topic": "celpip-seats-lagos-89e2j",
-   "checked_at": "2026-12-28T12:43+01:00",
-   "open_count": 56,
+   "checked_at": "2026-12-28T23:35+01:00",
+   "open_count": 57,
    "sessions": [
     {
      "id": "2027-01-06|09:00 AM|LASU CBT18 Limited",
@@ -1117,13 +1117,24 @@
      "price": "₦259000 NGN",
      "available": true,
      "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=624&siteCode=NG6184.G.042827.1"
+    },
+    {
+     "id": "2027-04-29|09:00 AM|LASU CBT18 Limited",
+     "date": "2027-04-29",
+     "weekday": "Thu",
+     "time": "09:00 AM",
+     "centre": "LASU CBT18 Limited",
+     "address": "Lagos State University Main Campus , Ojo",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=624&siteCode=NG6184.G.042927.1"
     }
    ]
   },
   "abuja": {
    "name": "Abuja",
    "public_topic": "celpip-seats-abuja-89e2j",
-   "checked_at": "2026-12-28T12:43+01:00",
+   "checked_at": "2026-12-28T23:35+01:00",
    "open_count": 38,
    "sessions": [
     {
@@ -1549,8 +1560,8 @@
   "port-harcourt": {
    "name": "Port Harcourt",
    "public_topic": "celpip-seats-portharcourt-89e2j",
-   "checked_at": "2026-12-28T12:43+01:00",
-   "open_count": 84,
+   "checked_at": "2026-12-28T23:35+01:00",
+   "open_count": 83,
    "sessions": [
     {
      "id": "2027-01-07|01:00 PM|Topscan Inspections Limited",
@@ -1648,7 +1659,7 @@
      "centre": "Topscan Inspections Limited",
      "address": "No. 49b Birabi Street, G.R.A, Phase 1 , Port Harcourt",
      "price": "₦259000 NGN",
-     "available": true,
+     "available": false,
      "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=632&siteCode=NG6151.G.011327.3"
     },
     {
@@ -2635,8 +2646,8 @@
   "asaba": {
    "name": "Asaba",
    "public_topic": "celpip-seats-asaba-89e2j",
-   "checked_at": "2026-12-28T12:43+01:00",
-   "open_count": 28,
+   "checked_at": "2026-12-28T23:35+01:00",
+   "open_count": 41,
    "sessions": [
     {
      "id": "2027-01-07|09:00 AM|Initiative for Development Education and Learning",
@@ -2646,7 +2657,7 @@
      "centre": "Initiative for Development Education and Learning",
      "address": "37 Jesus Saves Road (near Presidential Lodge), off Summit Road , Asaba",
      "price": "₦259000 NGN",
-     "available": true,
+     "available": false,
      "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=610&siteCode=NG5347.G.010727.1"
     },
     {
@@ -2657,7 +2668,7 @@
      "centre": "Initiative for Development Education and Learning",
      "address": "37 Jesus Saves Road (near Presidential Lodge), off Summit Road , Asaba",
      "price": "₦259000 NGN",
-     "available": true,
+     "available": false,
      "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=610&siteCode=NG5347.G.010827.1"
     },
     {
@@ -2716,6 +2727,39 @@
      "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=610&siteCode=NG5347.G.011627.1"
     },
     {
+     "id": "2027-01-20|02:00 PM|Initiative for Development Education and Learning",
+     "date": "2027-01-20",
+     "weekday": "Wed",
+     "time": "02:00 PM",
+     "centre": "Initiative for Development Education and Learning",
+     "address": "37 Jesus Saves Road (near Presidential Lodge), off Summit Road , Asaba",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=610&siteCode=NG5347.G.012027.2"
+    },
+    {
+     "id": "2027-01-20|10:00 AM|Initiative for Development Education and Learning",
+     "date": "2027-01-20",
+     "weekday": "Wed",
+     "time": "10:00 AM",
+     "centre": "Initiative for Development Education and Learning",
+     "address": "37 Jesus Saves Road (near Presidential Lodge), off Summit Road , Asaba",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=610&siteCode=NG5347.G.012027.1"
+    },
+    {
+     "id": "2027-01-21|10:00 AM|Initiative for Development Education and Learning",
+     "date": "2027-01-21",
+     "weekday": "Thu",
+     "time": "10:00 AM",
+     "centre": "Initiative for Development Education and Learning",
+     "address": "37 Jesus Saves Road (near Presidential Lodge), off Summit Road , Asaba",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=610&siteCode=NG5347.G.012127.1"
+    },
+    {
      "id": "2027-01-22|02:00 PM|Initiative for Development Education and Learning",
      "date": "2027-01-22",
      "weekday": "Fri",
@@ -2747,6 +2791,39 @@
      "price": "₦259000 NGN",
      "available": true,
      "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=610&siteCode=NG5347.G.012327.1"
+    },
+    {
+     "id": "2027-01-27|10:00 AM|Initiative for Development Education and Learning",
+     "date": "2027-01-27",
+     "weekday": "Wed",
+     "time": "10:00 AM",
+     "centre": "Initiative for Development Education and Learning",
+     "address": "37 Jesus Saves Road (near Presidential Lodge), off Summit Road , Asaba",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=610&siteCode=NG5347.G.012727.1"
+    },
+    {
+     "id": "2027-01-28|02:00 PM|Initiative for Development Education and Learning",
+     "date": "2027-01-28",
+     "weekday": "Thu",
+     "time": "02:00 PM",
+     "centre": "Initiative for Development Education and Learning",
+     "address": "37 Jesus Saves Road (near Presidential Lodge), off Summit Road , Asaba",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=610&siteCode=NG5347.G.012827.2"
+    },
+    {
+     "id": "2027-01-28|10:00 AM|Initiative for Development Education and Learning",
+     "date": "2027-01-28",
+     "weekday": "Thu",
+     "time": "10:00 AM",
+     "centre": "Initiative for Development Education and Learning",
+     "address": "37 Jesus Saves Road (near Presidential Lodge), off Summit Road , Asaba",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=610&siteCode=NG5347.G.012827.1"
     },
     {
      "id": "2027-01-29|02:00 PM|Initiative for Development Education and Learning",
@@ -2881,6 +2958,17 @@
      "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=610&siteCode=NG5347.G.021027.1"
     },
     {
+     "id": "2027-02-12|02:00 PM|Initiative for Development Education and Learning",
+     "date": "2027-02-12",
+     "weekday": "Fri",
+     "time": "02:00 PM",
+     "centre": "Initiative for Development Education and Learning",
+     "address": "37 Jesus Saves Road (near Presidential Lodge), off Summit Road , Asaba",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=610&siteCode=NG5347.G.021227.1"
+    },
+    {
      "id": "2027-02-13|02:00 PM|Initiative for Development Education and Learning",
      "date": "2027-02-13",
      "weekday": "Sat",
@@ -2901,6 +2989,28 @@
      "price": "₦259000 NGN",
      "available": true,
      "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=610&siteCode=NG5347.G.021327.1"
+    },
+    {
+     "id": "2027-02-17|10:00 AM|Initiative for Development Education and Learning",
+     "date": "2027-02-17",
+     "weekday": "Wed",
+     "time": "10:00 AM",
+     "centre": "Initiative for Development Education and Learning",
+     "address": "37 Jesus Saves Road (near Presidential Lodge), off Summit Road , Asaba",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=610&siteCode=NG5347.G.021727.1"
+    },
+    {
+     "id": "2027-02-18|10:00 AM|Initiative for Development Education and Learning",
+     "date": "2027-02-18",
+     "weekday": "Thu",
+     "time": "10:00 AM",
+     "centre": "Initiative for Development Education and Learning",
+     "address": "37 Jesus Saves Road (near Presidential Lodge), off Summit Road , Asaba",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=610&siteCode=NG5347.G.021827.1"
     },
     {
      "id": "2027-02-19|02:00 PM|Initiative for Development Education and Learning",
@@ -2936,6 +3046,28 @@
      "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=610&siteCode=NG5347.G.022027.1"
     },
     {
+     "id": "2027-02-24|10:00 AM|Initiative for Development Education and Learning",
+     "date": "2027-02-24",
+     "weekday": "Wed",
+     "time": "10:00 AM",
+     "centre": "Initiative for Development Education and Learning",
+     "address": "37 Jesus Saves Road (near Presidential Lodge), off Summit Road , Asaba",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=610&siteCode=NG5347.G.022427.1"
+    },
+    {
+     "id": "2027-02-25|10:00 AM|Initiative for Development Education and Learning",
+     "date": "2027-02-25",
+     "weekday": "Thu",
+     "time": "10:00 AM",
+     "centre": "Initiative for Development Education and Learning",
+     "address": "37 Jesus Saves Road (near Presidential Lodge), off Summit Road , Asaba",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=610&siteCode=NG5347.G.022527.1"
+    },
+    {
      "id": "2027-02-26|02:00 PM|Initiative for Development Education and Learning",
      "date": "2027-02-26",
      "weekday": "Fri",
@@ -2967,6 +3099,50 @@
      "price": "₦259000 NGN",
      "available": true,
      "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=610&siteCode=NG5347.G.022727.1"
+    },
+    {
+     "id": "2027-03-06|10:00 AM|Initiative for Development Education and Learning",
+     "date": "2027-03-06",
+     "weekday": "Sat",
+     "time": "10:00 AM",
+     "centre": "Initiative for Development Education and Learning",
+     "address": "37 Jesus Saves Road (near Presidential Lodge), off Summit Road , Asaba",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=610&siteCode=NG5347.G.030627.1"
+    },
+    {
+     "id": "2027-03-13|10:00 AM|Initiative for Development Education and Learning",
+     "date": "2027-03-13",
+     "weekday": "Sat",
+     "time": "10:00 AM",
+     "centre": "Initiative for Development Education and Learning",
+     "address": "37 Jesus Saves Road (near Presidential Lodge), off Summit Road , Asaba",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=610&siteCode=NG5347.G.031327.1"
+    },
+    {
+     "id": "2027-03-20|10:00 AM|Initiative for Development Education and Learning",
+     "date": "2027-03-20",
+     "weekday": "Sat",
+     "time": "10:00 AM",
+     "centre": "Initiative for Development Education and Learning",
+     "address": "37 Jesus Saves Road (near Presidential Lodge), off Summit Road , Asaba",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=610&siteCode=NG5347.G.032027.1"
+    },
+    {
+     "id": "2027-03-27|10:00 AM|Initiative for Development Education and Learning",
+     "date": "2027-03-27",
+     "weekday": "Sat",
+     "time": "10:00 AM",
+     "centre": "Initiative for Development Education and Learning",
+     "address": "37 Jesus Saves Road (near Presidential Lodge), off Summit Road , Asaba",
+     "price": "₦259000 NGN",
+     "available": true,
+     "register_url": "https://celpip-registration.paragontesting.ca/registration/#/registration/test-selection?testTypeId=5&country=158®ion=610&siteCode=NG5347.G.032727.1"
     }
    ]
   }
