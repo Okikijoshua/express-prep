@@ -103,7 +103,8 @@
     "2027-04-22|09:00 AM|LASU CBT18 Limited",
     "2027-04-23|01:00 PM|Dragnet Prometric Test Center",
     "2027-04-23|09:00 AM|Dragnet Prometric Test Center",
-    "2027-04-23|09:00 AM|LASU CBT18 Limited"
+    "2027-04-23|09:00 AM|LASU CBT18 Limited",
+    "2027-04-28|09:00 AM|LASU CBT18 Limited"
    ],
    "open": [
     "2027-01-21|05:00 PM|Dragnet Prometric Test Center",
@@ -161,9 +162,10 @@
     "2027-04-22|09:00 AM|LASU CBT18 Limited",
     "2027-04-23|01:00 PM|Dragnet Prometric Test Center",
     "2027-04-23|09:00 AM|Dragnet Prometric Test Center",
-    "2027-04-23|09:00 AM|LASU CBT18 Limited"
+    "2027-04-23|09:00 AM|LASU CBT18 Limited",
+    "2027-04-28|09:00 AM|LASU CBT18 Limited"
    ],
-   "latest_date": "2027-04-23"
+   "latest_date": "2027-04-28"
   },
   "abuja": {
    "seen": [
