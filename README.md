@@ -11,7 +11,8 @@ There are two parts. Both are free.
 
 1. **Seat tracker.** Every 3 hours a GitHub job checks celpip.ca for CELPIP-General sessions in **Lagos, Abuja, Port Harcourt and Asaba**.
    - **Public channel per city.** Anyone can subscribe. It sends 🎯 when a full session gets seats, and 📅 when new dates are released. Nothing else.
-   - **Private channel** (yours, set as the `NTFY_TOPIC` secret). It sends the same alerts for your city (Lagos by default), plus "tracker is on" on the first run, a morning "daily check", and a 📚 study reminder at about 7 pm.
+   - **Public daily study channel (`express-prep-study-89e2j`).** Anyone can subscribe for Duolingo-style daily nudges: a varied evening study reminder around **7 pm** and a late-night "save your streak" nudge around **10 pm** (Lagos time, WAT), opening straight to Today.
+   - **Private channel** (yours, set as the `NTFY_TOPIC` secret). It sends the same alerts for your city (Lagos by default), plus "tracker is on" on the first run, a morning "daily check", and the daily 7 pm + 10 pm study nudges.
 2. **Study app (Express Prep).** You install it from a web link onto any phone. No app store is needed. Each phone keeps its own progress.
    - **Until your CELPIP date:** about 70% English and 30% French each day, around 45 minutes. Days alternate between:
      - Listening + Writing
@@ -19,6 +20,7 @@ There are two parts. Both are free.
      French cards and a short quiz come every day.
    - **Day before / test day:** a light-day reminder, then a "no studying" card.
    - **After the CELPIP date:** 100% French, around 48 minutes: the unit lesson, flashcards, a quiz, listen-and-repeat speaking, and short writing.
+   - **Daily reminders screen:** tap the bell on **Today** (or go to **Progress → Daily study reminders**) to subscribe to the 7 pm / 10 pm ntfy study channel, download a repeating `.ics` calendar alarm at any custom time, or turn on in-app streak-at-risk banners and browser alerts.
    - **Test dates screen:** choose your city, see open sessions with Book buttons, and subscribe to or share that city's alerts.
 
 The first time someone opens the app, the **Today** screen asks for their CELPIP date. Each person sets their own.
@@ -33,6 +35,7 @@ The first time someone opens the app, the **Today** screen asks for their CELPIP
 | Abuja | `celpip-seats-abuja-89e2j` |
 | Port Harcourt | `celpip-seats-portharcourt-89e2j` |
 | Asaba | `celpip-seats-asaba-89e2j` |
+| **Daily study reminders (7 pm + 10 pm WAT)** | `express-prep-study-89e2j` |
 
 To subscribe: install **ntfy** ([Android](https://play.google.com/store/apps/details?id=io.heckel.ntfy) · [iPhone](https://apps.apple.com/app/ntfy/id1625396347)), tap **+**, and enter the channel name. Leave the server as `ntfy.sh`. The **Test dates** screen in the app has Copy, Open in ntfy and Share buttons for each city.
 
@@ -66,7 +69,8 @@ The tracker can also post every opening to an X account: one post per city per c
 
 ## Maintenance (already set up on GitHub)
 - **Secret** `NTFY_TOPIC`: your private channel.
-- **Variable** `APP_URL`: the link the study reminder opens (`https://expressprep.pages.dev/app/#today`).
+- **Variable** `APP_URL`: the link the study reminders open (`https://expressprep.pages.dev/app/#today`).
+- **Optional variable** `STUDY_TOPIC`: overrides the public daily study reminder channel (default `express-prep-study-89e2j`).
 - **Optional variable** `PRIVATE_CITY`: which city your private channel follows (`lagos`, `abuja`, `port-harcourt` or `asaba`). Add `PRIVATE_CITY: ${{ vars.PRIVATE_CITY }}` under `env:` in `.github/workflows/celpip-tracker.yml` to use it.
 - **Add a city:** add a line to `tracker/cities.json`, using the country and region names exactly as they appear in the filter on celpip.ca, plus a new channel name. All cities are checked in one run with a pause between each, so celpip.ca only gets a few requests every 3 hours, however many people subscribe.
 - **If the tracker gets blocked:** celpip.ca is protected by Cloudflare. The tracker doesn't try to get around it. If every city fails for 6 runs in a row (about 18 hours), your private channel gets a "can't reach the site" alert. You can also run the checker from your own Mac:

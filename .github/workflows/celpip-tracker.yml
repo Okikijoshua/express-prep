@@ -24,6 +24,7 @@ jobs:
       - name: Check CELPIP dates
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          STUDY_TOPIC: ${{ vars.STUDY_TOPIC }}
           APP_URL: ${{ vars.APP_URL }}
           X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
         run: python tracker/check_celpip.py

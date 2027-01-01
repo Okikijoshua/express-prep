@@ -342,7 +342,7 @@ const FEATURES: { icon: IconName; tone: string; title: string; body: string }[] 
   { icon: "pen", tone: "bg-writing", title: "Writing", body: "8 email and survey tasks with a timer, a checklist and model structures." },
   { icon: "mic", tone: "bg-speaking", title: "Speaking", body: "All 8 task types with prep and speaking timers. Record yourself and play it back." },
   { icon: "globe", tone: "bg-french", title: "French from zero", body: "12 units of words, grammar and sentences, with spaced-repetition flashcards." },
-  { icon: "check", tone: "bg-maple", title: "A daily test", body: "A short quiz every day, so you always know what has stuck and what hasn't." },
+  { icon: "bell", tone: "bg-maple", title: "Daily study nudges", body: "Duolingo-style 7 PM reminders, 10 PM streak savers, and 1-tap calendar alarms so you never miss a day." },
 ];
 
 function Features() {
@@ -376,9 +376,10 @@ function Features() {
 
 type Session = { date: string; available: boolean };
 type City = { name: string; public_topic: string; open_count: number; sessions: Session[] };
-type Status = { checked_at: string; cities: Record<string, City> };
+type Status = { checked_at: string; study_topic?: string; cities: Record<string, City> };
 
 const CITY_ORDER = ["lagos", "abuja", "port-harcourt", "asaba"];
+const STUDY_TOPIC = "express-prep-study-89e2j";
 
 function shortDate(iso: string) {
   const d = new Date(iso + "T12:00:00");
@@ -440,15 +441,70 @@ function CityCard({ city }: { city: City }) {
   );
 }
 
+function StudyReminderCard({ topic }: { topic: string }) {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(topic);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      /* clipboard blocked */
+    }
+  };
+  return (
+    <article
+      data-reveal
+      className="mx-auto mt-6 flex max-w-5xl flex-col gap-5 rounded-3xl border border-gold/25 bg-gold/[0.06] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7"
+    >
+      <div className="min-w-0">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-gold/15 px-3 py-1 text-xs font-semibold text-gold">
+          <Icon name="bell" className="size-3.5" />
+          Daily study reminders
+        </span>
+        <h3 className="mt-3 font-display text-2xl font-semibold text-ivory">Protect your study streak</h3>
+        <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-ivory/65">
+          Duolingo-style daily nudges at 7 PM and a 10 PM streak-saver reminder (WAT) that open straight to Today —
+          or set a custom calendar alarm inside the app.
+        </p>
+        <p className="mt-3 inline-block rounded-xl bg-midnight/60 px-3.5 py-2 ring-1 ring-ivory/10">
+          <code className="font-mono text-[13px] break-all text-gold select-all">{topic}</code>
+        </p>
+      </div>
+      <div className="grid shrink-0 grid-cols-2 gap-2 sm:w-64 sm:grid-cols-1">
+        <a
+          href={`ntfy://ntfy.sh/${topic}`}
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-gold px-4 text-sm font-semibold text-midnight transition-colors hover:bg-[#d8b25c]"
+        >
+          <Icon name="bell" className="size-4" />
+          Open in ntfy
+        </a>
+        <button
+          type="button"
+          onClick={copy}
+          className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-2xl bg-ivory/10 px-4 text-sm font-semibold text-ivory transition-colors hover:bg-ivory/15"
+        >
+          <Icon name={copied ? "check" : "copy"} className="size-4" />
+          {copied ? "Copied" : "Copy channel"}
+        </button>
+      </div>
+    </article>
+  );
+}
+
 function Alerts() {
   const [status, setStatus] = useState<Status | null>(null);
   useEffect(() => {
     fetch(`status.json?t=${Date.now()}`, { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
-      .then(setStatus)
+      .then((data) => {
+        setStatus(data);
+        requestAnimationFrame(() => ScrollTrigger.refresh());
+      })
       .catch(() => setStatus(null));
   }, []);
   const cities = status ? CITY_ORDER.map((k) => status.cities[k]).filter(Boolean) : [];
+  const studyTopic = status?.study_topic || STUDY_TOPIC;
   const checked = status
     ? new Date(status.checked_at).toLocaleString("en-GB", {
         weekday: "short",
@@ -488,6 +544,8 @@ function Alerts() {
           ))}
         </div>
       )}
+
+      <StudyReminderCard topic={studyTopic} />
 
       <div data-reveal className="mx-auto mt-14 max-w-3xl rounded-3xl border border-ivory/10 p-7 sm:p-9">
         <h3 className="font-display text-xl font-semibold">How to subscribe</h3>

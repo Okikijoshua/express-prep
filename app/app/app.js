@@ -3,6 +3,8 @@
 "use strict";
 const C = window.CELPIP, F = window.FRENCH;
 const KEY = "express-prep-v1";
+const STUDY_TOPIC = "express-prep-study-89e2j";
+const APP_STUDY_URL = "https://expressprep.pages.dev/app/#today";
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const todayISO = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
@@ -70,6 +72,8 @@ function load() {
   S.srs ||= {};       // { "fr|en": {box, due, seen} }
   S.drafts ||= {};
   S.settings ||= { celpipDate: "", frenchDate: "" };
+  S.settings.reminder ||= { enabled: false, time: "19:00", dismissedOn: "", browserNotifiedOn: "" };
+  S.settings.reminder.time ||= "19:00";
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} }
 load();
@@ -169,13 +173,165 @@ function streak() {
 function countdown(iso) { if (!iso) return ""; const n = daysBetween(todayISO(), iso); return n > 0 ? `${n} days` : n === 0 ? "Today!" : "done"; }
 const fmtDate = iso => new Date(iso + "T12:00:00").toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
 
+/* ---------- daily study reminders (Duolingo-style) ---------- */
+function parseTimeMinutes(hhmm) {
+  const m = /^(\d{1,2}):(\d{2})$/.exec(hhmm || "");
+  if (!m) return 19 * 60;
+  return Math.min(23, +m[1]) * 60 + Math.min(59, +m[2]);
+}
+function fmtTime12(hhmm) {
+  const mins = parseTimeMinutes(hhmm);
+  const h = Math.floor(mins / 60), m = mins % 60;
+  return `${h % 12 || 12}:${String(m).padStart(2, "0")} ${h >= 12 ? "PM" : "AM"}`;
+}
+const doneCountToday = () => Object.keys(S.days[todayISO()] || {}).length;
+const streakGoal = plan => Math.min(3, plan.length);
+
+function buildDailyICS(hhmm) {
+  const mins = parseTimeMinutes(hhmm);
+  const hh = String(Math.floor(mins / 60)).padStart(2, "0");
+  const mm = String(mins % 60).padStart(2, "0");
+  const endMins = Math.min(23 * 60 + 59, mins + 45);
+  const eh = String(Math.floor(endMins / 60)).padStart(2, "0");
+  const em = String(endMins % 60).padStart(2, "0");
+  const now = new Date();
+  const ymd = todayISO().replace(/-/g, "");
+  const stamp = now.toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
+  const url = location.protocol.startsWith("http") ? location.origin + location.pathname + "#today" : APP_STUDY_URL;
+  return [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Express Prep//Daily Study Reminder//EN",
+    "CALSCALE:GREGORIAN",
+    "BEGIN:VEVENT",
+    "UID:express-prep-daily-study@expressprep.pages.dev",
+    `DTSTAMP:${stamp}`,
+    `DTSTART:${ymd}T${hh}${mm}00`,
+    `DTEND:${ymd}T${eh}${em}00`,
+    "RRULE:FREQ=DAILY",
+    "SUMMARY:🔥 Express Prep — Daily Study",
+    `DESCRIPTION:Time for today's CELPIP & French practice. Keep your streak alive! Open: ${url}`,
+    `URL:${url}`,
+    "BEGIN:VALARM",
+    "ACTION:DISPLAY",
+    "DESCRIPTION:Time for today's Express Prep study session! Protect your streak.",
+    "TRIGGER:PT0M",
+    "END:VALARM",
+    "END:VEVENT",
+    "END:VCALENDAR",
+    ""
+  ].join("\r\n");
+}
+
+function downloadDailyICS(hhmm) {
+  const url = URL.createObjectURL(new Blob([buildDailyICS(hhmm)], { type: "text/calendar;charset=utf-8" }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "express-prep-daily-reminder.ics";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+}
+
+async function sendBrowserNotification(title, body) {
+  if (!("Notification" in window) || Notification.permission !== "granted") return false;
+  const opts = { body, icon: "icons/icon-192.png?v=2", badge: "icons/icon-192.png?v=2", tag: "express-prep-daily", data: { url: "./#today" } };
+  try {
+    if ("serviceWorker" in navigator) {
+      const reg = await navigator.serviceWorker.getRegistration();
+      if (reg && reg.showNotification) { await reg.showNotification(title, opts); return true; }
+    }
+    const n = new Notification(title, opts);
+    n.onclick = () => { window.focus(); location.hash = "#today"; n.close(); };
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function maybeFireBrowserReminder() {
+  const rem = S.settings.reminder;
+  const t = todayISO();
+  if (!rem || !rem.enabled || rem.browserNotifiedOn === t) return;
+  if (S.settings.celpipDate && t === S.settings.celpipDate) return;
+  if (!("Notification" in window) || Notification.permission !== "granted") return;
+  const plan = todayPlan();
+  if (!plan.some(p => !doneToday(p.id))) return;
+  const now = new Date();
+  const nowMins = now.getHours() * 60 + now.getMinutes();
+  if (nowMins < parseTimeMinutes(rem.time)) return;
+  const st = streak();
+  const needed = Math.max(0, streakGoal(plan) - doneCountToday());
+  const title = st > 0 && needed > 0 ? `🔥 Protect your ${st}-day streak!` : "🔥 Time for today's Express Prep";
+  const body = st > 0 && needed > 0
+    ? `Complete ${needed} more task${needed === 1 ? "" : "s"} before midnight to keep your streak alive.`
+    : "Your daily CELPIP & French tasks are waiting on Today.";
+  rem.browserNotifiedOn = t;
+  save();
+  sendBrowserNotification(title, body);
+}
+
+function studyReminderBanner(plan) {
+  const t = todayISO();
+  if (S.settings.celpipDate && t === S.settings.celpipDate) return "";
+  const nextTask = plan.find(p => !doneToday(p.id));
+  if (!nextTask) return "";
+  const rem = S.settings.reminder;
+  const now = new Date();
+  const nowMins = now.getHours() * 60 + now.getMinutes();
+  const remMins = parseTimeMinutes(rem.time);
+  const st = streak();
+  const needed = Math.max(0, streakGoal(plan) - doneCountToday());
+  const hrsLeft = Math.max(1, Math.ceil((24 * 60 - nowMins) / 60));
+
+  // Late-night streak-at-risk nudge (Duolingo-style, from 9:30 PM onward)
+  if (nowMins >= 21 * 60 + 30 && st > 0 && needed > 0) {
+    return `<div class="card nudge urgent"><div class="callout">${tile("flame", "maple")}<div class="grow">
+      <div class="nudge-eyebrow"><span class="pulse-dot"></span>Streak at risk</div>
+      <h2>Save your ${st}-day streak!</h2>
+      <div class="muted">Less than ${hrsLeft}h left before midnight. Finish ${needed} more task${needed === 1 ? "" : "s"} so today counts.</div>
+      <div class="btns" style="margin-top:12px"><a class="btn sm" href="${nextTask.href}">Save my streak</a><a class="btn ghost sm" href="#reminders">${ic("bell")} Reminders</a></div>
+    </div></div></div>`;
+  }
+
+  // Evening study reminder once the user's chosen time has passed
+  if (rem.enabled && nowMins >= remMins) {
+    const leftTasks = plan.filter(p => !doneToday(p.id)).length;
+    const leftMin = plan.filter(p => !doneToday(p.id)).reduce((a, p) => a + p.min, 0);
+    const title = st > 0 && needed > 0 ? `Keep your ${st}-day streak alive` : "Time for today's study session";
+    const copy = st > 0 && needed > 0
+      ? `Complete ${needed} more task${needed === 1 ? "" : "s"} tonight to lock in day ${st + 1}.`
+      : `${leftTasks} task${leftTasks === 1 ? "" : "s"} left (~${leftMin} min). Start a new streak today!`;
+    return `<div class="card nudge warn"><div class="callout">${tile("bell", "gold")}<div class="grow">
+      <div class="nudge-eyebrow"><span class="pulse-dot"></span>Daily reminder · ${fmtTime12(rem.time)}</div>
+      <h2>${title}</h2>
+      <div class="muted">${copy}</div>
+      <div class="btns" style="margin-top:12px"><a class="btn gold sm" href="${nextTask.href}">Start next task</a><a class="btn ghost sm" href="#reminders">Settings</a></div>
+    </div></div></div>`;
+  }
+
+  // Gentle one-time-per-day setup prompt if reminders aren't turned on yet
+  if (!rem.enabled && rem.dismissedOn !== t) {
+    setTimeout(() => {
+      const btn = $("#dismiss-rem");
+      if (btn) btn.onclick = () => { S.settings.reminder.dismissedOn = todayISO(); save(); route(); };
+    });
+    return `<div class="card"><div class="callout">${tile("bell", "gold")}<div class="grow">
+      <h2>Daily study reminders</h2>
+      <div class="muted">Get Duolingo-style nudges at 7 PM and a 10 PM streak saver — even when the app is closed.</div>
+      <div class="btns" style="margin-top:12px"><a class="btn gold sm" href="#reminders">${ic("bell")} Turn on</a><button class="btn ghost sm" id="dismiss-rem">Later</button></div>
+    </div></div></div>`;
+  }
+  return "";
+}
+
 /* ---------- views ---------- */
 const V = {};
 let cleanup = null;
-function setHeader(title, back) {
+function setHeader(title, back, right = "") {
   $("#title").textContent = title;
   $("#back").classList.toggle("hidden", !back);
   $("#hdr").classList.toggle("sub", !!back);
+  $("#hdr-right").innerHTML = right;
 }
 
 function phaseCard() {
@@ -196,7 +352,7 @@ function phaseCard() {
 }
 
 V.today = () => {
-  setHeader("Today");
+  setHeader("Today", false, `<a class="hdr-btn" href="#reminders" aria-label="Daily study reminders">${ic("bell")}${!S.settings.reminder.enabled ? '<span class="dot"></span>' : ""}</a>`);
   const plan = todayPlan();
   const done = plan.filter(p => doneToday(p.id)).length;
   const total = plan.reduce((a, p) => a + p.min, 0);
@@ -205,19 +361,21 @@ V.today = () => {
   const h = new Date().getHours();
   const greet = h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
   const left = plan.filter(p => !doneToday(p.id)).reduce((a, p) => a + p.min, 0);
+  const st = streak();
   const score = (p) => { const r = S.days[todayISO()][p.id]; return `${r.score}/${r.total}`; };
+  setTimeout(maybeFireBrowserReminder);
   return `
   <section class="hero">
     <div class="hero-top">
       <div class="grow">
         <div class="eyebrow">${new Date().toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })}</div>
         <h2>${greet}</h2>
-        <div class="sub">${done === plan.length ? "Everything done today. Superb work." : `Day ${dayIndex() + 1} of your plan · ${left} min to go`}</div>
+        <div class="sub">${done === plan.length ? (st > 0 ? `Streak safe! ${st} day${st === 1 ? "" : "s"} in a row.` : "Everything done today. Superb work.") : `Day ${dayIndex() + 1} of your plan · ${left} min to go`}</div>
       </div>
       ${ring(done, plan.length, 92, `${done}/${plan.length}`, "done")}
     </div>
     <div class="hero-stats">
-      <div class="hero-stat"><b>${ic("flame")}${streak()}</b><span>day streak</span></div>
+      <div class="hero-stat"><b>${ic("flame")}${st}</b><span>day streak</span></div>
       <div class="hero-stat"><b>${ic("clock")}${total}</b><span>min today</span></div>
       <div class="hero-stat"><b>${ic("layers")}${introduced().length}</b><span>French words</span></div>
     </div>
@@ -226,6 +384,7 @@ V.today = () => {
       <div class="mixlegend">${en ? `<span>English ${enPct}%</span>` : "<span></span>"}<span class="fr">French ${100 - enPct}%</span></div>
     </div>
   </section>
+  ${studyReminderBanner(plan)}
   ${phaseCard()}
   <div class="section-title"><span>Today's plan</span><span>${plan.length} tasks</span></div>
   <div class="card tasks">
@@ -694,6 +853,108 @@ V.dates = () => {
     <div class="card muted">Always confirm on the <a href="https://www.celpip.ca/take-celpip/find-a-test-date/" target="_blank" rel="noopener">official test date page</a>. Seats in Nigeria sell out fast, so book as soon as you get an alert.</div>`;
 };
 
+/* ----- Daily Reminders ----- */
+V.reminders = () => {
+  setHeader("Daily reminders", true);
+  const rem = S.settings.reminder;
+  const hasNotif = "Notification" in window;
+  const perm = hasNotif ? Notification.permission : "unsupported";
+  setTimeout(() => {
+    const enableReminder = () => {
+      S.settings.reminder.enabled = true;
+      S.settings.reminder.dismissedOn = "";
+      save();
+      const sw = $("#rem-on");
+      if (sw) sw.checked = true;
+    };
+    $("#rem-on").checked = !!rem.enabled;
+    $("#rem-on").onchange = e => { S.settings.reminder.enabled = e.target.checked; save(); };
+    $("#rem-time").value = rem.time || "19:00";
+    $("#rem-time").onchange = e => {
+      S.settings.reminder.time = e.target.value || "19:00";
+      S.settings.reminder.browserNotifiedOn = "";
+      save();
+      const lbl = $("#ics-time");
+      if (lbl) lbl.textContent = fmtTime12(S.settings.reminder.time);
+    };
+    $("#copy-study").onclick = async () => {
+      enableReminder();
+      try { await navigator.clipboard.writeText(STUDY_TOPIC); $("#copy-study").textContent = "Copied ✓"; }
+      catch { prompt("Copy this channel name:", STUDY_TOPIC); }
+    };
+    $("#open-ntfy-study").onclick = enableReminder;
+    $("#share-study").onclick = async () => {
+      const text = `Stay consistent with Express Prep! Install the free ntfy app and subscribe to "${STUDY_TOPIC}" for daily 7 PM study nudges and 10 PM streak-saver reminders. Study app: ${location.origin + location.pathname}`;
+      if (navigator.share) { try { await navigator.share({ title: "Express Prep daily study reminders", text }); } catch {} }
+      else { try { await navigator.clipboard.writeText(text); $("#share-study").textContent = "Message copied ✓"; } catch { prompt("Copy and send this:", text); } }
+    };
+    $("#dl-ics").onclick = () => {
+      enableReminder();
+      downloadDailyICS(S.settings.reminder.time || "19:00");
+      $("#dl-ics").textContent = "Calendar file downloaded ✓";
+    };
+    const nb = $("#test-notif");
+    if (nb) {
+      nb.onclick = async () => {
+        enableReminder();
+        if (Notification.permission === "default") {
+          try { await Notification.requestPermission(); } catch {}
+        }
+        if (Notification.permission === "granted") {
+          const st = streak();
+          await sendBrowserNotification(
+            st > 0 ? `🔥 Protect your ${st}-day streak!` : "🔥 Time for today's Express Prep",
+            "Daily reminders are active. 45 minutes today builds CLB 9 & NCLC 7!"
+          );
+          $("#notif-status").textContent = "Sent! Check your notifications.";
+        } else {
+          $("#notif-status").textContent = "Blocked in browser settings. Use ntfy or Calendar above instead.";
+        }
+      };
+    }
+  });
+  return `
+  <section class="hero" style="padding-bottom:18px">
+    <div class="eyebrow">Build the habit</div>
+    <h2>Never miss a study day</h2>
+    <div class="sub">Duolingo-style daily nudges and streak protection — free, private, and no account needed.</div>
+  </section>
+
+  <div class="card">
+    <div class="card-head">${tile("bell", "gold")}<div><h2>1. Push notifications (Best)</h2><div class="muted">Works on iPhone &amp; Android even when the app is closed.</div></div></div>
+    <p class="muted" style="margin:0 0 10px">Subscribe once to the public <b>Express Prep</b> study channel for two automatic daily nudges (Lagos time, WAT):</p>
+    <ul class="tips" style="margin-bottom:12px">
+      <li><b>~7:00 PM</b> — varied daily study reminder (CELPIP &amp; French)</li>
+      <li><b>~10:00 PM</b> — urgent <i>"save your streak"</i> nudge before midnight</li>
+    </ul>
+    <ol class="steps">
+      <li>Install <b>ntfy</b>: <a href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener">Android</a> · <a href="https://apps.apple.com/app/ntfy/id1625396347" target="_blank" rel="noopener">iPhone</a></li>
+      <li>Tap <b>Open in ntfy</b> below (or tap <b>+</b> in ntfy and enter this channel):</li>
+    </ol>
+    <div class="topicbox"><code>${esc(STUDY_TOPIC)}</code><button class="btn ghost sm" id="copy-study">${ic("copy")} Copy</button></div>
+    <div class="btns">
+      <a class="btn gold" id="open-ntfy-study" href="ntfy://ntfy.sh/${encodeURIComponent(STUDY_TOPIC)}">${ic("bell")} Open in ntfy</a>
+      <button class="btn ghost" id="share-study">${ic("share")} Share</button>
+    </div>
+    <p class="muted" style="margin:12px 0 0">Samsung tip: set <b>Settings → Apps → ntfy → Battery → Unrestricted</b> so reminders arrive on time.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-head">${tile("calendar", "maple")}<div><h2>2. Daily calendar alarm</h2><div class="muted">No extra app needed. Rings at your exact chosen time.</div></div></div>
+    <label class="setting" style="padding-top:4px"><span class="grow">Preferred study time<div class="muted">Used for your calendar alarm and in-app nudges</div></span><input type="time" id="rem-time"></label>
+    <div class="btns" style="margin-top:12px">
+      <button class="btn block" id="dl-ics">${ic("download")} Add daily <span id="ics-time">${fmtTime12(rem.time)}</span> alarm (.ics)</button>
+    </div>
+    <p class="muted" style="margin:10px 0 0">Open the downloaded file to add a repeating daily alarm with a 1-tap link straight to <b>Today</b>.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-head">${tile("flame", "speaking")}<div><h2>3. In-app streak alerts</h2><div class="muted">Shows streak-at-risk banners on Today after your study time.</div></div></div>
+    <label class="setting" style="padding-top:4px"><span class="grow">Daily study &amp; streak banners<div class="muted">Highlights remaining tasks &amp; late-night streak warnings</div></span><input type="checkbox" class="switch" id="rem-on"></label>
+    ${hasNotif ? `<div class="setting"><div class="grow"><div>Browser notification</div><div class="muted" id="notif-status">${perm === "granted" ? "Enabled while the app is open." : perm === "denied" ? "Blocked in browser settings." : "Optional alert while the app is open."}</div></div><button class="btn ghost sm" id="test-notif">${perm === "granted" ? "Test" : "Enable"}</button></div>` : ""}
+  </div>`;
+};
+
 /* ----- Progress ----- */
 V.progress = () => {
   setHeader("Progress");
@@ -706,7 +967,7 @@ V.progress = () => {
     $("#fd").onchange = e => { S.settings.frenchDate = e.target.value; save(); };
     $("#np").value = S.settings.newPerDayOverride || ""; $("#np").placeholder = phase() === "french" ? "10" : "5"; $("#np").onchange = e => { const v = +e.target.value; S.settings.newPerDayOverride = v ? Math.max(3, Math.min(20, v)) : 0; save(); };
     $("#export").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: "application/json" })); a.download = `express-prep-backup-${todayISO()}.json`; a.click(); };
-    $("#import").onchange = async e => { const f = e.target.files[0]; if (!f) return; try { const d = JSON.parse(await f.text()); if (!d.srs || !d.days) throw 0; if (confirm("Replace all progress on this phone with the backup?")) { S = d; save(); route(); } } catch { alert("That file isn't a valid backup."); } };
+    $("#import").onchange = async e => { const f = e.target.files[0]; if (!f) return; try { const d = JSON.parse(await f.text()); if (!d.srs || !d.days) throw 0; if (confirm("Replace all progress on this phone with the backup?")) { S = d; save(); load(); route(); } } catch { alert("That file isn't a valid backup."); } };
   });
   return `<div class="stats" style="margin-bottom:14px"><div class="stat"><b>${streak()}</b><span>day streak</span></div><div class="stat"><b>${daysActive}</b><span>days studied</span></div><div class="stat"><b>${introduced().length}</b><span>French words</span></div></div>
   <div class="section-title"><span>Skills</span><span>last 7 attempts</span></div>
@@ -716,6 +977,7 @@ V.progress = () => {
   <div class="card">${S.history.slice(-10).reverse().map(h => { const [icon, tone, name] = SKILL[h.skill] || ["spark", "gold", h.skill]; return `<div class="skillrow">${tile(icon, tone)}<div class="grow"><div style="font-weight:600">${name}</div><div class="muted">${new Date(h.date + "T12:00:00").toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" })}</div></div><span class="chip ${h.score / h.total >= .8 ? "good" : ""}">${h.score}/${h.total}</span></div>`; }).join("") || '<p class="muted" style="margin:0">Nothing yet. Start with Today.</p>'}</div>
   <div class="section-title"><span>Settings</span></div>
   <div class="card">
+    <a class="setting" href="#reminders"><span class="grow">Daily study reminders<div class="muted">Push nudges, streak saver &amp; calendar alarm</div></span><span class="chip ${S.settings.reminder.enabled ? "good" : ""}">${S.settings.reminder.enabled ? fmtTime12(S.settings.reminder.time) : "Off"}</span><span style="color:var(--faint)">${ic("right")}</span></a>
     <label class="setting"><span class="grow">CELPIP exam date</span><input type="date" id="cd"></label>
     <label class="setting"><span class="grow">French exam date</span><input type="date" id="fd"></label>
     <label class="setting"><span class="grow">New French words a day<div class="muted">Leave blank for automatic</div></span><input type="text" inputmode="numeric" id="np" style="width:72px;text-align:center"></label>
@@ -730,13 +992,14 @@ function route() {
   const [tab, sub, id] = (location.hash.slice(1) || "today").split("/");
   const fn = V[tab] || V.today;
   $("#view").innerHTML = fn(sub, id);
-  document.querySelectorAll("#tabs a").forEach(a => a.classList.toggle("on", a.dataset.tab === (V[tab] ? tab : "today")));
+  document.querySelectorAll("#tabs a").forEach(a => a.classList.toggle("on", a.dataset.tab === (tab === "reminders" ? "progress" : V[tab] ? tab : "today")));
   window.scrollTo(0, 0);
 }
 document.querySelectorAll("#tabs a").forEach(a => a.insertAdjacentHTML("afterbegin", ic(a.dataset.icon)));
 $("#back").innerHTML = ic("left");
 addEventListener("scroll", () => $("#hdr").classList.toggle("scrolled", scrollY > 4), { passive: true });
 addEventListener("hashchange", route);
+setInterval(maybeFireBrowserReminder, 60000);
 route();
 
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js");

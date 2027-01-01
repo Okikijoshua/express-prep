@@ -10,10 +10,13 @@ notifications through ntfy.sh:
 * PUBLIC channel per city (topic in cities.json, anyone may subscribe):
     - 🎯 a session has open seats that did not have them before
     - 📅 new test dates are released
+* PUBLIC study reminder channel (STUDY_TOPIC, default express-prep-study-89e2j):
+    - 🔥 Duolingo-style daily evening study reminder (~7 pm Lagos time)
+    - 🌙 late-night streak-saver nudge (~10 pm Lagos time)
 * PRIVATE channel (NTFY_TOPIC secret) for one city (PRIVATE_CITY, default lagos):
     - the same seat / new-date alerts
     - "tracker is on" on the first run, a morning "daily check",
-      a 7 pm study reminder, and a warning if the site keeps blocking checks
+      the daily evening & late-night study nudges, and a warning if the site keeps blocking checks
 
 * X (Twitter), only when X_CLIENT_ID is set: one post per city per run, queued in
   tracker/x_queue.json for tracker/x_post.py to send.
@@ -23,9 +26,10 @@ Only the Python standard library is used.
 
 Environment variables:
   NTFY_TOPIC    private topic (keep secret); without it, private messages are printed
+  STUDY_TOPIC   optional public study reminder topic, default "express-prep-study-89e2j"
   NTFY_SERVER   optional, default https://ntfy.sh
   PRIVATE_CITY  optional city key for private alerts, default "lagos"
-  APP_URL       optional link opened by the study reminder
+  APP_URL       optional link opened by study reminders, default https://expressprep.pages.dev/app/#today
   DRY_RUN=1     print every notification instead of sending (for testing)
 """
 
@@ -41,6 +45,8 @@ import urllib.request
 
 ENDPOINT = "https://www.celpip.ca/wp-content/themes/celpip/api/ajax-get-test-dates.php"
 FIND_PAGE = "https://www.celpip.ca/take-celpip/find-a-test-date/"
+DEFAULT_APP_URL = "https://expressprep.pages.dev/app/#today"
+DEFAULT_STUDY_TOPIC = "express-prep-study-89e2j"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CITIES_FILE = os.path.join(ROOT, "tracker", "cities.json")
 STATE_FILE = os.path.join(ROOT, "tracker", "state.json")
@@ -57,6 +63,37 @@ PARTIAL_LIMIT = 3
 X_REPEAT_HOURS = 24  # don't post the same session on X again within this time
 X_DAILY_CAP = 12     # safety limit on paid posts per day
 PAUSE_BETWEEN_CITIES = 8  # seconds; keeps the checks gentle on celpip.ca
+
+# Duolingo-style rotating study reminders: evening (~7 pm WAT) + late-night streak saver (~10 pm WAT).
+EVENING_REMINDERS = [
+    ("🔥 Time for today's Express Prep", "45 minutes today beats 3 hours of panic before test day. Your tasks are waiting.", "fire"),
+    ("🇨🇦 Canada won't wait — let's study!", "Keep your streak alive. Knock out today's CELPIP practice and French cards.", "maple_leaf,books"),
+    ("📚 Your daily study plan is ready", "Small daily reps build CLB 9 and NCLC 7. Open Today and tick off your first task.", "books"),
+    ("🗣️ Bonjour! Your French cards miss you", "A few minutes of French every day adds up to 50 extra CRS points. Jump in now!", "speaking_head"),
+    ("⏱️ Ready for today's 45-minute streak?", "One focused session keeps your Express Entry plan moving forward. Let's go!", "stopwatch"),
+    ("🎧 Today's listening & cards are live", "Stay sharp for test day. Open the app and knock out your daily plan.", "headphones"),
+    ("✨ Keep the momentum going", "You showed up before — show up today too. Today's Express Prep plan is waiting.", "sparkles"),
+    ("🎯 CLB 9 is built one day at a time", "Consistency beats cramming every single time. Tap to start today's session.", "dart"),
+    ("📝 Quick check-in: have you studied yet?", "Your CELPIP practice and French quiz are lined up and ready on Today.", "pencil"),
+    ("🔥 Don't let today slip by", "Spend 45 minutes now and go to bed with your streak safe.", "fire,books"),
+    ("🇫🇷 C'est l'heure d'étudier !", "Review your due French flashcards and crush today's English practice.", "books"),
+    ("🚀 Another day closer to Canada", "Every completed session moves your score up. Open Express Prep and begin.", "rocket"),
+    ("💪 Your future self will thank you", "Even on a busy day, starting the first task is the hardest part. Tap to begin.", "muscle"),
+    ("📖 Daily study reminder", "Open Today for your tailored English & French tasks — about 45 minutes total.", "book"),
+]
+
+STREAK_NUDGES = [
+    ("🔥 Don't break your streak tonight!", "Still time before midnight! Even 3 quick tasks keep your study streak alive.", "fire,alarm_clock"),
+    ("👀 Psst… did you finish today's tasks?", "Your French flashcards are still waiting. Spend 10 minutes before bed to save your streak!", "eyes,fire"),
+    ("🌙 Last call for today's streak", "Midnight is coming fast. Knock out your French cards and quiz before you sleep.", "crescent_moon,fire"),
+    ("⚡ Save your streak in 10 minutes", "Busy day? Do your French flashcards + quick quiz right now so today still counts.", "zap,fire"),
+    ("⏰ Less than 2 hours left today!", "Protect the streak you worked for — open Express Prep and finish up before midnight.", "alarm_clock,fire"),
+    ("🔥 Your streak is on the line", "Don't start back at 0 tomorrow. Tap now to finish a few quick tasks!", "fire"),
+    ("🦉 Gentle nudge before bed", "You haven't missed yet! Finish 3 tasks before midnight to keep your streak glowing.", "owl,fire"),
+    ("✨ End today with a win", "A quick 10-minute review tonight keeps your habit — and your streak — unbroken.", "sparkles,fire"),
+    ("📚 Still awake? Quick French review!", "Flip through today's flashcards before sleep. It takes minutes and locks in your streak.", "books,crescent_moon"),
+    ("🏁 Final lap before midnight", "Wrap up today's Express Prep tasks now and wake up with your streak intact.", "checkered_flag,fire"),
+]
 
 
 def fetch_sessions(country, region):
@@ -218,9 +255,38 @@ def migrate(state):
     return state
 
 
+def pick_study_message(kind, day):
+    bank = STREAK_NUDGES if kind == "streak" else EVENING_REMINDERS
+    return bank[day.toordinal() % len(bank)]
+
+
+def send_study_reminders(now, state, study_topic, private_topic, app_url):
+    """Send Duolingo-style evening (~7 pm WAT) and late-night streak (~10 pm WAT) nudges."""
+    today = now.date().isoformat()
+    recipients = list(dict.fromkeys(filter(None, [study_topic, private_topic])))
+    if not recipients:
+        recipients = [""]  # still print in dry-run / no-topic mode
+
+    if now.hour >= 22:
+        if state.get("last_streak_ping") != today:
+            title, body, tags = pick_study_message("streak", now.date())
+            for topic in recipients:
+                notify(topic, title, body, priority="high", tags=tags, click=app_url)
+            state["last_streak_ping"] = today
+            state["last_study_ping"] = today  # don't double-send evening if a late run catches up
+    elif now.hour >= 19:
+        if state.get("last_study_ping") != today:
+            title, body, tags = pick_study_message("evening", now.date())
+            for topic in recipients:
+                notify(topic, title, body, priority="default", tags=tags, click=app_url)
+            state["last_study_ping"] = today
+
+
 def main():
     cities = load_json(CITIES_FILE, [])
     private_topic = os.environ.get("NTFY_TOPIC", "").strip()
+    study_topic = os.environ.get("STUDY_TOPIC", DEFAULT_STUDY_TOPIC).strip() or DEFAULT_STUDY_TOPIC
+    app_url = os.environ.get("APP_URL", "").strip() or DEFAULT_APP_URL
     private_city = os.environ.get("PRIVATE_CITY", "lagos").strip() or "lagos"
     now = dt.datetime.now(LAGOS_TZ)
     today = now.date().isoformat()
@@ -320,11 +386,8 @@ def main():
         notify(private_topic, "CELPIP daily check", msg, priority="low", tags="eyes", click=FIND_PAGE)
         state["last_summary"] = today
 
-    if state.get("last_study_ping") != today and now.hour >= 19:
-        notify(private_topic, "📚 Daily test time",
-               "Open the study app for today's tasks (about 45 minutes).",
-               tags="books", click=os.environ.get("APP_URL") or None)
-        state["last_study_ping"] = today
+    # ---- daily Duolingo-style study reminders (public study channel + private) ----
+    send_study_reminders(now, state, study_topic, private_topic, app_url)
 
     if failures and len(failures) == len(cities):
         state["fail_count"] = state.get("fail_count", 0) + 1
@@ -338,7 +401,11 @@ def main():
     if x_queue:
         save_json(X_QUEUE_FILE, x_queue)
     if out_cities:
-        save_json(STATUS_FILE, {"checked_at": now.isoformat(timespec="minutes"), "cities": out_cities})
+        save_json(STATUS_FILE, {
+            "checked_at": now.isoformat(timespec="minutes"),
+            "study_topic": study_topic,
+            "cities": out_cities,
+        })
 
 
 if __name__ == "__main__":
